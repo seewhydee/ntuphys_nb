@@ -49,7 +49,7 @@ $\int_{-\infty}^{\infty} |\psi(x)|^2\, dx$ converges, so the state is
 normalizable to unity. With a bit more mathematical analysis, one can
 also prove that:
 
-* The bound states form a discrete set, with eigenenergies $\{ E_1, E_2, \cdots \}$.
+* The bound states form a discrete set, with energy eigenvalues $\{ E_1, E_2, \cdots \}$.
 
 * There is a lower energy bound of $-U$, stemming from the variational
 principle.  Hence, each bound state energy $E_n$ satisfies $-U \le E_n
@@ -323,7 +323,7 @@ $\langle\varphi|\hat{G}|\varphi\rangle$ on the first line of
 @eq-phiGphi_result.  If we treat the self-energy $\Sigma$ as a
 constant rather than an $E$-dependent function, then this formula
 looks like the Green's function for a simple system containing a
-single energy eigenstate $|\varphi\rangle$, whose eigenenergy is
+single energy eigenstate $|\varphi\rangle$, whose energy is
 
 $$E_0 + \langle\varphi|\hat{V}_1|\varphi\rangle + \Sigma.$$
 

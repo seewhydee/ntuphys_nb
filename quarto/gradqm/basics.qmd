@@ -76,7 +76,7 @@ To operationalize these concepts, two more postulates are added:
     $|\psi(t)\rangle$, varies with time $t$ according to
     $$i\hbar \frac{d}{dt}|\psi(t)\rangle = \hat{H}(t) \, |\psi(t)\rangle,$${#eq-schrodinger}
     where $\hat{H}(t)$ is an observable called the **Hamiltonian**
-    (which also may be time-dependent).  The Schrödinger equation is
+    (which also may be time-dependent).  This equation can be shown to be
     norm-preserving: $\frac{d}{dt}\langle\psi(t)|\psi(t)\rangle = 0$.^[*Proof*: By
     the product rule of derivatives,
     $$\frac{d}{dt}\langle\psi(t)|\psi(t)\rangle = 
@@ -90,9 +90,9 @@ To operationalize these concepts, two more postulates are added:
     If the Hamiltonian is Hermitian ($\hat{H} = \hat{H}^\dagger$), the
     two terms cancel. QED.]
 	
-    We interpret $\hat{H}$ as the observable corresponding to the
-    total energy of the system.  Its eigenvalues are called
-    **eigenenergies**.
+    Moreover, $\hat{H}$ is the observable corresponding to energy.  In
+    other words, its eigenvalues are the possible results we may
+    obtain by measuring the system's total energy.
 
 4.  **The measurement postulate**---If an observable $\hat{A}$ is
     measured on a state $|\psi\rangle$, the result is drawn
@@ -145,21 +145,21 @@ physicists have attempted (and failed) to resolve for decades.
 However, their presence does not invalidate the power and utility of
 quantum theory as a whole, so let us put aside our doubts for now.  In
 the rest of this chapter, we will review how to use the quantum
-postulates in calculations, as well as elementary models of two-level
-systems, particles in discrete space, one-dimensional potentials, and
-particles in continuous space.
+postulates, and go over some elementary theoretical models: two-level
+systems (qubits), particles in discrete space, and particles in
+continuous space.
 
 ### Expectation values
 
 The **expectation value** for an observable $\hat{A}$ with a state
 $|\psi\rangle$ refers to the mean result obtained by repeatedly
 measuring $\hat{A}$ over a statistical ensemble of systems, each
-prepared in state $|\psi\rangle$.  Using the Born rule,
-@eq-measurement, we derive this as
+prepared in state $|\psi\rangle$.  We can derive this using the Born
+rule, @eq-measurement:
 $$\begin{aligned}\langle A\rangle &= \sum_n a_n\, P_n \\ &= \sum_n a_n\,\big|\langle n|\psi\rangle\big|^2 \\ &= \sum_n a_n \, \langle \psi| n \rangle \, \langle n|\psi\rangle \\ &= \sum_n \langle \psi| \hat{A} | n \rangle \, \langle n|\psi\rangle \\&= \langle\psi|\,\hat{A}\,|\psi\rangle.\end{aligned}$$
 Since the eigenvalues $\{a_n\}$ and probabilities $P_n$ are real,
 $\langle A\rangle$ is real.  In the next-to-last step, we
-used a common maneuver called the **resolution of the identity**,
+used a maneuver called the **resolution of the identity**,
 whereby the identity operator is expressed as a sum of projectors
 using the eigenstates of $\hat{A}$:
 $$\hat{I} = \sum_n |n\rangle\, \langle n |.$$ {#eq-resolution-of-identity}
@@ -174,27 +174,27 @@ The Schrödinger equation, @eq-schrodinger, is a first-order homogenous
 linear differential equation.  Therefore, if we specify an initial
 state $|\psi(t')\rangle$, the state at any other time,
 $|\psi(t)\rangle$, is uniquely determined (assuming no measurement
-process occurring in the interim).  Formally, we can write
+occurred in the interim).  Formally, we can write
 $$|\psi(t)\rangle = \hat{U}(t,t')\,|\psi(t')\rangle,$$
-where $\hat{U}$ is called the **time-evolution operator**.  Because the
+where $\hat{U}$ is called the **time-evolution operator**.  Since the
 Schrödinger equation is norm-preserving, it follows that
 $\hat{U}$ is a **unitary operator** (see [Exercise 1](#sec-basics-exercises)), i.e.,
 $$\hat{U}(t,t')^\dagger = \hat{U}(t,t')^{-1}\;\;\textrm{for any}\;\;t,t'.$$
 
-Let us suppose the system has a time-independent Hamiltonian
-$\hat{H}$.  Then it can be shown that
+If the system has a time-independent Hamiltonian
+$\hat{H}$, then it can be shown that
 $$\hat{U}(t, t') = \exp\!\left(-\frac{i}{\hbar}\hat{H} \cdot (t-t')\right),$$
 where “$\exp$” denotes an operator exponential.^[If the Hamiltonian is
 time-dependent, the relation between $\hat{U}(t,t')$ and
 $\hat{H}(t)$ becomes more complicated.  The main difficulty is that
 $\hat{H}(t)$ at different times may not commute, and this may be resolved
 by introducing a so-called “time-ordered exponential”.  The details
-will not concern us here.]  Consequently, if we prepare the system at time $t'$ in an energy eigenstate $|n\rangle$, with eigenenergy $E_n$, then
+will not concern us here.]  Consequently, if we prepare the system at time $t'$ in an energy eigenstate $|n\rangle$, with eigenvalue $E_n$, then
 $$|\psi(t)\rangle = e^{-iE_n(t-t')/\hbar}|n\rangle.$$
 This implies that an energy eigenstate of a time-independent
 Hamiltonian is a “stationary” state: as time progresses, the state
 vector accumulates a phase $\Delta\phi = -E_n(t-t')/\hbar$, but it
-remains an energy eigenstate with the same eigenenergy.  If we
+remains an energy eigenstate with the same eigenvalue.  If we
 subsequently perform any measurement on the system, the outcome
 probabilities do not depend on $t$ or $t'$.  (*After* the measurement,
 of course, it undergoes state collapse in the usual way).
@@ -615,7 +615,7 @@ fact that the Hamiltonian is translationally symmetric.  Applying
 @sec-lattice-momentum yields
 $$\begin{aligned}\hat{H} |k_p\rangle &= - \frac{J}{\sqrt{N}} \sum_{m,q} e^{ik_p x_m} \big(|q\rangle \, \langle q+1 | m\rangle  + |q+1\rangle \, \langle q | m\rangle \big) \\ &= - \frac{J}{\sqrt{N}} \sum_{q} \big( e^{ik_p x_{q+1}} + e^{ik_p x_{q-1}} \big) |q\rangle \\ &= - 2J \, \cos(k_p a) \, |k_p\rangle.
 \end{aligned}$$
-Hence, each quasimomentum eigenstate is also an energy eigenstate, with eigenenergy
+Hence, each quasimomentum eigenstate is also an energy eigenstate, with energy
 $$E_p = - 2J \, \cos(k_p a), \;\;\; \mathrm{where}\;\;k_p = \frac{2\pi p}{Na}.$$ {#eq-momentum-energy-1dring}
 This $E$-vs-$k$ equation is called a **dispersion relation**. One of
 the things it tells us is the **group velocity**, which specifies how
