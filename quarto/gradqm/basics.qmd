@@ -425,11 +425,11 @@ is worked out in [Exercise 4](#sec-basic-exercises).
 
 Aside from atomic physics, this two-level model and its associated
 spin interpretation are frequently employed in quantum computing.  For
-example, qubits based on superconducting circuits are commonly
-manipulated by radio-frequency pulses, which act as driving fields.
-By adjusting the pulse duration and/or the qubit's parameters, it is
-possible to rotate the spin in various directions, corresponding to
-various kinds of quantum logic gates.
+example, qubits based on superconducting circuits can be manipulated
+by radio-frequency pulses, which act as driving fields; by adjusting
+the pulse duration and/or the qubit's parameters, we can rotate the
+spin qubit in various directions, allowing us to implement various
+kinds of quantum logic gates.
 
 ## Lattices {#sec-lattices}
 
@@ -889,16 +889,61 @@ Hamiltonian having the form in @eq-hamiltonian-wave-form.
 
 ### Orbital angular momentum  {#sec-orbital-angular-momentum}
 
+We have discussed wavefunctions in 1D space, and the fundamental
+observables acting upon them: position and momentum.  Next let's go to
+3D space, with coordinates $\mathbf{r} \equiv (x_1, x_2, x_3)$.
+Clearly, there must now be one position and momentum operator per
+dimension.  Let us therefore define the “vector operators”
+$\hat{\mathbf{r}} \equiv (\hat{x}_1, \hat{x}_2, \hat{x}_3)$ and
+$\hat{\mathbf{p}} \equiv (\hat{p}_1, \hat{p}_2, \hat{p}_3)$, which
+group together the position/momentum operators for the various
+coordinates.  For instance, $\hat{\mathbf{p}}$ acts on the
+wavefunction like so:
+
+$$\hat{\mathbf{p}} \psi(\mathbf{r}) = \begin{pmatrix}-i\hbar\,\partial\psi/\partial x_1 \\ -i\hbar\,\partial\psi/\partial x_2 \\ -i\hbar\,\partial\psi/\partial x_3 \end{pmatrix} = -i\hbar\nabla \psi(\mathbf{r}).$$
+
+The 3D position and momentum operators satisfy the commutation relations
+
+$$[\hat{x}_i, \hat{p}_j] = \delta_{ij}, \;\;\;i,j=1,2,3.$${#eq-x-p-comm-3d}
+
+We can now use them to define into another operator, the **angular momentum operator**
+
+$$\hat{\mathbf{L}} = \hat{\mathbf{r}}\times\hat{\mathbf{p}},$$
+
+where $\times$ denotes the cross product.  In terms of the individual coordinates,
+
+$$\hat{L}_i = \sum_{j,k=1,2,3} \epsilon_{ijk}\;\hat{x}_j\;\hat{p}_k, \;\;\;i = 1,2,3,$$ {#eq-L-operator}
+
+where $\epsilon_{ijk}$ is the Levi-Civita symbol.  Evidently, this
+definition is inspired by the concept of angular momentum from
+classical mechanics.  We have simply replaced the classical position
+and momentum with their corresponding quantum operators, creating a
+new operator.  Is this moreover a *Hermitian* operator (i.e., an
+observable)?  The answer turns out to be yes:
+
+$$\begin{aligned}\hat{L}_i^\dagger &= \sum_{jk} \epsilon_{ijk} \left(\hat{x}_j\, \hat{p}_k\right)^\dagger \\ &= \sum_{jk} \epsilon_{ijk} \hat{p}_k \hat{x}_j \qquad(\textrm{since}\;\, \hat{x}_j=\hat{x}^\dagger_j,\;\hat{p}_k=\hat{p}^\dagger_k) \\ &= \sum_{jk} \epsilon_{ijk} \left(\hat{x}_j\,\hat{p}_k - i\hbar\delta_{jk}\right) \\ &= \hat{L}.\end{aligned}$$
+
+In the second step, we used @eq-x-p-comm-3d, and in the final step, the $i\hbar\delta_{jk}$ term drops out when summed
+because $\epsilon_{ijk} = 0$ whenever $j=k$.
+
+Furthermore, using @eq-x-p-comm-3d with @eq-L-operator, we can show that
+
+$$\left[\hat{L}_i,\hat{L}_j\right] = i\hbar\,\epsilon_{ijk}\,\hat{L}_k.$$
+
+This exactly matches @eq-Lie-algebra, the set of commutation relations
+defining the Lie algebra $\mathfrak{su}(2)$, which we previously
+encountered while studying Pauli matrices and spin.  Both
+$\hat{\mathbf{L}}$ and the earlier spin operators are instances of
+angular momentum operators.  For specificity, $\hat{\mathbf{L}}$ is
+called **orbital angular momentum**, because it describes the angular
+momentum associated with the motion of a wavefunction, and how it
+“orbits” around the coordinate origin; this distinguishes it from spin
+angular momentum, which is an intrinsic quantity not tied directly to
+spatial motion.
+
+
 **[DRAFT — point form; expand into prose before finalizing]**
 
-* Extend to 3D wavefunctions $\psi(\mathbf{r})$ with
-  $\mathbf{r} = (x,y,z)$; for a spinless particle the **orbital angular
-  momentum** is $\hat{\mathbf{L}} = \hat{\mathbf{r}}\times\hat{\mathbf{p}}$,
-  i.e. $\hat{L}_i = \epsilon_{ijk}\,\hat{x}_j\hat{p}_k$.
-* From $[\hat{x}_i,\hat{p}_j]=i\hbar\,\delta_{ij}$ follows the **angular
-  momentum algebra**
-  $$\left[\hat{L}_i,\hat{L}_j\right] = i\hbar\,\epsilon_{ijk}\,\hat{L}_k,$$
-  identical to @eq-Lie-algebra.
 * **Position representation.** With $\hat{p}_j = -i\hbar\,\partial_j$,
   $\hat{L}_z = -i\hbar\,(x\partial_y - y\partial_x)$; in spherical
   coordinates $\hat{L}_z = -i\hbar\,\partial_\phi$ and
