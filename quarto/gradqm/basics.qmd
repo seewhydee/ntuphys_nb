@@ -227,10 +227,9 @@ $$\hat{I} = |+\rangle \, \langle +| \;+\; |-\rangle \, \langle -| \;\;\leftright
 
 What observables can a qubit have?  Its observables consist of
 $2\times2$ Hermitian matrices, which are characterized by four real
-parameters (the diagonal elements are real, which gives two
-parameters, and the off-diagonal elements are conjugates of each
-other, which gives another two).  We can write any such matrix as the
-linear combination
+parameters (the diagonal elements are real, which gives two, and the
+complex off-diagonal elements are conjugates of each other, giving
+another two).  We can write any such matrix as the linear combination
 
 $$\hat{A} = \alpha_0 \hat{I} + \alpha_1 \hat{\sigma}_1 + \alpha_2 \hat{\sigma}_2 + \alpha_3 \hat{\sigma}_3,\;\;\;\alpha_{n} \in \mathbb{R},$$ {#eq-pauli-superposition}
 
@@ -242,15 +241,14 @@ $$\hat{\sigma}_1 = \begin{pmatrix}0&1\\1&0\end{pmatrix}, \,
 \hat{\sigma}_3 = \begin{pmatrix}1&0\\ 0&-1\end{pmatrix}.$$ {#eq-pauli}
 
 In @eq-pauli-superposition, the identity and Pauli matrices serve as a
-linear basis for observables; these matrices are Hermitian (i.e.,
+linear basis for observables.  These matrices are Hermitian (i.e.,
 observables), and linearly independent, meaning that each cannot be
-written as a linear combination of the others.  In this way, $\alpha_0,
-\dots, \alpha_3$ supply the four real parameters required to describe
-a general observable in $\mathbb{C}^2$; since they are real, the
-linear combination is guaranteed to be Hermitian.
+written as a linear combination of the others.  Thus, $\alpha_0,
+\dots, \alpha_3$ supply the four real parameters describing an
+arbitrary qubit observable.
 
-This is not the only possible parameterization for observables of
-$\mathbb{C}^2$, but it has some very nice properties:
+This is not the only possible way to parameterize the observables of a
+qubit, but it has some *very* nice properties:
 
 * The leading term, $\alpha_0\hat{I}$, is the "trivial" part
   of the matrix.  We can always split off such a term from any
@@ -262,9 +260,8 @@ $\mathbb{C}^2$, but it has some very nice properties:
   = \left(\alpha_0 \hat{I} + \alpha_1 \hat{\sigma}_1 + \alpha_2 \hat{\sigma}_2 + \alpha_3 \hat{\sigma}_3\right)|\psi\rangle &= \lambda |\psi\rangle \\
   \Rightarrow \qquad\qquad\qquad
   \left(\alpha_1 \hat{\sigma}_1 + \alpha_2 \hat{\sigma}_2 + \alpha_3 \hat{\sigma}_3\right)|\psi\rangle &= \left(\lambda - \alpha_0\right) |\psi\rangle.\end{aligned}$$
-  In other words, the Pauli matrix terms determine the
-  eigenstates of $\hat{A}$, while $\alpha_0$ merely shifts
-  the eigenvalues.
+  Thus, $\alpha_0$ merely shifts the eigenvalues, and only the
+  remaining terms determine the eigenstates.
 
 * The three remaining matrices are $2\times2$, traceless, and
   Hermitian.  If we try to form an orthonormal basis of such
@@ -286,34 +283,32 @@ defines a [**Lie algebra**](https://en.wikipedia.org/wiki/Lie_algebra)
 called $\mathfrak{su}(2)$.  Remarkably, this Lie algebra also pops up
 in the quantum theory of angular momentum in three-dimensional space.
 
-Here is a brief sketch of this topic, which requires jumping ahead to
-the concept of wavefunctions (covered in @sec-wavefunctions).  Given a
+Here is a brief sketch of this topic, which will be covered properly
+later when we talk about wavefunctions in @sec-wavefunctions.  Given a
 wavefunction $\psi(\mathbf{r})$, where $\mathbf{r}$ is a 3D position
-vector, suppose we ask how it transforms under coordinate rotations.
-After analyzing this systematically, we find that a rotation around
-each Cartesian axis $i \in \{1,2,3\}$, by a clockwise angle $\phi$, is
-described by a unitary operator of the form
+vector, we ask how it transforms under rotations.  After analyzing
+this systematically, we find that a rotation of the system around a
+Cartesian axis $i \in \{1,2,3\}$, by a counterclockwise angle $\phi$,
+is represented by a unitary operator of the form
 
-$$\hat{U}_i(\phi) = e^{i\phi\hat{J}_i/\hbar},$$ {#eq-rotation-operator}
+$$\hat{U}_i(\phi) = e^{-i\phi\hat{J}_i/\hbar},$$ {#eq-rotation-operator}
 
 where $\hat{J}_1$, $\hat{J}_2$, and $\hat{J}_3$ are **angular
-momentum** observables that satisfy the following commutation relations
-(see @sec-orbital-angular-momentum):
+momentum** observables (see @sec-angular-momentum) which satisfy the
+commutation relations
 
 $$\left[\hat{J}_i, \hat{J}_j\right] = i\hbar \sum_{k=1}^3 \epsilon_{ijk} \, \hat{J}_k,\qquad i,j,k\in\{1,2,3\}.$$ {#eq-Lie-algebra}
 
-Now, we take a conceptual leap by postulating that @eq-Lie-algebra
-*defines* the set of angular momentum observables tied to 3D
-rotations.  In other words, these commutation relations are more
-fundamental than the wavefunctions we used to derive them.
+Now, we take the conceptual leap of postulating that @eq-Lie-algebra
+*defines* angular momentum observables tied to 3D rotations.  In other
+words, these commutation relations are more fundamental than the
+wavefunctions used to derive them.  This opens the door to other forms
+of angular momentum!  In particular, particles like the electron turn
+out to possess a property called **spin**, an intrinsic form of
+angular momentum that does not come from having a rotating
+wavefunction.
 
-This opens the door to other forms of angular momentum!  In
-particular, particles like the electron can possess a type of angular
-momentum called **spin**, which is distinct from orbital angular
-momentum (so far as we know, the electron is a point particle, with no
-internal structure that can "rotate" in the usual sense).
-
-The Pauli matrices play a key role in describing this.  Comparing
+The Pauli matrices play a key role in describing spin.  Comparing
 @eq-Lie-algebra to @eq-Lie-commutators, we realize that Pauli matrices
 form a 2D representation^[The dimension of the representation refers
 the size of the matrices.  Thus, the Pauli matrices, which are
@@ -337,7 +332,7 @@ $$\begin{aligned}\hat{\mathbf{S}}^2 \equiv \hat{S}_1^2 + \hat{S}_2^2 + \hat{S}_3
 where $s = 1/2$ is called the total angular momentum quantum number.
 By contrast, the corresponding quantum number for orbital angular
 momentum is restricted to non-negative integers, $\ell = 0, 1, 2,
-\dots$ (see @sec-orbital-angular-momentum).  Consequently, the Pauli
+\dots$ (see @sec-angular-momentum).  Consequently, the Pauli
 matrices are said to describe a **spin-1/2 degree of freedom**.
 
 ### Rabi oscillations
@@ -350,13 +345,16 @@ An example of this practice occurs in the theory of a **two-level
 atom**.  Suppose an atom has a ground state $|g\rangle$ and an excited
 state $|e\rangle$, whose energies differ by $\hbar\Delta \omega$.  Its
 Hamiltonian is
+
 $$
 \begin{aligned}\hat{H}_0 &= \left(E_0 - \frac{\hbar\Delta \omega}{2}\right) |g\rangle\langle g| + \left(E_0 + \frac{\hbar\Delta \omega}{2}\right) |e\rangle\langle e| \\&= E_0 - \frac{\hbar \Delta\omega}{2} \hat{\sigma}_3,\end{aligned}
 $$
-where $E_0$ is the average energy of the two states.  Now, let this
-atom be illuminated by an electromagnetic wave, or “driving field”,
-which induces transitions from the ground state to the excited state
-or vice versa.  The Hamiltonian then becomes
+
+where $E_0$ is the average energy of the two states.  Let this atom be
+illuminated by an electromagnetic wave, or “driving field”, which
+induces transitions from the ground state to the excited state or vice
+versa.  The Hamiltonian then becomes
+
 $$
 \hat{H}(t) = \hat{H}_0 - \frac{\hbar \Omega_d}{2} \Big(e^{-i\omega_d t} |e\rangle\langle g| + e^{i\omega_d t} |g\rangle\langle e| \Big).
 $$
@@ -396,7 +394,7 @@ $$\hat{U}_3(\theta) \,\hat{\sigma}_1\, \hat{U}_3^\dagger(\theta) = \hat{\sigma}_
 Hence, @eq-rabi-time-dependent can be rewritten as
 $$\hat{H}(t) = \hat{U}_3(\omega_d t)\, \left(E_0 - \frac{\hbar\Delta \omega}{2} \hat{\sigma}_3 - \frac{\hbar\Omega_d}{2} \,\hat{\sigma}_1 \right) \hat{U}_3^\dagger(\omega_d t),$$ {#eq-rabi-rotated-h}
 with the factor in the center being independent of $t$.  Next, define
-the state vector in the co-rotating frame, $|\psi_R\rangle$, by
+the state vector in the co-rotating frame,
 $$|\psi_R(t)\rangle = \hat{U}_3^\dagger(\omega_d t)\,|\psi(t)\rangle \;\;\;\Leftrightarrow \;\;\; |\psi(t)\rangle = \hat{U}_3(\omega_d t)\,|\psi_R(t)\rangle.$$ {#eq-co-rotating-state}
 Then we can rewrite the Schrödinger equation, @eq-schrodinger, as
 $$\begin{aligned}i\hbar\frac{d}{dt}\left(\hat{U}_3(\omega_d t)\,|\psi_R(t)\rangle\right) 
@@ -456,13 +454,12 @@ simplification, we will roll the 1D lattice into a ring:
 The sites on the ring are indexed by an integer $n \in [0, N-1]$ (we
 start from 0 for later convenience), with $N$ sites in total.  The
 fact that the number of sites is finite lets us postpone the
-mathematical complications that come with having an
-infinite-dimensional Hilbert space.
+mathematical complications of an infinite-dimensional Hilbert space.
 
 ### Position eigenstates
 
 We wish to consider a *single* particle existing within the lattice.
-Let us define a set of **position eigenstates**, denoted by
+Define a set of **position eigenstates**,
 
 $$\big\{|0\rangle,\; |1\rangle,\; \dots |N-1\rangle \big\},$$
 
@@ -482,20 +479,20 @@ $$\begin{aligned}\hat{x} &\equiv \sum_{n} |n\rangle \,x_n\, \langle n|, \;\;\;\m
 
 To keep the notation clean, we will omit the bounds of the sum over
 $n$, and implicitly assume that such sums run from $0$ to $N-1$,
-unless explicitly stated otherwise.  The variable $a$ is a length unit
-we have introduced to represent the equal spacings between lattice
-sites.  Strictly speaking, we could take $a = 1$, but it is nice to
-retain it so that the formulas are dimensionally consistent; thus, the
-position eigenvalues are $x_n \equiv n a$, with explicit units of
-length.
+unless stated otherwise.  The variable $a$ is a length unit
+representing the equal spacings between lattice sites.  Strictly
+speaking, we could take $a = 1$, but it is nice to retain it so that
+the formulas are dimensionally consistent (e.g., the position
+eigenvalues are explicitly $x_n \equiv n a$).
 
 A general state $|\psi\rangle \in \mathscr{H}$ can be written in the
 position basis as
+
 $$|\psi\rangle = \sum_{n} \psi_n |n\rangle, \;\;\;\psi_n \in \mathbb{C},$$
-and describes a *single* particle that occupies a superposition of
-different sites.  The complex numbers $\psi_n$ constitute the
-particle's **discrete wavefunction**—a discrete version of the
-wavefunctions to be discussed in @sec-wavefunctions.  It follows that:
+
+and describes a *single* particle occupying a superposition of
+different sites.  The complex numbers $\psi_n$ constitute a **discrete
+wavefunction** for the particle.  It follows that:
 
 * The state $|\psi\rangle$ is normalized if and only if
     $$\sum_{n} \left|\psi_n\right|^2 = 1.$$
@@ -516,16 +513,15 @@ arbitrary wavenumbers, we should take
 
 $$k_p = \frac{2\pi p}{Na}, \;\; p = 0, 1, 2, \dots, N-1,$$ {#eq-k-quantization}
 
-in order to ensure that the waves satisfy the periodicity of the ring.
+so as to ensure that the waves satisfy the periodicity of the ring.
 To see why, consider putting $n = N$ into the wavefunction; if
 @eq-k-quantization holds, then
 
 $$\begin{aligned}\exp(ik_p x_{N}) &= \exp\left[i \left(\frac{2\pi p}{Na}\right) Na\right] \\ &= e^{2\pi i p} \\ &= 1 \quad =\; \exp(ik_p x_0). \end{aligned}$$ {#eq-discrete-wave-periodicity}
 
-Thus, site $N$ is equivalent to site 0, as we require.  For the same
-reason, we see that the wavenumber $k_p$ is defined modulo $2\pi/a$:
-shifting it by multiples of $2\pi/a$ leaves @eq-discrete-k-state
-unchanged.
+Thus, site $N$ is equivalent to site 0.  For the same reason, the
+wavenumber $k_p$ is defined modulo $2\pi/a$: shifting it by multiples
+of $2\pi/a$ leaves @eq-discrete-k-state unchanged.
 
 By the orthogonality of [Fourier series](https://en.wikipedia.org/wiki/Fourier_series), we can show that:^[*Proof*: Using the discrete wavefunction from @eq-discrete-k-state, along with the inner product rule in @eq-discrete-wavefunction-product,
 $$\begin{aligned}\langle k_p | k_{p'} \rangle &= \frac{1}{N} \sum_{m} e^{-ik_p x_m} \, e^{ik_{p'}x_m} \\ &= \frac{1}{N} \sum_{m=0}^{N-1} \exp\left[\frac{2\pi i (p'-p) m}{N}\right].\end{aligned}$$
@@ -826,20 +822,47 @@ These new $|k\rangle$ eigenstates are delta-normalized.  The first
 equation above can be interpreted as its wavefunction, with the caveat
 that this is *not* square-integrable.
 
-To proceed, we can define the momentum operator $\hat{p}$ as
+### The momentum operator
+
+Using the results of the previous section, we can define the momentum
+operator $\hat{p}$ as
 
 $$ \hat{p} |k\rangle \,=\, \hbar k\, |k\rangle.$$ {#eq-p-operator}
 
 Given any normalized quantum state $|\psi\rangle$ whose wavefunction
 is $\psi(x) = \langle x|\psi\rangle$, we can show that the momentum
-operator acts on wavefunctions in the following way:
+operator acts on arbitrary wavefunctions as follows:
 
 $$\begin{aligned}\langle x|\hat{p}|\psi\rangle
   &= \frac{1}{\sqrt{2\pi}} \, \int dk \; e^{ikx} \langle k | \hat{p} | \psi\rangle \\
   &= \frac{1}{\sqrt{2\pi}} \, \int dk \; \hbar k \, e^{ikx} \langle k | \psi\rangle \\
   &= -i \hbar \frac{d}{dx} \left[\frac{1}{\sqrt{2\pi}} \, \int dk \, e^{ikx} \langle k | \psi\rangle \right] \\
-  &= -i\hbar \frac{d\psi}{dx}(x).
+  &= -i\hbar \frac{d\psi}{dx}.
   \end{aligned}$$ {#eq-momentum-derivatives}
+
+This turns out to be closely related to the concept of applying a
+spatial translation to a wavefunction.  Let us define an operator
+$\hat{U}_{\mathcal{T}}(\ell)$ that shifts any wavefunction by $\ell$,
+i.e.,
+
+$$\hat{U}_{\mathcal{T}}(\ell) \, \psi(x) = \psi(x-\ell).$$
+
+(Why $x-\ell$ and not $x+\ell$?  The new wavefunction is shifted by
+$+\ell$, so to get its value at any point $x$, we take the value of
+the *old*, untranslated wavefunction at $x-\ell$.)  If the
+wavefunction has a Taylor expansion,
+
+$$\begin{aligned}\psi(x-\ell) &= \psi(x) - \ell \frac{d\psi}{dx}(x) + \frac{\ell^2}{2} \frac{d^2\psi}{dx^2} + \cdots \\ &= \left[\sum_{n=0}^\infty \frac{(-\ell)^n}{n!} \frac{d^n}{dx^n}\right] \psi(x) \\ &= \left[\sum_{n=0}^\infty \frac{(-\ell)^n}{n!} \left(\frac{i}{\hbar}\hat{p}\right)^n\right] \psi(x) \\ &= \exp\left(-\frac{i\hat{p}\ell}{\hbar}\right) \psi(x).\end{aligned}$$
+
+In going from the second to third line, we have used
+@eq-momentum-derivatives.  Hence, the translation operator is
+
+$$\hat{U}_{\mathcal{T}}(\ell) = \exp\left(-\frac{i\hat{p}\ell}{\hbar}\right).$$
+
+In technical language, we say that the momentum operator is the
+**generator of translations**.  Note that this relationship also
+closely matches what we found for discrete lattices in
+@sec-lattice-momentum.
 
 ### The Schrödinger wave equation
 
@@ -887,7 +910,7 @@ result, since it does not depend on the potential function $V(x)$.
 But bear in mind that it is not totally general, and depends on the
 Hamiltonian having the form in @eq-hamiltonian-wave-form.
 
-### Orbital angular momentum  {#sec-orbital-angular-momentum}
+### Angular momentum  {#sec-angular-momentum}
 
 We have discussed wavefunctions in 1D space, and the fundamental
 observables acting upon them: position and momentum.  Next let's go to
@@ -935,24 +958,42 @@ defining the Lie algebra $\mathfrak{su}(2)$, which we previously
 encountered while studying Pauli matrices and spin.  Both
 $\hat{\mathbf{L}}$ and the earlier spin operators are instances of
 angular momentum operators.  For specificity, $\hat{\mathbf{L}}$ is
-called **orbital angular momentum**, because it describes the angular
+called **orbital angular momentum**, as it describes the angular
 momentum associated with the motion of a wavefunction, and how it
 “orbits” around the coordinate origin; this distinguishes it from spin
 angular momentum, which is an intrinsic quantity not tied directly to
 spatial motion.
 
+### Rotation operators
+
+Angular momentum is closely tied to rotation.  Suppose we have a
+wavefunction in 3D space, $\psi(\mathbf{r})$, and we rotate this state
+according to a rotation matrix $\mathcal{R}$ (a $3\times 3$ orthogonal
+matrix).  The rotated wavefunction is
+
+$$\psi'(\mathbf{r}) = \hat{U}_{\mathcal{R}} \psi = \psi(\mathcal{R}^{-1}\mathbf{r}),$$ {#eq-rotation-def}
+
+where $\hat{U}_{\mathcal{R}}$ is some unitary operator acting on
+quantum wavefunctions.  Note that the input to $\psi$ on the rightmost
+side involves $\mathcal{R}^{-1}$ and not $\mathcal{R}$, because we
+work out the rotated wavefunction at each $\mathbf{r}$ by *reversing*
+the rotation, and asking what value the *old* wavefunction had at
+$\mathcal{R}^{-1}\mathbf{r}$.  We are therefore describing a so-called
+**active rotation** (as opposed to **passive rotation**, which
+involves rotating the coordinate system rather than the state).
+
+It turns out that if $\mathcal{R}$ is a counterclockwise rotation by
+angle $\phi$ around the unit vector $\mathbf{n}$, then
+
+$$\hat{U}_{\mathcal{R}} = \exp\!\left(-\frac{i\phi}{\hbar}\,\mathbf{n}\cdot\hat{\mathbf{L}}\right).$$ {#eq-unitary-rotation}
+
+This can be proven from @eq-rotation-def by first considering
+infinitesimal rotations.  See [Exercise N](#sec-basics-exercises).
+
+
 
 **[DRAFT — point form; expand into prose before finalizing]**
 
-* **Position representation.** With $\hat{p}_j = -i\hbar\,\partial_j$,
-  $\hat{L}_z = -i\hbar\,(x\partial_y - y\partial_x)$; in spherical
-  coordinates $\hat{L}_z = -i\hbar\,\partial_\phi$ and
-  $\hat{\mathbf{L}}^2 = -\hbar^2\Big[\frac{1}{\sin\theta}\partial_\theta(\sin\theta\,\partial_\theta) + \frac{1}{\sin^2\theta}\partial_\phi^2\Big]$
-  (angles only).
-* **Rotations.** A rotation by angle $\theta$ about the unit axis
-  $\mathbf{n}$ is generated by
-  $$\hat{U}(\theta) = \exp\!\left(-\frac{i}{\hbar}\,\theta\,\mathbf{n}\cdot\hat{\mathbf{J}}\right),$$
-  cf. @eq-rotation-operator (with $\hat{\mathbf{J}}=\hat{\mathbf{L}}$ here).
 * **Generic solution.** Treat @eq-Lie-algebra as *defining* the angular
   momentum operators $\hat{\mathbf{J}}$; since
   $[\hat{\mathbf{J}}^2,\hat{J}_i]=0$ for all $i$, diagonalize
@@ -1130,7 +1171,12 @@ box).  Show that this gives rise to the same set of momentum
 eigenstates in the $L \rightarrow \infty$ limit.
 
 
-8. (Time evolution) For a two-level system with
+8. (Probability current) Compute $J(x)$ for (a)
+   $\psi=\Psi_i e^{ikx}$; (b) a standing wave
+   $\psi=\sqrt{2/L}\,\sin(n\pi x/L)$.  Explain why a real wavefunction
+   carries no net current.
+
+9. (Time evolution) For a two-level system with
    $\hat{H}=\frac{\hbar\omega_0}{2}\hat{\sigma}_3$ and initial state
    $|\psi(0)\rangle=\frac{1}{\sqrt2}\big(|+\rangle+|-\rangle\big)$, find
    $|\psi(t)\rangle$, and compute
@@ -1138,18 +1184,14 @@ eigenstates in the $L \rightarrow \infty$ limit.
    $\langle\hat{\sigma}_3\rangle(t)$.  Interpret the result as
    precession.
 
+10. (Rotation matrix) Derive @eq-unitary-rotation.
 
-9. (Probability current) Compute $J(x)$ for (a)
-   $\psi=\Psi_i e^{ikx}$; (b) a standing wave
-   $\psi=\sqrt{2/L}\,\sin(n\pi x/L)$.  Explain why a real wavefunction
-   carries no net current.
-
-10. (Harmonic oscillator) From $[x,p]=i\hbar$, prove $[a,a^\dagger]=1$,
+11. (Harmonic oscillator) From $[x,p]=i\hbar$, prove $[a,a^\dagger]=1$,
    and re-derive $E_n=\hbar\omega(n+\tfrac12)$ from
    $\hat{H}=\hbar\omega(a^\dagger a+\tfrac12)$.  Find $\psi_0(x)$ from
    $a|0\rangle=0$.
 
-11. (Variational principle) Use the normalized Gaussian trial state
+12. (Variational principle) Use the normalized Gaussian trial state
    $\psi(x;\gamma)=\left(\frac{2\gamma}{\pi}\right)^{1/4}e^{-\gamma x^2}$
    for the oscillator; compute $\langle H\rangle$ as a function of
    $\gamma$ and minimize it.  (This is the same trick used in

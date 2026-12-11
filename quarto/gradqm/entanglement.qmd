@@ -814,10 +814,12 @@ $$\begin{aligned}
 \hat{S}_3 &= \frac{\hbar}{2} \, \left[\cos(2\pi/3) \hat{\sigma}_3 - \sin(2\pi/3)\hat{\sigma}_1\right] &&= \hat{U} \hat{S}_z \hat{U}^\dagger,
 \end{aligned}$$ {#eq-bell-axes}
 
-where $\hat{U}$ is the following unitary rotation operator:
+where
 
 $$\hat{U} = e^{(i\pi/3) \hat{\sigma}_2} = \begin{pmatrix} 1/2 & \sqrt{3}/2\\ -\sqrt{3}/2 & 1/2 \end{pmatrix}.$$ {#eq-Uform}
 
+Referring to the discussion of rotation operators in @sec-angular-momentum, we see that $\hat{U}$ represents a *clockwise* rotation of $2\pi/3$ around the $y$ axis, consistent with the diagram.
+ 
 Suppose Alice chooses $S_1$, while Bob chooses $S_2$.  Note that the
 eigenstates of $\hat{S}_2$ are
 

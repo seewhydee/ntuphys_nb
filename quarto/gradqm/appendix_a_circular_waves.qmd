@@ -9,17 +9,25 @@ Consider a non-relativistic particle moving in $d$-dimensional space
 with zero potential.  This is the case, for example, in a scattering
 problem at positions far from the scatterer (@sec-scattering).  The
 time-independent Schrödinger equation is
+
 $$-\frac{\hbar^2}{2m}\nabla^2 \psi(\mathbf{r}) = E \psi(\mathbf{r}),$${#eq-appA-tise}
+
 where $\nabla^2$ denotes the $d$-dimensional Laplacian and $E > 0$ is
 the particle's energy.
 
 @eq-appA-tise can be re-written as a differential equation called
 the **Helmholtz equation**:
+
 $$\Big(\nabla^2 + k^2\Big) \psi(\mathbf{r}) = 0,$${#eq-appA-helmholtz}
+
 where
+
 $$k = \sqrt{\frac{2mE}{\hbar^2}} \;\in\; \mathbb{R}^+.$${#eq-appA-kparm}
+
 A well-known class of solutions consists of plane waves of the form
+
 $$\psi(\mathbf{r}) = \psi_0 \, \exp\left(i\mathbf{k}\cdot\mathbf{r}\right),$${#eq-appA-planewaves}
+
 where $\psi_0 \in \mathbb{C}$ and $\mathbf{k}$ is a $d$-component
 wave-vector with $|\mathbf{k}| = k$.
 
@@ -36,36 +44,44 @@ problems.
 
 In 2D, we can express $\mathbf{r}$ using polar coordinates $(r,
 \phi)$, and write the wavefunction as
+
 $$\psi(\mathbf{r}) = \psi(r,\phi).$$
+
 This should obey periodic boundary conditions in the azimuthal
 direction, $\psi(r,\phi + 2\pi) = \psi(r, \phi)$.  Hence, we can
 express the $\phi$-dependence via the Fourier basis, and focus on
 solutions of the form
+
 $$\psi(r,\phi) = \Psi_m(r)\, e^{im\phi}, \;\;\;m \in\mathbb{Z}.$${#eq-appA-psi-circular}
-This is called a **circular wave**, and the integer $m$
-describes its angular momentum.  For example, for $m > 0$, the phase
-of $\psi$ increases with $\phi$, so the wave rotates in the $+\phi$
-direction.
+
+This is called a **circular wave**, and the integer $m$ describes its
+angular momentum.  For example, for $m > 0$, the phase of $\psi$
+increases with $\phi$, so the wave rotates in the $+\phi$ direction.
 
 By plugging @eq-appA-psi-circular into the Helmholtz equation
 @eq-appA-helmholtz, and expressing the 2D Laplacian in polar
 coordinates, we arrive at the following ordinary differential equation
 for $\Psi_m(r)$:
+
 $$r \frac{d}{dr}\!\left(r \frac{d\Psi_m}{dr} \right)
   + \Big(k^2 r^2 - m^2 \Big)\, \Psi_m(r) = 0.$${#eq-appA-besseleq}
+
 This is the **Bessel equation**, which supports the following
 solutions:
+
 $$\Psi_m(r) \propto \begin{cases}
     J_m(kr) &\text{(Bessel function of the 1st kind)} \\
     Y_m(kr) &\text{(Bessel function of the 2nd kind)} \\
     H_m^+(kr) \equiv J_m(kr) + i Y_m(kr) &\text{(Hankel function of the 1st kind)} \\
     H_m^-(kr) \equiv J_m(kr) - i Y_m(kr) &\text{(Hankel function of the 2nd kind)}.
   \end{cases}$$
+
 (These functions are implemented in [Scientific Python](https://scipy.org/).)
 
 The Bessel functions $J_m$ and $Y_m$ are real-valued, whereas the
 Hankel functions $H_m^+$ and $H_m^-$ are complex-valued.  These two
 sets of functions are related by
+
 $$\left\{
   \begin{aligned}
     H_m^+ &= J_m + i Y_m \\
@@ -77,6 +93,7 @@ $$\left\{
     J_m &=  \frac{1}{2}\left( H_m^+ + H_m^- \right)\\
     Y_m &=  \frac{1}{2i}\left( H_m^+ - H_m^- \right),
   \end{aligned}\right.$${#eq-appA-JYHrelation}
+
 which is very similar to the relationship between the exponential and
 trigonometric functions:
 $$\left\{
