@@ -389,12 +389,18 @@ system: since the magnetic field is rotating (albeit in the abstract
 space defined by the spin mapping, not a physical space), we should go
 to a co-rotating frame!  Using @eq-rotation-operator, we define the
 rotation operator
+
 $$\hat{U}_3(\theta) = e^{i\theta\,\hat{\sigma}_3/2}.$$
+
 It can be shown that the Pauli matrices satisfy the following identity
 (see [Exercise 3](#sec-basics-exercises)):
+
 $$\hat{U}_3(\theta) \,\hat{\sigma}_1\, \hat{U}_3^\dagger(\theta) = \hat{\sigma}_1\cos\theta - \hat{\sigma}_2\sin\theta.$$
+
 Hence, @eq-rabi-time-dependent can be rewritten as
+
 $$\hat{H}(t) = \hat{U}_3(\omega_d t)\, \left(E_0 - \frac{\hbar\Delta \omega}{2} \hat{\sigma}_3 - \frac{\hbar\Omega_d}{2} \,\hat{\sigma}_1 \right) \hat{U}_3^\dagger(\omega_d t),$$ {#eq-rabi-rotated-h}
+
 with the factor in the center being independent of $t$.  Next, define
 the state vector in the co-rotating frame,
 $$|\psi_R(t)\rangle = \hat{U}_3^\dagger(\omega_d t)\,|\psi(t)\rangle \;\;\;\Leftrightarrow \;\;\; |\psi(t)\rangle = \hat{U}_3(\omega_d t)\,|\psi_R(t)\rangle.$$ {#eq-co-rotating-state}
@@ -1059,7 +1065,7 @@ $$\begin{aligned}\hat{J}_{\mathbf{n}'} \left(\hat{U}_{\mathcal{R}} \psi_1\right)
 
 But this must hold for any wavefunction, so
 
-$$\hat{U}_{\mathcal{R}}^\dagger \hat{J}_{\mathcal{R}\mathbf{n}} \hat{U}_{\mathcal{R}} = \hat{J}_{\mathbf{n}} \;\;\;\Leftrightarrow \;\;\; \hat{J}_{\mathcal{R}\mathbf{n}} = \hat{U}_{\mathcal{R}} \hat{J}_{\mathbf{n}} \hat{U}_{\mathcal{R}}^\dagger.$$
+$$\hat{U}_{\mathcal{R}}^\dagger \hat{J}_{\mathcal{R}\mathbf{n}} \hat{U}_{\mathcal{R}} = \hat{J}_{\mathbf{n}} \;\;\;\Leftrightarrow \;\;\; \hat{J}_{\mathcal{R}\mathbf{n}} = \hat{U}_{\mathcal{R}} \hat{J}_{\mathbf{n}} \hat{U}_{\mathcal{R}}^\dagger.$$ {#eq-angular-momentum-rotator}
 
 
 
@@ -1150,23 +1156,23 @@ $$\hat{U}_{\mathcal{R}}^\dagger \hat{J}_{\mathcal{R}\mathbf{n}} \hat{U}_{\mathca
    where $\hat{\sigma}_1, \hat{\sigma}_2, \hat{\sigma}_3$ are traceless
    Hermitian matrices that we seek to find.
 
-    A. Explain why we may choose each $\hat{\sigma}_i$ so that its
+    (a) Explain why we may choose each $\hat{\sigma}_i$ so that its
     eigenvalues are $\{1, -1\}$.  Hence, prove that each matrix
     squares to the identity: $$\hat{\sigma}_i^2 = \hat{I}.$$
     Note that this implies $\hat{\sigma}_i$ is unitary (not just
     Hermitian) and has determinant $-1$.
 
-    B. Let us require that any two different matrices $\hat{\sigma}_i$
+    (b) Let us require that any two different matrices $\hat{\sigma}_i$
     and $\hat{\sigma}_j$ are orthogonal in the [Hilbert--Schmidt inner product](https://en.wikipedia.org/wiki/Hilbert%E2%80%93Schmidt_operator)
 	(a natural way to take the inner product of two operators):
     $$\mathrm{Tr}(\hat{\sigma}_i\hat{\sigma}_j)=0\;\;\mathrm{for}\;\;i\ne j.$$
     Using this, along with the results of part A, prove that
     $$(\hat{\sigma}_i\hat{\sigma}_j)^2=-\hat{I}\;\;\mathrm{for}\;\;i\ne j.$$
 	
-	C. Using the results of A and B, derive the anticommutation relation
+	(c) Using the results of A and B, derive the anticommutation relation
 	$$\left\{\hat{\sigma}_i, \hat{\sigma}_j\right\} = 2\delta_{ij} \hat{I}.$$
 	
-	D. Consider $\hat{M} = i \sigma_1\sigma_2$.  Prove that this
+	(d) Consider $\hat{M} = i \sigma_1\sigma_2$.  Prove that this
     matrix is Hermitian and traceless.  Thus, it too can be expanded
     in the basis of @eq-traceless-basis:
 	$$\hat{M} = \beta_1 \hat{\sigma}_1 + \beta_2 \hat{\sigma}_2 + \beta_3 \hat{\sigma}_3.$$
@@ -1174,15 +1180,16 @@ $$\hat{U}_{\mathcal{R}}^\dagger \hat{J}_{\mathcal{R}\mathbf{n}} \hat{U}_{\mathca
     $\hat{\sigma}_2$, and hence that
 	$$\hat{M} = i \hat{\sigma}_1\hat{\sigma}_2 = \pm \hat{\sigma}_3.$$
 	
-	E. From the previous step, pick the sign choice $i
+	(e) From the previous step, pick the sign choice $i
     \hat{\sigma}_1\hat{\sigma}_2 = - \hat{\sigma}_3.$ Hence, prove that
 	$$\left[\hat{\sigma}_i, \hat{\sigma}_j\right] = 2i\epsilon_{ijk}\, \hat{\sigma}_k.$$
     You may also show that the other sign choice is nothing but a
     permutation of the matrix labels.
 
-3. Derive the identity
+3. (a) Using the explicit form of the Pauli matrices, derive the following identity, which was used in deriving @eq-rabi-rotated-h:
+$$\hat{U}_3(\theta) \,\hat{\sigma}_1\, \hat{U}_3^\dagger(\theta) = \hat{\sigma}_1\cos\theta - \hat{\sigma}_2\sin\theta, \quad \hat{U}_3(\theta) \equiv e^{i\theta\,\hat{\sigma}_3/2}.$$
 
-$$\hat{U}_3(\theta) \,\hat{\sigma}_1\, \hat{U}_3^\dagger(\theta) = \hat{\sigma}_1\cos\theta - \hat{\sigma}_2\sin\theta.$$
+   (b) Show that this is a special case of the general relation between angular momentum operators along different axes, @eq-angular-momentum-rotator.  Identify the rotation matrix $\mathcal{R}$ being used for this case.
 
 4. Solve the Schr\"odinger equation @eq-static-field-hamiltonian:
    $$i \hbar \frac{d}{dt} |\psi_R(t)\rangle
