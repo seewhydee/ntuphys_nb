@@ -822,7 +822,7 @@ These new $|k\rangle$ eigenstates are delta-normalized.  The first
 equation above can be interpreted as its wavefunction, with the caveat
 that this is *not* square-integrable.
 
-### The momentum operator
+### The momentum operator {#sec-momentum-operator}
 
 Using the results of the previous section, we can define the momentum
 operator $\hat{p}$ as
@@ -840,8 +840,17 @@ $$\begin{aligned}\langle x|\hat{p}|\psi\rangle
   &= -i\hbar \frac{d\psi}{dx}.
   \end{aligned}$$ {#eq-momentum-derivatives}
 
-This turns out to be closely related to the concept of applying a
-spatial translation to a wavefunction.  Let us define an operator
+Hence, we can express the momentum operator as
+
+$$\hat{p} = - i \hbar \frac{\partial}{\partial x}.$$ {#eq-momentum-deriv}
+
+From this, we see that the position and momentum operators satisfy the
+so-called **canonical commutation relation**
+
+$$\big[\hat{x}, \hat{p}\big] = i\hbar.$$ {#eq-canonical-commutation-1d}
+
+The momentum operator turns out to be closely related to the action of
+spatial translation on wavefunctions.  Let us define an operator
 $\hat{U}_{\mathcal{T}}(\ell)$ that shifts any wavefunction by $\ell$,
 i.e.,
 
@@ -910,28 +919,33 @@ result, since it does not depend on the potential function $V(x)$.
 But bear in mind that it is not totally general, and depends on the
 Hamiltonian having the form in @eq-hamiltonian-wave-form.
 
-### Angular momentum  {#sec-angular-momentum}
+### 3D space and angular momentum {#sec-angular-momentum}
 
-We have discussed wavefunctions in 1D space, and the fundamental
-observables acting upon them: position and momentum.  Next let's go to
-3D space, with coordinates $\mathbf{r} \equiv (x_1, x_2, x_3)$.
-Clearly, there must now be one position and momentum operator per
-dimension.  Let us therefore define the “vector operators”
-$\hat{\mathbf{r}} \equiv (\hat{x}_1, \hat{x}_2, \hat{x}_3)$ and
-$\hat{\mathbf{p}} \equiv (\hat{p}_1, \hat{p}_2, \hat{p}_3)$, which
-group together the position/momentum operators for the various
-coordinates.  For instance, $\hat{\mathbf{p}}$ acts on the
-wavefunction like so:
+We have discussed wavefunctions in 1D space, and how they are acted
+upon by position and momentum operators.  Next let's go to 3D space,
+with coordinates $\mathbf{r} \equiv (x_1, x_2, x_3)$.  Clearly, there
+must now be one position and momentum operator per dimension, so let
+us define the “vector operators”
 
-$$\hat{\mathbf{p}} \psi(\mathbf{r}) = \begin{pmatrix}-i\hbar\,\partial\psi/\partial x_1 \\ -i\hbar\,\partial\psi/\partial x_2 \\ -i\hbar\,\partial\psi/\partial x_3 \end{pmatrix} = -i\hbar\nabla \psi(\mathbf{r}).$$
+$$\begin{aligned}\hat{\mathbf{r}} &\equiv (\hat{x}_1, \hat{x}_2, \hat{x}_3), \\ \hat{\mathbf{p}} &\equiv (\hat{p}_1, \hat{p}_2, \hat{p}_3),\end{aligned}$$
 
-The 3D position and momentum operators satisfy the commutation relations
+which group together the position and momentum operators in each
+direction.  Note that the 1D momentum operator @eq-momentum-deriv
+generalizes to a constant times the gradient:
+
+$$\hat{\mathbf{p}} = \begin{pmatrix}-i\hbar\,\partial/\partial x_1 \\ -i\hbar\,\partial/\partial x_2 \\ -i\hbar\,\partial/\partial x_3 \end{pmatrix} = -i\hbar\nabla.$$
+
+Therefore the 1D canonical commutation relation,
+@eq-canonical-commutation-1d, generalizes to
 
 $$[\hat{x}_i, \hat{p}_j] = \delta_{ij}, \;\;\;i,j=1,2,3.$${#eq-x-p-comm-3d}
 
-We can now use them to define into another operator, the **angular momentum operator**
+Now that we have three dimensions, there arises an interesting new
+operator that can be constructed by combining the position and
+momentum operators from different directions.  This is the so-called
+**angular momentum operator**,
 
-$$\hat{\mathbf{L}} = \hat{\mathbf{r}}\times\hat{\mathbf{p}},$$
+$$\hat{\mathbf{L}} = \hat{\mathbf{r}}\times\hat{\mathbf{p}},$$ {#eq-orbital-L}
 
 where $\times$ denotes the cross product.  In terms of the individual coordinates,
 
@@ -939,10 +953,10 @@ $$\hat{L}_i = \sum_{j,k=1,2,3} \epsilon_{ijk}\;\hat{x}_j\;\hat{p}_k, \;\;\;i = 1
 
 where $\epsilon_{ijk}$ is the Levi-Civita symbol.  Evidently, this
 definition is inspired by the concept of angular momentum from
-classical mechanics.  We have simply replaced the classical position
-and momentum with their corresponding quantum operators, creating a
-new operator.  Is this moreover a *Hermitian* operator (i.e., an
-observable)?  The answer turns out to be yes:
+classical mechanics; we have simply replaced the classical position
+and momentum with their corresponding quantum operators.  Is this new
+operator a *Hermitian* operator (i.e., an observable)?  The answer
+turns out to be yes:
 
 $$\begin{aligned}\hat{L}_i^\dagger &= \sum_{jk} \epsilon_{ijk} \left(\hat{x}_j\, \hat{p}_k\right)^\dagger \\ &= \sum_{jk} \epsilon_{ijk} \hat{p}_k \hat{x}_j \qquad(\textrm{since}\;\, \hat{x}_j=\hat{x}^\dagger_j,\;\hat{p}_k=\hat{p}^\dagger_k) \\ &= \sum_{jk} \epsilon_{ijk} \left(\hat{x}_j\,\hat{p}_k - i\hbar\delta_{jk}\right) \\ &= \hat{L}.\end{aligned}$$
 
@@ -951,7 +965,7 @@ because $\epsilon_{ijk} = 0$ whenever $j=k$.
 
 Furthermore, using @eq-x-p-comm-3d with @eq-L-operator, we can show that
 
-$$\left[\hat{L}_i,\hat{L}_j\right] = i\hbar\,\epsilon_{ijk}\,\hat{L}_k.$$
+$$\left[\hat{L}_i,\hat{L}_j\right] = i\hbar\,\epsilon_{ijk}\,\hat{L}_k.$$ {#eq-L-commutators}
 
 This exactly matches @eq-Lie-algebra, the set of commutation relations
 defining the Lie algebra $\mathfrak{su}(2)$, which we previously
@@ -960,9 +974,44 @@ $\hat{\mathbf{L}}$ and the earlier spin operators are instances of
 angular momentum operators.  For specificity, $\hat{\mathbf{L}}$ is
 called **orbital angular momentum**, as it describes the angular
 momentum associated with the motion of a wavefunction, and how it
-“orbits” around the coordinate origin; this distinguishes it from spin
-angular momentum, which is an intrinsic quantity not tied directly to
-spatial motion.
+“orbits” around the coordinate origin.  This distinguishes it from
+spin angular momentum $\hat{\mathbf{S}}$, which is an intrinsic
+quantity not tied directly to spatial motion.  Whenever we are
+agnostic about whether the angular momentum is spin or orbital, we use
+$\hat{\mathbf{J}}$ to denote the angular momentum operators.
+
+Using only the Lie algebra, we can derive the eigenvalues for angular
+momentum operators.  We will skip the derivation, which is found in
+many textbooks.  The key step is to consider the operator
+
+$$\hat{\mathbf{J}}^2 = \sum_{i=1,2,3} \hat{J}_i^2,$$
+
+which represents the square of the total angular momentum.  Using the
+Lie algebra @eq-Lie-algebra, we can show that
+
+$$\left[\hat{\mathbf{J}}^2,\hat{J}_i\right]=0, \;\;\; i = 1,2,3.$$
+
+This implies that we can simultaneously diagonalize
+$\hat{\mathbf{J}}^2$ and any one of the $\hat{J}_i$ operators.  Let's
+say we choose to diagonalize with $\hat{J}_3$.  After a bit more math
+(again relying on just the Lie algebra), we find that the eigenvectors
+and eigenvalues must satisfy
+
+$$\left\{\begin{aligned}\hat{\mathbf{J}}^2|j,m\rangle &= j(j+1)\hbar^2\,|j,m\rangle, \\ \hat{J}_z|j,m\rangle &= m\hbar\,|j,m\rangle \end{aligned}\right.\quad\mathrm{where}\;\;\; \left\{\begin{aligned} j&\in\left\{0,\tfrac12,1,\tfrac32,\dots\right\}, \\ m &\in \left\{-j, -j+1, \dots, j\right\}.  \end{aligned}\right.$$
+
+This is the general result, but the actual eigenvalues for spin and
+orbital angular momentum are further constrained as follows:
+
+* For *spin* angular momentum, the quantum number $j \equiv s$ is a
+  constant for each particle type.  For example, electrons have $s =
+  1/2$ (i.e., they are “spin-half” particles); you will never
+  encounter an electron with another other value of $s$.
+
+* For *orbital* angular momentum, for which the angular momentum
+  operators are not purely abstract but defined by @eq-orbital-L,
+  there turns out to be an additional constrant — the quantum number
+  $j$ can only take on integer values (see @sec-appendix-a):
+  $$\ell = j \in \{0, 1, 2, \dots\}.$$
 
 ### Rotation operators
 
@@ -987,42 +1036,9 @@ angle $\phi$ around the unit vector $\mathbf{n}$, then
 
 $$\hat{U}_{\mathcal{R}} = \exp\!\left(-\frac{i\phi}{\hbar}\,\mathbf{n}\cdot\hat{\mathbf{L}}\right).$$ {#eq-unitary-rotation}
 
-This can be proven from @eq-rotation-def by first considering
-infinitesimal rotations.  See [Exercise N](#sec-basics-exercises).
-
-
-
-**[DRAFT — point form; expand into prose before finalizing]**
-
-* **Generic solution.** Treat @eq-Lie-algebra as *defining* the angular
-  momentum operators $\hat{\mathbf{J}}$; since
-  $[\hat{\mathbf{J}}^2,\hat{J}_i]=0$ for all $i$, diagonalize
-  $\hat{\mathbf{J}}^2$ and $\hat{J}_z$ jointly:
-  $$\hat{\mathbf{J}}^2|j,m\rangle = j(j+1)\hbar^2\,|j,m\rangle, \qquad \hat{J}_z|j,m\rangle = m\hbar\,|j,m\rangle.$$
-* **Ladder operators** $\hat{J}_\pm=\hat{J}_x\pm i\hat{J}_y$ satisfy
-  $[\hat{J}_z,\hat{J}_\pm]=\pm\hbar\hat{J}_\pm$, so
-  $\hat{J}_\pm|j,m\rangle\propto|j,m\pm1\rangle$; the norm
-  $\langle j,m|\hat{J}_\mp\hat{J}_\pm|j,m\rangle = \hbar^2\big[j(j+1)-m(m\pm1)\big]\ge0$
-  bounds $-j\le m\le j$.
-* Because $\hat{J}_\pm$ step $m$ in integer units, $2j\in\mathbb{Z}$;
-  hence $j\in\{0,\tfrac12,1,\tfrac32,\dots\}$ and
-  $m\in\{-j,-j+1,\dots,+j\}$, with
-  $$\hat{J}_\pm|j,m\rangle = \hbar\sqrt{j(j+1)-m(m\pm1)}\,|j,m\pm1\rangle.$$
-* **Orbital case** $j=\ell\in\{0,1,2,\dots\}$: eigenfunctions of
-  $\hat{\mathbf{L}}^2,\hat{L}_z$ separate as
-  $\psi(r,\theta,\phi)=R(r)\,Y_{\ell m}(\theta,\phi)$, the spherical
-  harmonics $Y_{\ell m}$.  Single-valuedness
-  $Y_{\ell m}(\theta,\phi{+}2\pi)=Y_{\ell m}(\theta,\phi)$ forces $m$,
-  hence $\ell$, to be integer.  Radial functions and special functions
-  reappear in partial-wave scattering (Appendix A).
-* **Spin** $j=s=\tfrac12$: no spatial wavefunction, so no
-  single-valuedness constraint — half-integer is allowed.  The 2D
-  representation $\hat{S}_i=\frac{\hbar}{2}\hat{\sigma}_i$
-  (@eq-spin-map) has $\hat{\mathbf{S}}^2=\tfrac34\hbar^2$, with
-  $\hat{S}_z$ eigenstates $|\!\uparrow\rangle,|\!\downarrow\rangle$ and
-  eigenvalues $\pm\hbar/2$.
-
-**[END DRAFT]**
+This is closely analogous to the relationship between the momentum and
+translation operators discussed in @sec-momentum-operator.  We can
+prove it using @eq-rotation-def; see [Exercise N](#sec-basics-exercises).
 
 ## One-dimensional potentials
 
