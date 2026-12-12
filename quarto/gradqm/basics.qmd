@@ -350,7 +350,7 @@ $$
 \begin{aligned}\hat{H}_0 &= \left(E_0 - \frac{\hbar\Delta \omega}{2}\right) |g\rangle\langle g| + \left(E_0 + \frac{\hbar\Delta \omega}{2}\right) |e\rangle\langle e| \\&= E_0 - \frac{\hbar \Delta\omega}{2} \hat{\sigma}_3,\end{aligned}
 $$
 
-where $E_0$ is the average energy of the two states.  Let this atom be
+where $E_0$ is the average energy of the two states.  Let the atom be
 illuminated by an electromagnetic wave, or “driving field”, which
 induces transitions from the ground state to the excited state or vice
 versa.  The Hamiltonian then becomes
@@ -358,14 +358,16 @@ versa.  The Hamiltonian then becomes
 $$
 \hat{H}(t) = \hat{H}_0 - \frac{\hbar \Omega_d}{2} \Big(e^{-i\omega_d t} |e\rangle\langle g| + e^{i\omega_d t} |g\rangle\langle e| \Big).
 $$
-In the new term on the right, which arises from the driving field,
-$\omega_d$ is the angular frequency of the driving field, and
-$\Omega_d$ quantifies the field's strength, expressed as a frequency
-unit and called the **Rabi frequency**.  We will skip over how this
-term is derived, but you can convince yourself that it makes sense
-based on its features: (i) it is Hermitian, (ii) it is time-dependent
-with angular frequency $\omega_d$, and (iii) it induces transitions
-between the two atomic states.
+
+The new term on the right describes the effect of the driving field,
+and it depends on $\omega_d$ (the angular frequency of the driving
+field) and $\Omega_d$ (a parameter describing the driving strength,
+defined in units of frequency and called the **Rabi frequency**).  We
+will skip over how this driving term is derived, but you can convince
+yourself that it makes sense based on its features: (i) it is
+Hermitian, (ii) it is time-dependent with angular frequency
+$\omega_d$, and (iii) it induces transitions between the two atomic
+states.
 
 Using the basis $\{|g\rangle, |e\rangle\}$, we can write the
 full Hamiltonian as
@@ -657,22 +659,18 @@ where $\mathrm{IDFT}(\cdots)$ denotes the
 ## Wavefunctions {#sec-wavefunctions}
 
 Wavefunctions are quantum states represented by complex functions of
-continuous real variables, such as a position coordinate $x$:
+continuous real variables.  Let us consider the simplest case of
+wavefunctions depending on a single position coordinate $x$:
 
 $$|\psi\rangle \;\; \leftrightarrow \;\; \psi(x), \;x\in\mathbb{R}.$$ {#eq-wavefunction}
 
-For simplicity, we focus on the case of 1D space; the generalization
-to higher dimensions will be discussed later.  We will also assume,
-for now, that $x$ runs over the entire real line.
+(The generalization to higher dimensions will be handled later, in
+@sec-angular-momentum.)  Let us also suppose that space is infinite,
+so that $x$ runs over all of $\mathbb{R}$.  We can now proceed to
+formulate the theory of such wavefunctions, following more or less the
+same steps employed for lattice models in @sec-lattices.
 
-In formulating the theory of wavefunctions, we can follow the same
-logic that we used for lattice models in @sec-lattices, defining
-position eigenstates, momentum eigenstates, typical Hamiltonians, etc.
-The key difficulty we must deal with is that the position variable
-$x$, unlike the site indices in a lattice model, varies
-*continuously*.
-
-We can begin by observing that complex wavefunctions obey the axioms
+The first thing to note is that complex wavefunctions obey the axioms
 for complex vector spaces, since they can form linear combinations:
 
 $$c_1 |\psi_1\rangle + c_2 |\psi_2\rangle \;\;\leftrightarrow\;\; c_1 \psi_1(x) + c_2 \psi_2(x), \;\;\; c_1, c_2 \in \mathbb{C}.$$
@@ -685,21 +683,23 @@ meet these additional requirements, we require the wavefunctions to be
 
 $$\int_{-\infty}^\infty |\psi(x)|^2 \; dx < \infty.$$ {#eq-l2-normalizable}
 
-We will say more about what functions satisfy this condition.  For
-now, note that an example which does *not* satisfy it is the plane
-wave $\psi(x) = \exp(ikx)$, since
+We will say more shortly about what functions satisfy this.  For now,
+note that a function which does *not* qualify is the plane wave
+$\psi(x) = \exp(ikx)$, since
 
 $$\int_{-\infty}^\infty |e^{ikx}|^2 \; dx = \int_{-\infty}^\infty dx \rightarrow \infty.$$
 
-For functions that *do* satisfy @eq-l2-normalizable, we can define
+For square-integrable functions, which *do* satisfy
+@eq-l2-normalizable, we can define
 
 $$\langle \psi_1 | \psi_2 \rangle \equiv \int_{-\infty}^\infty \; \psi_1^*(x) \psi_2(x) \; dx,$$
 
 and show that this satisfies the inner product axioms.  Thereafter, a
-result called the [Riesz–Fischer theorem](https://en.wikipedia.org/wiki/Riesz%E2%80%93Fischer_theorem)
-ensures that the vector space is complete.  Hence, square-integrable
-complex functions form a complex Hilbert space.  The customary
-normalization of state vectors can be expressed as
+result called the [Riesz–Fischer
+theorem](https://en.wikipedia.org/wiki/Riesz%E2%80%93Fischer_theorem)
+ensures that the vector space is complete, so square-integrable
+complex functions form a valid complex Hilbert space.  We can express
+the customary normalization of state vectors like so:
 
 
 $$\langle \psi |\psi\rangle = \int_{-\infty}^\infty |\psi(x)|^2\; dx = 1.$$ {#eq-wavefunction-normalization}
@@ -713,17 +713,17 @@ $$\psi(x) = \langle x | \psi\rangle,$$
 
 where $|\psi\rangle$ is the state vector and $|x\rangle$ (the
 conjugate of $\langle x|$ in the above equation) is a **position
-eigenstate**—a state in which the particle possesses a definite
+eigenstate**: i.e., a state in which the particle has a definite
 position $x$.
 
 However, there are some peculiarities lurking here.  Since $x$ varies
-continuously, there is an uncountably infinite set of such
-eigenstates, spanning the Hilbert space of wavefunctions.  Hence, the
-resolution of the identity operator should have the form
+continuously, there is an uncountably infinite set of such eigenstates
+spanning the Hilbert space of wavefunctions, so the resolution of the
+identity operator should have the form
 
 $$\hat{I} = \int_{-\infty}^\infty dx \, |x\rangle \, \langle x|.$$ {#eq-x-identity-resolution}
 
-Unlike in @eq-resolution-of-identity, the discrete sum over eigenbasis
+Unlike @eq-resolution-of-identity, the discrete sum over eigenbasis
 states is replaced by an integral over the continuous variable $x$.
 If we left-multiply @eq-x-identity-resolution by $\langle x'|$, and
 right-multiply by any normalized state $|\psi\rangle$, we obtain
@@ -734,14 +734,13 @@ Therefore, we deduce that
 
 $$\langle x | x' \rangle = \delta(x-x').$$ {#eq-x-delta-norm}
 
-The position eigenstates are thus said to be **delta-normalized**;
-they cannot be normalized to unity, since $\langle x | x\rangle$ is
-ill-defined!  This also means that position eigenstates are not states
-in the usual sense—i.e., they are not vectors in the Hilbert space we
-established in @sec-wavefunctions.  Nonetheless, they are extremely
-useful when doing calculations with wavefunctions, in much the same
-way that delta functions are useful despite not being proper
-functions.
+This means the position eigenstates are explicitly *not* normalizable
+to unity, since $\langle x | x\rangle$ is ill-defined!  They are
+instead said to be **delta-normalized**.  This also means that
+position eigenstates are not states in the usual sense (i.e., they are
+not vectors in the Hilbert space).  Nonetheless, they are extremely
+useful for doing calculations, in much the same way that delta
+functions are useful despite not being proper functions.
 
 Using the position eigenstates, we can define the **position operator**
 
@@ -749,12 +748,12 @@ $$\hat{x} = \int_{-\infty}^\infty dx\; |x\rangle \, x \, \langle x |,$$ {#eq-x-o
 
 which satisfies $\hat{x}|x\rangle = x \,|x\rangle$.  Since the
 eigenvalues are continuous, we have to tweak the Born rule
-@eq-measurement for position measurements in the following way: if a
-particle is in a normalized state $|\psi\rangle$, then
+(@eq-measurement) for position measurements.  If a particle is in a
+normalized state $|\psi\rangle$, then let
 
 $$\rho(x) \equiv |\psi(x)|^2$$ {#eq-wavefunction-1d-prob-density}
 
-represents its **probability density**.  If we measure the particle's
+represent its **probability density**.  If we measure the particle's
 position, $\rho(x) \,dx$ is the probability to find it anywhere within
 a region of length $dx$ around $x$.  Note the dimensions: due to the
 normalization condition @eq-wavefunction-normalization, the
@@ -810,17 +809,18 @@ $$\begin{aligned}
   |x\rangle &= \frac{1}{\sqrt{2\pi}} \, \int dk \; e^{-ikx} |k\rangle. \end{aligned}$$
   
 Position and momentum are now treated on similar footing, with the
-integrals over $x$ and $k$ both taken over infinite spaces.  Moreover,
-the momentum eigenstates now satisfy
+integrals over $x$ and $k$ both taken over infinite spaces.
+Furthermore, the revised momentum eigenstates satisfy
 
 $$\begin{aligned}
   \langle x|k\rangle &= \frac{e^{ikx}}{\sqrt{2\pi}}, \\
   \langle k|k'\rangle &= \delta(k-k'), \\
   \hat{I} &= \int dk \;|k\rangle\,\langle k|.\end{aligned}$$
   
-These new $|k\rangle$ eigenstates are delta-normalized.  The first
-equation above can be interpreted as its wavefunction, with the caveat
-that this is *not* square-integrable.
+The first of these equations can be interpreted as the wavefunction
+for the momentum eigenstates.  Just like the position eigenstates, the
+momentum eigenstates are manifestly *not* square-integrable, but are
+instead delta-normalized.
 
 ### The momentum operator {#sec-momentum-operator}
 
@@ -859,7 +859,10 @@ $$\hat{U}_{\mathcal{T}}(\ell) \, \psi(x) = \psi(x-\ell).$$
 (Why $x-\ell$ and not $x+\ell$?  The new wavefunction is shifted by
 $+\ell$, so to get its value at any point $x$, we take the value of
 the *old*, untranslated wavefunction at $x-\ell$.)  If the
-wavefunction has a Taylor expansion,
+wavefunction has a Taylor expansion, then^[Note that this derivation
+is exact.  We are making use of the full Taylor expansion, as a formal
+infinite sum, not taking an approximation by truncating to the first
+few orders.]
 
 $$\begin{aligned}\psi(x-\ell) &= \psi(x) - \ell \frac{d\psi}{dx}(x) + \frac{\ell^2}{2} \frac{d^2\psi}{dx^2} + \cdots \\ &= \left[\sum_{n=0}^\infty \frac{(-\ell)^n}{n!} \frac{d^n}{dx^n}\right] \psi(x) \\ &= \left[\sum_{n=0}^\infty \frac{(-\ell)^n}{n!} \left(\frac{i}{\hbar}\hat{p}\right)^n\right] \psi(x) \\ &= \exp\left(-\frac{i\hat{p}\ell}{\hbar}\right) \psi(x).\end{aligned}$$
 
@@ -967,51 +970,49 @@ Furthermore, using @eq-x-p-comm-3d with @eq-L-operator, we can show that
 
 $$\left[\hat{L}_i,\hat{L}_j\right] = i\hbar\,\epsilon_{ijk}\,\hat{L}_k.$$ {#eq-L-commutators}
 
-This exactly matches @eq-Lie-algebra, the set of commutation relations
+This exactly matches @eq-Lie-algebra, the commutation relations
 defining the Lie algebra $\mathfrak{su}(2)$, which we previously
 encountered while studying Pauli matrices and spin.  Both
 $\hat{\mathbf{L}}$ and the earlier spin operators are instances of
 angular momentum operators.  For specificity, $\hat{\mathbf{L}}$ is
 called **orbital angular momentum**, as it describes the angular
-momentum associated with the motion of a wavefunction, and how it
-“orbits” around the coordinate origin.  This distinguishes it from
-spin angular momentum $\hat{\mathbf{S}}$, which is an intrinsic
-quantity not tied directly to spatial motion.  Whenever we are
-agnostic about whether the angular momentum is spin or orbital, we use
-$\hat{\mathbf{J}}$ to denote the angular momentum operators.
+momentum associated with how a wavefunction “orbits” around the
+coordinate origin.  This distinguishes it from spin angular momentum
+$\hat{\mathbf{S}}$, which is an intrinsic quantity not tied directly
+to spatial motion.  Whenever we are agnostic about whether the angular
+momentum is spin or orbital, we use $\hat{\mathbf{J}}$ to denote the
+angular momentum operators.
 
 Using only the Lie algebra, we can derive the eigenvalues for angular
-momentum operators.  We will skip the derivation, which is found in
-many textbooks.  The key step is to consider the operator
+momentum operators.  We will skip the details, which are found in many
+textbooks.  The key step is to consider the operator
 
 $$\hat{\mathbf{J}}^2 = \sum_{i=1,2,3} \hat{J}_i^2,$$
 
-which represents the square of the total angular momentum.  Using the
-Lie algebra @eq-Lie-algebra, we can show that
+which represents the square of the total angular momentum.  Using
+@eq-Lie-algebra, we can show that
 
 $$\left[\hat{\mathbf{J}}^2,\hat{J}_i\right]=0, \;\;\; i = 1,2,3.$$
 
-This implies that we can simultaneously diagonalize
-$\hat{\mathbf{J}}^2$ and any one of the $\hat{J}_i$ operators.  Let's
-say we choose to diagonalize with $\hat{J}_3$.  After a bit more math
-(again relying on just the Lie algebra), we find that the eigenvectors
-and eigenvalues must satisfy
+This implies that $\hat{\mathbf{J}}^2$ can be simultaneously
+diagonalized with any of the $\hat{J}_i$ operators.  Let's say we
+choose to diagonalize with $\hat{J}_3$.  After a bit more math (again
+relying on just the Lie algebra), we find that the eigenvectors and
+eigenvalues must satisfy
 
 $$\left\{\begin{aligned}\hat{\mathbf{J}}^2|j,m\rangle &= j(j+1)\hbar^2\,|j,m\rangle, \\ \hat{J}_z|j,m\rangle &= m\hbar\,|j,m\rangle \end{aligned}\right.\quad\mathrm{where}\;\;\; \left\{\begin{aligned} j&\in\left\{0,\tfrac12,1,\tfrac32,\dots\right\}, \\ m &\in \left\{-j, -j+1, \dots, j\right\}.  \end{aligned}\right.$$
 
-This is the general result, but the actual eigenvalues for spin and
-orbital angular momentum are further constrained as follows:
+This is the general result, but the actual eigenvalues for a given
+system are further constrained as follows:
 
 * For *spin* angular momentum, the quantum number $j \equiv s$ is a
   constant for each particle type.  For example, electrons have $s =
   1/2$ (i.e., they are “spin-half” particles); you will never
-  encounter an electron with another other value of $s$.
+  encounter an electron with any other value of $s$.
 
-* For *orbital* angular momentum, for which the angular momentum
-  operators are not purely abstract but defined by @eq-orbital-L,
-  there turns out to be an additional constrant — the quantum number
-  $j$ can only take on integer values (see @sec-appendix-a):
-  $$\ell = j \in \{0, 1, 2, \dots\}.$$
+* For *orbital* angular momentum, the quantum number $j$ can only take
+  on integer values: $$\ell = j \in \{0, 1, 2, \dots\}.$$ For details,
+  see @sec-appendix-a.
 
 ### Rotation operators
 
@@ -1026,10 +1027,10 @@ where $\hat{U}_{\mathcal{R}}$ is some unitary operator acting on
 quantum wavefunctions.  Note that the input to $\psi$ on the rightmost
 side involves $\mathcal{R}^{-1}$ and not $\mathcal{R}$, because we
 work out the rotated wavefunction at each $\mathbf{r}$ by *reversing*
-the rotation, and asking what value the *old* wavefunction had at
-$\mathcal{R}^{-1}\mathbf{r}$.  We are therefore describing a so-called
-**active rotation** (as opposed to **passive rotation**, which
-involves rotating the coordinate system rather than the state).
+the rotation and asking what value the *old* wavefunction had at
+$\mathcal{R}^{-1}\mathbf{r}$.^[This means we are describing a
+so-called **active rotation** — as opposed to a **passive rotation**,
+which involves rotating the coordinate system rather than the state.]
 
 It turns out that if $\mathcal{R}$ is a counterclockwise rotation by
 angle $\phi$ around the unit vector $\mathbf{n}$, then
@@ -1040,65 +1041,89 @@ This is closely analogous to the relationship between the momentum and
 translation operators discussed in @sec-momentum-operator.  We can
 prove it using @eq-rotation-def; see [Exercise N](#sec-basics-exercises).
 
-## One-dimensional potentials
+We can use this to express angular momentum operators for any axis,
+not just the three Cartesian coordinate axes we started out with.  Let
+$\hat{J}_{\mathbf{n}}$ denote the angular momentum operator for a
+rotation axis $\mathbf{n}$.  Then what is the angular momentum
+operator for another axis $\mathbf{n}' = \mathcal{R}\mathbf{n}$?  To
+work this out, consider how $\hat{J}_{\mathbf{n}}$ acts on an
+arbitrary wavefunction $\psi_1$:
 
-**[DRAFT — point form; expand into prose before finalizing]**
+$$\hat{J}_{\mathbf{n}} \psi_1(\mathbf{r}) = \psi_2(\mathbf{r}).$$
 
-- Now we have the tools to solve the TISE for canonical 1D potentials;
-  Chapters 2–3 take these solutions for granted.
-- General facts for piecewise-constant $V(x)$:
-  - $\psi$ and $\psi'$ are continuous at each interface (unless $V$
-    contains a $\delta$-singularity, where $\psi'$ jumps; see Chapter 2).
-  - Bound states ($E$ below the potential at infinity) are normalizable
-    and discrete; scattering states are non-normalizable and continuous
-    — this is developed in Chapter 3.
+Evidently, if we subject both $\psi_1$ and $\psi_2$ to a rotation
+$\mathcal{R}$, then $\hat{J}_{\mathbf{n}'}$ must act in the same way
+on those rotated wavefunctions:
 
-### Infinite square well
+$$\begin{aligned}\hat{J}_{\mathbf{n}'} \left(\hat{U}_{\mathcal{R}} \psi_1\right) &= \hat{U}_{\mathcal{R}} \psi_2 \\ \Rightarrow\;\;\; \hat{U}_{\mathcal{R}}^\dagger \hat{J}_{\mathbf{n}'} \hat{U}_{\mathcal{R}} \psi_1 &= \psi_2.\end{aligned}$$
 
-- $V=0$ for $0<x<L$, $V=\infty$ otherwise; $\psi(0)=\psi(L)=0$.
-- Solutions: $\psi_n(x)=\sqrt{\frac2L}\,\sin\!\left(\frac{n\pi x}{L}\right)$, $\quad E_n=\frac{\pi^2\hbar^2n^2}{2mL^2}$, $\;n=1,2,3,\dots$.
-- Discrete spectrum; the zero-point energy $E_1>0$ is a consequence of
-  confinement (there is no $n=0$ state).
+But this must hold for any wavefunction, so
 
-### Finite square well (recap only)
+$$\hat{U}_{\mathcal{R}}^\dagger \hat{J}_{\mathcal{R}\mathbf{n}} \hat{U}_{\mathcal{R}} = \hat{J}_{\mathbf{n}} \;\;\;\Leftrightarrow \;\;\; \hat{J}_{\mathcal{R}\mathbf{n}} = \hat{U}_{\mathcal{R}} \hat{J}_{\mathbf{n}} \hat{U}_{\mathcal{R}}^\dagger.$$
 
-- $V(x)=-U$ for $|x|<a$, $V=0$ otherwise.  Bound states are even or odd,
-  with tails $e^{\mp\kappa|x|}$ outside; matching $\psi,\psi'$ at
-  $|x|=a$ fixes the discrete energies.
-- Full treatment (bound vs. free spectra, counting, numerics) is in
-  Chapter 3.
 
-### Harmonic oscillator via ladder operators
 
-- $\hat{H}=\frac{\hat{p}^2}{2m}+\frac12 m\omega^2\hat{x}^2$.
-- Define $a=\sqrt{\frac{m\omega}{2\hbar}}\big(\hat{x}+\frac{i\hat{p}}{m\omega}\big)$, $a^\dagger=\sqrt{\frac{m\omega}{2\hbar}}\big(\hat{x}-\frac{i\hat{p}}{m\omega}\big)$; from $[\hat{x},\hat{p}]=i\hbar$ one gets $[a,a^\dagger]=1$.
-- Invert: $\hat{x}=\sqrt{\frac{\hbar}{2m\omega}}(a+a^\dagger)$, $\hat{p}=-i\sqrt{\frac{m\omega\hbar}{2}}(a-a^\dagger)$.
-- $\hat{H}=\hbar\omega\big(a^\dagger a+\frac12\big)$; number operator $\hat{N}=a^\dagger a$.
-- Spectrum: $E_n=\hbar\omega(n+\frac12)$, $n=0,1,2,\dots$; ladder rules $a|n\rangle=\sqrt n\,|n{-}1\rangle$, $a^\dagger|n\rangle=\sqrt{n{+}1}\,|n{+}1\rangle$; the ground state $a|0\rangle=0$ gives the Gaussian $\psi_0(x)\propto e^{-m\omega x^2/2\hbar}$.
-- This is the template for boson operators (Chapter 5) and coherent
-  states (Appendix E).
 
-### Tunneling
 
-- Rectangular barrier with $E<V_0$: the wavefunction decays
-  exponentially inside the barrier but is nonzero on the far side —
-  transmission with no classical counterpart.
-- The simplest solvable case (a $\delta$-potential) is worked out fully
-  as a scattering problem in Chapter 2.
+<!-- ## One-dimensional potentials -->
 
-### Variational principle
+<!-- **[DRAFT — point form; expand into prose before finalizing]** -->
 
-- Statement: for any normalized trial state $\psi$,
-  $$\langle\psi|\hat{H}|\psi\rangle \;\ge\; E_0,$$
-  where $E_0$ is the ground-state energy; equality iff $\psi$ is
-  proportional to the ground state.
-- Proof sketch: expand $\psi=\sum_n c_n|n\rangle$ in the eigenbasis, so
-  $\langle H\rangle=\sum_n|c_n|^2E_n\ge E_0\sum_n|c_n|^2=E_0$.
-- Used in Chapter 3 to prove the existence of bound states and to
-  estimate energies; e.g. a Gaussian trial for the oscillator recovers
-  $\langle H\rangle\ge\frac12\hbar\omega$.
+<!-- - Now we have the tools to solve the TISE for canonical 1D potentials; -->
+<!--   Chapters 2–3 take these solutions for granted. -->
+<!-- - General facts for piecewise-constant $V(x)$: -->
+<!--   - $\psi$ and $\psi'$ are continuous at each interface (unless $V$ -->
+<!--     contains a $\delta$-singularity, where $\psi'$ jumps; see Chapter 2). -->
+<!--   - Bound states ($E$ below the potential at infinity) are normalizable -->
+<!--     and discrete; scattering states are non-normalizable and continuous -->
+<!--     — this is developed in Chapter 3. -->
 
-**[END DRAFT]**
+<!-- ### Infinite square well -->
+
+<!-- - $V=0$ for $0<x<L$, $V=\infty$ otherwise; $\psi(0)=\psi(L)=0$. -->
+<!-- - Solutions: $\psi_n(x)=\sqrt{\frac2L}\,\sin\!\left(\frac{n\pi x}{L}\right)$, $\quad E_n=\frac{\pi^2\hbar^2n^2}{2mL^2}$, $\;n=1,2,3,\dots$. -->
+<!-- - Discrete spectrum; the zero-point energy $E_1>0$ is a consequence of -->
+<!--   confinement (there is no $n=0$ state). -->
+
+<!-- ### Finite square well (recap only) -->
+
+<!-- - $V(x)=-U$ for $|x|<a$, $V=0$ otherwise.  Bound states are even or odd, -->
+<!--   with tails $e^{\mp\kappa|x|}$ outside; matching $\psi,\psi'$ at -->
+<!--   $|x|=a$ fixes the discrete energies. -->
+<!-- - Full treatment (bound vs. free spectra, counting, numerics) is in -->
+<!--   Chapter 3. -->
+
+<!-- ### Harmonic oscillator via ladder operators -->
+
+<!-- - $\hat{H}=\frac{\hat{p}^2}{2m}+\frac12 m\omega^2\hat{x}^2$. -->
+<!-- - Define $a=\sqrt{\frac{m\omega}{2\hbar}}\big(\hat{x}+\frac{i\hat{p}}{m\omega}\big)$, $a^\dagger=\sqrt{\frac{m\omega}{2\hbar}}\big(\hat{x}-\frac{i\hat{p}}{m\omega}\big)$; from $[\hat{x},\hat{p}]=i\hbar$ one gets $[a,a^\dagger]=1$. -->
+<!-- - Invert: $\hat{x}=\sqrt{\frac{\hbar}{2m\omega}}(a+a^\dagger)$, $\hat{p}=-i\sqrt{\frac{m\omega\hbar}{2}}(a-a^\dagger)$. -->
+<!-- - $\hat{H}=\hbar\omega\big(a^\dagger a+\frac12\big)$; number operator $\hat{N}=a^\dagger a$. -->
+<!-- - Spectrum: $E_n=\hbar\omega(n+\frac12)$, $n=0,1,2,\dots$; ladder rules $a|n\rangle=\sqrt n\,|n{-}1\rangle$, $a^\dagger|n\rangle=\sqrt{n{+}1}\,|n{+}1\rangle$; the ground state $a|0\rangle=0$ gives the Gaussian $\psi_0(x)\propto e^{-m\omega x^2/2\hbar}$. -->
+<!-- - This is the template for boson operators (Chapter 5) and coherent -->
+<!--   states (Appendix E). -->
+
+<!-- ### Tunneling -->
+
+<!-- - Rectangular barrier with $E<V_0$: the wavefunction decays -->
+<!--   exponentially inside the barrier but is nonzero on the far side — -->
+<!--   transmission with no classical counterpart. -->
+<!-- - The simplest solvable case (a $\delta$-potential) is worked out fully -->
+<!--   as a scattering problem in Chapter 2. -->
+
+<!-- ### Variational principle -->
+
+<!-- - Statement: for any normalized trial state $\psi$, -->
+<!--   $$\langle\psi|\hat{H}|\psi\rangle \;\ge\; E_0,$$ -->
+<!--   where $E_0$ is the ground-state energy; equality iff $\psi$ is -->
+<!--   proportional to the ground state. -->
+<!-- - Proof sketch: expand $\psi=\sum_n c_n|n\rangle$ in the eigenbasis, so -->
+<!--   $\langle H\rangle=\sum_n|c_n|^2E_n\ge E_0\sum_n|c_n|^2=E_0$. -->
+<!-- - Used in Chapter 3 to prove the existence of bound states and to -->
+<!--   estimate energies; e.g. a Gaussian trial for the oscillator recovers -->
+<!--   $\langle H\rangle\ge\frac12\hbar\omega$. -->
+
+<!-- **[END DRAFT]** -->
 
 ## Exercises {#sec-basics-exercises}
 
@@ -1154,8 +1179,6 @@ prove it using @eq-rotation-def; see [Exercise N](#sec-basics-exercises).
 	$$\left[\hat{\sigma}_i, \hat{\sigma}_j\right] = 2i\epsilon_{ijk}\, \hat{\sigma}_k.$$
     You may also show that the other sign choice is nothing but a
     permutation of the matrix labels.
-
-**[DRAFT — point form; expand into prose before finalizing]**
 
 3. Derive the identity
 
@@ -1214,4 +1237,3 @@ eigenstates in the $L \rightarrow \infty$ limit.
    Chapter 3.)
 
 
-**[END DRAFT]**
