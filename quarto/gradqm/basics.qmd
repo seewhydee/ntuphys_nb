@@ -1026,7 +1026,7 @@ Suppose we have a system that can be rotated in 3D space, such as one
 represented by a wavefunction $\psi(\mathbf{r})$.  When we rotate the
 system by some rotation matrix $\mathcal{R}$ (a $3\times 3$ orthogonal
 matrix), that must be equivalent to acting on the state with some
-unitary matrix $\hat{U}_\mathcal{R}$, called the **rotation
+unitary operator $\hat{U}_\mathcal{R}$, called the **rotation
 operator**:
 
 $$\psi_{\textrm{rotated}}(\mathbf{r}) = \hat{U}_{\mathcal{R}} \psi = \psi(\mathcal{R}^{-1}\mathbf{r}).$$ {#eq-wavefunction-rotation}
@@ -1040,60 +1040,62 @@ so-called **active rotation**, whereby the *physical system* is
 rotated — as opposed to a **passive rotation**, which involves
 rotating the coordinates.]
 
-What is $\hat{U}_{\mathcal{R}}$?  Before working this out, we must
-understand how the angular momentum operators transform under
-rotation.  Let $\hat{J}_{\mathbf{n}}$ denote the angular momentum
-around an arbitrary axis $\mathbf{n}$.  We postulate that this has a
-vector-like linear decomposition,
+What is $\hat{U}_{\mathcal{R}}$?  We can figure it out from two
+assumptions:
 
-$$\hat{J}_{\mathbf{n}} \equiv \sum_{i} n_i\, \hat{J}_i.$$ {#eq-J-cartesian-decomp}
+* The observable corresponding to the angular momentum around any axis
+$\mathbf{n}$ (where $|\mathbf{n}|=1$) is $$\hat{J}_{\mathbf{n}} \equiv
+\sum_{i} n_i\, \hat{J}_i.$$ {#eq-J-cartesian-decomp}
 
-The angular momentum should be “rotationally covariant”, meaning that
-measuring $\hat{J}_{\mathbf{n}}$ is equivalent to rotating the system
-to any other axis $\mathbf{n}'$, measuring $\hat{J}_{\mathbf{n}'}$,
-and rotating back.  Hence,
-
-$$\hat{U}_{\mathcal{R}}^\dagger \,\hat{J}_{\mathcal{R}\mathbf{n}} \, \hat{U}_{\mathcal{R}} = \hat{J}_{\mathcal{n}} \;\;\;\textrm{for~all}\;\mathcal{R},\mathbf{n}.$$
-
-Replacing $\mathbf{n} \rightarrow \mathcal{R}^{-1}\mathbf{n} =
-\mathcal{R}^{T}\mathbf{n}$ in this equation gives
-$\hat{U}_{\mathcal{R}}^\dagger \,\hat{J}_{\mathbf{n}} \,
-\hat{U}_{\mathcal{R}} = \hat{J}_{\mathcal{R}^{T}\mathcal{n}}$.
-Plugging @eq-J-cartesian-decomp into both sides, and noting that this
-holds for any $\mathbf{n}$, leads us to the transformation formula
-
-$$\hat{U}_{\mathcal{R}}^\dagger \hat{J}_i \hat{U}_{\mathcal{R}} = \sum_j \mathcal{R}_{ij} \hat{J}_j\;\;\;\textrm{for~all}\;\mathcal{R}.$$ {#eq-angular-momentum-transform}
-
-Next, we postulate the following form for the rotation operator, when
-rotating about Cartesian axis $i$ by a counterclockwise angle $\phi$:
-
-$$\hat{U}_i(\phi) = e^{-i\phi \hat{J}_i / \hbar}.$$ {#eq-cartesian-rotation}
-
+* For a rotation about any Cartesian axis $i$ by a counterclockwise angle
+$\phi$, the rotation operator is $$\hat{U}_i(\phi) = e^{-i\phi \hat{J}_i / \hbar}.$$ {#eq-cartesian-rotation}
 This is directly analogous to how the momentum and translation
 operators are related (see @sec-momentum-operator), with the rotation
-angle taking the role of the position coordinate.  This then
-generalizes to an arbitrary rotation.  Let
-$\mathcal{R}(\mathbf{n},\phi)$ denote a counterclockwise rotation of
-$\phi$ around an arbitrary axis $\mathbf{n}$.  Such an axis can also
-be expressed as a rotation from any Cartesian axis by taking
-$\mathbf{n} = \mathcal{R}_{\mathbf{n},i} \mathbf{e}_i$ for some
-rotation matrix $\mathcal{R}_{\mathbf{n},i}$.  The rotation matrix
-thus decomposes into
+angle taking the role of the position coordinate.
+
+With these assumptions, let us study how rotations affect angular
+momentum.  Angular momentum should be a “rotationally covariant”
+observable, meaning that measuring $\hat{J}_{\mathbf{n}}$, with any
+axis $\mathbf{n}$, must be equivalent to rotating the system by any
+$\mathcal{R}$, measuring $\hat{J}_{\mathcal{R}\mathbf{n}}$, and
+rotating back.  Hence,
+
+$$\hat{U}_{\mathcal{R}}^\dagger \,\hat{J}_{\mathcal{R}\mathbf{n}} \, \hat{U}_{\mathcal{R}} = \hat{J}_{\mathbf{n}}$$ {#eq-rotational-covariance}
+
+for all $\mathcal{R},\mathbf{n}$.  This can be re-stated as the
+transformation formula
+
+$$\hat{U}_{\mathcal{R}}^\dagger \hat{J}_i \hat{U}_{\mathcal{R}} = \sum_j \mathcal{R}_{ij} \hat{J}_j.$$ {#eq-angular-momentum-transform}
+
+To see this, plug $\mathcal{R}\mathbf{n} = \mathbf{e}_i
+\Leftrightarrow n_j = \sum_k (\mathcal{R}^{-1})_{jk} \delta_{ik}$ into
+@eq-rotational-covariance, then use the orthogonality of $\mathcal{R}$
+and @eq-J-cartesian-decomp.  Alternatively, it can be derived directly
+from @eq-J-cartesian-decomp and the Lie algebra, hence validating
+rotational covariance; see [Exercise 10](#sec-basics-exercises).
+
+Using this, we can express $\hat{U}_\mathcal{R}$ for arbitrary
+rotations.  Let $\mathcal{R}(\mathbf{n},\phi)$ denote a
+counterclockwise rotation of $\phi$ around an axis $\mathbf{n}$.  The
+axis can also be expressed as a rotation from any Cartesian axis $i$
+by taking $\mathbf{n} = \mathcal{R}_{\mathbf{n},i} \mathbf{e}_i$ for
+some rotation matrix $\mathcal{R}_{\mathbf{n},i}$.  The rotation
+matrix decomposes into
 
 $$\mathcal{R}(\mathbf{n},\phi) = \mathcal{R}_{\mathbf{n},i} \mathcal{R}_i(\phi) \mathcal{R}_{\mathbf{n},i}^{-1},$$
 
-where $\mathcal{R}_i(\phi)$ denotes the elementary rotation around
-axis $i$.  Intuitively, this says $\mathcal{R}(\mathbf{n},\phi)$ can
-be implemented by rotating the system from the $\mathbf{n}$ axis to
-the $i$ axis, turning counterclockwise by $\phi$, then rotating back.
-The rotation operator must decompose similarly:
+where $\mathcal{R}_i(\phi)$ is a rotation by $\phi$ around axis $i$.
+Intuitively, this says $\mathcal{R}(\mathbf{n},\phi)$ can be performed
+by rotating $\mathbf{n}$ to the $i$ axis, turning counterclockwise
+around $i$ by $\phi$, then rotating back.  But the rotation operator
+must decompose into the same sequence of actions, so
 
 $$\begin{aligned} \hat{U}_{\mathcal{R}(\mathbf{n},\phi)} &= \hat{U}_{\mathcal{R}_{\mathbf{n},i}} \hat{U}_i(\phi) \hat{U}_{\mathcal{R}_{\mathbf{n},i}}^{\dagger} \\ &= \exp\left[-\frac{i\phi}{\hbar} \hat{U}_{\mathcal{R}_{\mathbf{n},i}} \hat{J}_i \hat{U}_{\mathcal{R}_{\mathbf{n},i}}^{\dagger} \right] \\ &= e^{-i\phi \hat{J}_{\mathbf{n}}/\hbar}.\end{aligned}$$ {#eq-Jn-identity}
 
 In the first step, we have used $\hat{U}_{\mathcal{R}^{-1}} =
-\hat{U}_{\mathcal{R}}^{-1} = \hat{U}_{\mathcal{R}}^{\dagger}$, and in
-the second step we have used @eq-cartesian-rotation together with a
-resummation of the exponential.
+\hat{U}_{\mathcal{R}}^{-1} = \hat{U}_{\mathcal{R}}^{\dagger}$; in the
+second step we used @eq-cartesian-rotation and resummed the
+exponential; and in the final step we used @eq-angular-momentum-transform.
 
 ... Finally, show that the orbital angular momentum operators actually
 rotate wavefunction according to @eq-wavefunction-rotation...
@@ -1257,7 +1259,7 @@ eigenstates in the $L \rightarrow \infty$ limit.
    $\langle\hat{\sigma}_3\rangle(t)$.  Interpret the result as
    precession.
 
-10. (Rotation matrix) Derive @eq-unitary-rotation.
+10. (Rotation matrix) Derive @eq-angular-momentum-transform.  Hence, prove the covariance property @eq-rotational-covariance.
 
 11. (Harmonic oscillator) From $[x,p]=i\hbar$, prove $[a,a^\dagger]=1$,
    and re-derive $E_n=\hbar\omega(n+\tfrac12)$ from
