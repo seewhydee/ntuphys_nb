@@ -942,7 +942,7 @@ which group together the position and momentum operators in each
 direction.  Note that the 1D momentum operator @eq-momentum-deriv
 generalizes to a constant times the gradient:
 
-$$\hat{\mathbf{p}} = \begin{pmatrix}-i\hbar\,\partial/\partial x_1 \\ -i\hbar\,\partial/\partial x_2 \\ -i\hbar\,\partial/\partial x_3 \end{pmatrix} = -i\hbar\nabla.$$
+$$\hat{\mathbf{p}} = \begin{pmatrix}-i\hbar\,\partial/\partial x_1 \\ -i\hbar\,\partial/\partial x_2 \\ -i\hbar\,\partial/\partial x_3 \end{pmatrix} = -i\hbar\nabla.$$ {#eq-p-gradient}
 
 Therefore the 1D canonical commutation relation,
 @eq-canonical-commutation-1d, generalizes to
@@ -1018,16 +1018,20 @@ system are further constrained as follows:
 
 * For *orbital* angular momentum, the quantum number $j$ can only take
   on integer values: $$\ell = j \in \{0, 1, 2, \dots\}.$$ For details,
-  see @sec-appendix-a.
+  see @sec-appendix-a and [Exercise 11](#sec-basics-exercises).
 
-### Rotation operators
+### Rotation operators {#sec-rotation-operators}
 
 Suppose we have a system that can be rotated in 3D space, such as one
 represented by a wavefunction $\psi(\mathbf{r})$.  When we rotate the
-system by some rotation matrix $\mathcal{R}$ (a $3\times 3$ orthogonal
-matrix), that must be equivalent to acting on the state with some
-unitary operator $\hat{U}_\mathcal{R}$, called the **rotation
-operator**:
+system by some rotation matrix $\mathcal{R}$ (a $3\times 3$ *special*
+orthogonal matrix, i.e. an orthogonal matrix with
+$\det\mathcal{R}=+1$), that must be equivalent to acting on the state
+with some unitary operator $\hat{U}_\mathcal{R}$, called the **rotation
+operator**:^[This restriction is not merely cosmetic: angular momentum
+is a pseudovector, so for an improper rotation ($\det\mathcal{R}=-1$)
+the right-hand side of @eq-angular-momentum-transform would need an
+extra factor of $\det\mathcal{R}$.]
 
 $$\psi_{\textrm{rotated}}(\mathbf{r}) = \hat{U}_{\mathcal{R}} \psi = \psi(\mathcal{R}^{-1}\mathbf{r}).$$ {#eq-wavefunction-rotation}
 
@@ -1074,8 +1078,8 @@ and @eq-J-cartesian-decomp.  Alternatively, it can be derived directly
 from @eq-J-cartesian-decomp and the Lie algebra, hence validating
 rotational covariance; see [Exercise 10](#sec-basics-exercises).
 
-Using this, we can express $\hat{U}_\mathcal{R}$ for arbitrary
-rotations.  Let $\mathcal{R}(\mathbf{n},\phi)$ denote a
+Using these results, we can express $\hat{U}_\mathcal{R}$ for
+arbitrary rotations.  Let $\mathcal{R}(\mathbf{n},\phi)$ denote a
 counterclockwise rotation of $\phi$ around an axis $\mathbf{n}$.  The
 axis can also be expressed as a rotation from any Cartesian axis $i$
 by taking $\mathbf{n} = \mathcal{R}_{\mathbf{n},i} \mathbf{e}_i$ for
@@ -1090,15 +1094,18 @@ by rotating $\mathbf{n}$ to the $i$ axis, turning counterclockwise
 around $i$ by $\phi$, then rotating back.  But the rotation operator
 must decompose into the same sequence of actions, so
 
-$$\begin{aligned} \hat{U}_{\mathcal{R}(\mathbf{n},\phi)} &= \hat{U}_{\mathcal{R}_{\mathbf{n},i}} \hat{U}_i(\phi) \hat{U}_{\mathcal{R}_{\mathbf{n},i}}^{\dagger} \\ &= \exp\left[-\frac{i\phi}{\hbar} \hat{U}_{\mathcal{R}_{\mathbf{n},i}} \hat{J}_i \hat{U}_{\mathcal{R}_{\mathbf{n},i}}^{\dagger} \right] \\ &= e^{-i\phi \hat{J}_{\mathbf{n}}/\hbar}.\end{aligned}$$ {#eq-Jn-identity}
+$$\begin{aligned} \hat{U}_{\mathcal{R}(\mathbf{n},\phi)} &= \hat{U}_{\mathcal{R}_{\mathbf{n},i}} \hat{U}_i(\phi) \hat{U}_{\mathcal{R}_{\mathbf{n},i}}^{\dagger} \\ &= \exp\left[-\frac{i\phi}{\hbar} \hat{U}_{\mathcal{R}_{\mathbf{n},i}} \hat{J}_i \hat{U}_{\mathcal{R}_{\mathbf{n},i}}^{\dagger} \right] \\ &= e^{-i\phi \hat{J}_{\mathbf{n}}/\hbar}.\end{aligned}$$ {#eq-rotation-operator-n}
 
 In the first step, we have used $\hat{U}_{\mathcal{R}^{-1}} =
 \hat{U}_{\mathcal{R}}^{-1} = \hat{U}_{\mathcal{R}}^{\dagger}$; in the
 second step we used @eq-cartesian-rotation and resummed the
 exponential; and in the final step we used @eq-angular-momentum-transform.
 
-... Finally, show that the orbital angular momentum operators actually
-rotate wavefunction according to @eq-wavefunction-rotation...
+Finally, we can verify that @eq-rotation-operator-n, when applied to
+wavefunctions, indeed rotates them as advertised in
+@eq-wavefunction-rotation.  The details are left as [Exercise
+11](#sec-basics-exercises).
+
 
 <!-- ## One-dimensional potentials -->
 
@@ -1227,8 +1234,7 @@ $$\hat{U}_3(\theta) \,\hat{\sigma}_1\, \hat{U}_3^\dagger(\theta) = \hat{\sigma}_
 
 5. (Quantum walk) Derive the group velocity of a wavepacket in the lattice.
 
-6. Probability conservation on the lattice
-
+6. Probability conservation on the lattice.
   Site probabilities $P_n(t)=|\psi_n(t)|^2$ sum to one:
   $\sum_n P_n=1$ at all $t$. With the hopping Hamiltonian, probability flows between neighboring
   sites.  Define the discrete current
@@ -1261,15 +1267,46 @@ eigenstates in the $L \rightarrow \infty$ limit.
 
 10. (Rotation matrix) Derive @eq-angular-momentum-transform.  Hence, prove the covariance property @eq-rotational-covariance.
 
-11. (Harmonic oscillator) From $[x,p]=i\hbar$, prove $[a,a^\dagger]=1$,
+11. In @eq-rotation-operator-n, we derived the rotation operator for a
+    general rotation operator:
+    $$\hat{U}_{\mathcal{R}(\mathbf{n},\phi)} = e^{-i\phi
+    \hat{J}_{\mathbf{n}}/\hbar}.$$ In this problem, we want to show
+    that after substituting in the orbital angular momentum
+    $\hat{\mathbf{J}} = \hat{\mathbf{L}} =
+    \hat{\mathbf{r}}\times\hat{\mathbf{p}}$, this operator indeed
+    rotates wavefunctions counterclockwise by $\phi$ around axis
+    $\mathbf{n}$.
+
+    (a) Using @eq-p-gradient, and the cyclic triple product identity,
+    show that
+    $$\hat{U}_{\mathcal{R}(\mathbf{n},\phi)} = \exp\left[-\phi\left(\mathbf{n}\times\mathbf{r}\right)\cdot\nabla\right].$$ {#eq-orbital-rotation-gradient}
+
+    (b) Take $\mathbf{n} = \mathbf{e}_3$.  In spherical (or if you
+    prefer cylindrical coordinates), show that
+    $$\hat{U}_{\mathcal{R}(\mathbf{n},\phi)} = \exp\left[-\phi
+    \frac{\partial}{\partial\varphi}\right],$$ where $\varphi$ is the
+    azimuthal coordinate around $\mathbf{e}_3$.  Hence, prove that
+    $$e^{-i\phi\hat{L}_3/\hbar}\,\psi(r,\theta,\varphi) =
+    \psi(r,\theta,\varphi-\phi).$${#eq-e3-rotation} (Hint: see how we
+    handled the translation operator in @sec-momentum-operator.)
+
+    (c) Complete the argument to show that, for a general rotation
+    axis $\mathbf{n}$,
+    $$\hat{U}_{\mathcal{R}(\mathbf{n},\phi)}\psi(\mathbf{r})
+    = \psi\left(\mathcal{R}(\mathbf{n},\phi)^{-1}\mathbf{r}\right).$$
+
+    (d) Using @eq-e3-rotation, explain why the eigenvalues of
+    $\hat{L}_3$ must be restricted to integer multiples of $\hbar$
+    (specifically, half-integer multiples are not allowed).
+
+12. (Harmonic oscillator) From $[x,p]=i\hbar$, prove $[a,a^\dagger]=1$,
    and re-derive $E_n=\hbar\omega(n+\tfrac12)$ from
    $\hat{H}=\hbar\omega(a^\dagger a+\tfrac12)$.  Find $\psi_0(x)$ from
    $a|0\rangle=0$.
 
-12. (Variational principle) Use the normalized Gaussian trial state
+13. (Variational principle) Use the normalized Gaussian trial state
    $\psi(x;\gamma)=\left(\frac{2\gamma}{\pi}\right)^{1/4}e^{-\gamma x^2}$
    for the oscillator; compute $\langle H\rangle$ as a function of
    $\gamma$ and minimize it.  (This is the same trick used in
    Chapter 3.)
-
 
