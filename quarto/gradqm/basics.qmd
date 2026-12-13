@@ -974,7 +974,7 @@ because $\epsilon_{ijk} = 0$ whenever $j=k$.
 
 Furthermore, using @eq-x-p-comm-3d with @eq-L-operator, we can show that
 
-$$\left[\hat{L}_i,\hat{L}_j\right] = i\hbar\,\epsilon_{ijk}\,\hat{L}_k.$$ {#eq-L-commutators}
+$$\left[\hat{L}_i,\hat{L}_j\right] = i\hbar\,\sum_k \epsilon_{ijk}\,\hat{L}_k.$$ {#eq-L-commutators}
 
 This exactly matches @eq-Lie-algebra, the commutation relations
 defining the Lie algebra $\mathfrak{su}(2)$, which we previously
@@ -1265,7 +1265,13 @@ eigenstates in the $L \rightarrow \infty$ limit.
    $\langle\hat{\sigma}_3\rangle(t)$.  Interpret the result as
    precession.
 
-10. (Rotation matrix) Derive @eq-angular-momentum-transform.  Hence, prove the covariance property @eq-rotational-covariance.
+10. In this problem, we will derive how angular momentum operators
+    transform under rotations.
+	
+	(a) Using $\hat{U}_i(\phi)=\exp(-i\phi\hat{J}_i/\hbar)$ (@eq-cartesian-rotation) and the Lie algebra (@eq-Lie-algebra), show that $$\frac{d}{d\phi}\left[\hat{U}_i^\dagger(\phi) \; \hat{J}_j\; \hat{U}_i(\phi) \right] = - \sum_k \epsilon_{ijk}\, \hat{U}_i^\dagger(\phi) \, \hat{J}_k\, \hat{U}_i(\phi).$$ Hence, show that $$\hat{U}_i^\dagger(\phi) \;\hat{J}_j \;\hat{U}_i(\phi) = \sum_k \left[\mathcal{R}_i(\phi)\right]_{jk}\hat{J}_k,$$ for every $i,j=1,2,3$, where $\mathcal{R}_i(\phi)$ denotes the rotation matrix for a counterclockwise rotation of angle $\phi$ around Cartesian axis $i$.
+
+    (b) Prove the general covariance property for arbitary rotations,
+    @eq-rotational-covariance: $$\hat{U}_{\mathcal{R}}^\dagger \,\hat{J}_{\mathcal{R}\mathbf{n}} \, \hat{U}_{\mathcal{R}} = \hat{J}_{\mathbf{n}}.$$
 
 11. In @eq-rotation-operator-n, we derived the rotation operator for a
     general rotation operator:
