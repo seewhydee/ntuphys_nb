@@ -1281,12 +1281,12 @@ eigenstates in the $L \rightarrow \infty$ limit.
     show that
     $$\hat{U}_{\mathcal{R}(\mathbf{n},\phi)} = \exp\left[-\phi\left(\mathbf{n}\times\mathbf{r}\right)\cdot\nabla\right].$$ {#eq-orbital-rotation-gradient}
 
-    (b) Take $\mathbf{n} = \mathbf{e}_3$.  In spherical (or if you
-    prefer cylindrical coordinates), show that
-    $$\hat{U}_{\mathcal{R}(\mathbf{n},\phi)} = \exp\left[-\phi
+    (b) Take $\mathbf{n} = \mathbf{e}_3$.  In spherical (or
+    cylindrical coordinates if you prefer), show that the rotation
+    operator becomes $$\hat{U}_3(\phi) = \exp\left[-\phi
     \frac{\partial}{\partial\varphi}\right],$$ where $\varphi$ is the
     azimuthal coordinate around $\mathbf{e}_3$.  Hence, prove that
-    $$e^{-i\phi\hat{L}_3/\hbar}\,\psi(r,\theta,\varphi) =
+    $$\hat{U}_3(\phi)\,\psi(r,\theta,\varphi) =
     \psi(r,\theta,\varphi-\phi).$${#eq-e3-rotation} (Hint: see how we
     handled the translation operator in @sec-momentum-operator.)
 
@@ -1295,9 +1295,9 @@ eigenstates in the $L \rightarrow \infty$ limit.
     $$\hat{U}_{\mathcal{R}(\mathbf{n},\phi)}\psi(\mathbf{r})
     = \psi\left(\mathcal{R}(\mathbf{n},\phi)^{-1}\mathbf{r}\right).$$
 
-    (d) Using @eq-e3-rotation, explain why the eigenvalues of
-    $\hat{L}_3$ must be restricted to integer multiples of $\hbar$
-    (specifically, half-integer multiples are not allowed).
+    (d) By using @eq-e3-rotation with $\phi = 2\pi$, show that the
+    eigenvalues of $\hat{L}_3$ must be restricted to integer multiples
+    of $\hbar$ (specifically, half-integer multiples are not allowed).
 
 12. (Harmonic oscillator) From $[x,p]=i\hbar$, prove $[a,a^\dagger]=1$,
    and re-derive $E_n=\hbar\omega(n+\tfrac12)$ from
