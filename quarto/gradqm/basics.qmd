@@ -427,7 +427,7 @@ $$
 P_e(t) = \Big|\langle e|\psi(t)\rangle\Big|^2 \propto \sin^2\! \left(\frac{1}{2}\,\sqrt{\Omega_d^2 + \delta\omega^2} \,t\right).
 $$
 This phenomenon is called **Rabi oscillation**.  The derivation
-is worked out in [Exercise 4](#sec-basic-exercises).
+is worked out in [Exercise 4](#sec-basics-exercises).
 
 Aside from atomic physics, this two-level model and its associated
 spin interpretation are frequently employed in quantum computing.  For
@@ -947,7 +947,7 @@ $$\hat{\mathbf{p}} = \begin{pmatrix}-i\hbar\,\partial/\partial x_1 \\ -i\hbar\,\
 Therefore the 1D canonical commutation relation,
 @eq-canonical-commutation-1d, generalizes to
 
-$$[\hat{x}_i, \hat{p}_j] = \delta_{ij}, \;\;\;i,j=1,2,3.$${#eq-x-p-comm-3d}
+$$[\hat{x}_i, \hat{p}_j] = i\hbar \delta_{ij}, \;\;\;i,j=1,2,3.$${#eq-x-p-comm-3d}
 
 Now that we have three dimensions, there arises an interesting new
 operator that can be constructed by combining the position and
@@ -967,7 +967,7 @@ and momentum with their corresponding quantum operators.  Is this new
 operator a *Hermitian* operator (i.e., an observable)?  The answer
 turns out to be yes:
 
-$$\begin{aligned}\hat{L}_i^\dagger &= \sum_{jk} \epsilon_{ijk} \left(\hat{x}_j\, \hat{p}_k\right)^\dagger \\ &= \sum_{jk} \epsilon_{ijk} \hat{p}_k \hat{x}_j \qquad(\textrm{since}\;\, \hat{x}_j=\hat{x}^\dagger_j,\;\hat{p}_k=\hat{p}^\dagger_k) \\ &= \sum_{jk} \epsilon_{ijk} \left(\hat{x}_j\,\hat{p}_k - i\hbar\delta_{jk}\right) \\ &= \hat{L}.\end{aligned}$$
+$$\begin{aligned}\hat{L}_i^\dagger &= \sum_{jk} \epsilon_{ijk} \left(\hat{x}_j\, \hat{p}_k\right)^\dagger \\ &= \sum_{jk} \epsilon_{ijk} \hat{p}_k \hat{x}_j \qquad(\textrm{since}\;\, \hat{x}_j=\hat{x}^\dagger_j,\;\hat{p}_k=\hat{p}^\dagger_k) \\ &= \sum_{jk} \epsilon_{ijk} \left(\hat{x}_j\,\hat{p}_k - i\hbar\delta_{jk}\right) \\ &= \hat{L}_i.\end{aligned}$$
 
 In the second step, we used @eq-x-p-comm-3d, and in the final step, the $i\hbar\delta_{jk}$ term drops out when summed
 because $\epsilon_{ijk} = 0$ whenever $j=k$.
@@ -1006,7 +1006,7 @@ choose to diagonalize with $\hat{J}_3$.  After a bit more math (again
 relying on just the Lie algebra), we find that the eigenvectors and
 eigenvalues must satisfy
 
-$$\left\{\begin{aligned}\hat{\mathbf{J}}^2|j,m\rangle &= j(j+1)\hbar^2\,|j,m\rangle, \\ \hat{J}_z|j,m\rangle &= m\hbar\,|j,m\rangle \end{aligned}\right.\quad\mathrm{where}\;\;\; \left\{\begin{aligned} j&\in\left\{0,\tfrac12,1,\tfrac32,\dots\right\}, \\ m &\in \left\{-j, -j+1, \dots, j\right\}.  \end{aligned}\right.$$
+$$\left\{\begin{aligned}\hat{\mathbf{J}}^2|j,m\rangle &= j(j+1)\hbar^2\,|j,m\rangle, \\ \hat{J}_3|j,m\rangle &= m\hbar\,|j,m\rangle \end{aligned}\right.\quad\mathrm{where}\;\;\; \left\{\begin{aligned} j&\in\left\{0,\tfrac12,1,\tfrac32,\dots\right\}, \\ m &\in \left\{-j, -j+1, \dots, j\right\}.  \end{aligned}\right.$$
 
 This is the general result, but the actual eigenvalues for a given
 system are further constrained as follows:
@@ -1022,54 +1022,81 @@ system are further constrained as follows:
 
 ### Rotation operators
 
-Angular momentum is closely tied to rotation.  Suppose we have a
-wavefunction in 3D space, $\psi(\mathbf{r})$, and we rotate this state
-according to a rotation matrix $\mathcal{R}$ (a $3\times 3$ orthogonal
-matrix).  The rotated wavefunction is
+Suppose we have a system that can be rotated in 3D space, such as one
+represented by a wavefunction $\psi(\mathbf{r})$.  When we rotate the
+system by some rotation matrix $\mathcal{R}$ (a $3\times 3$ orthogonal
+matrix), that must be equivalent to acting on the state with some
+unitary matrix $\hat{U}_\mathcal{R}$, called the **rotation
+operator**:
 
-$$\psi'(\mathbf{r}) = \hat{U}_{\mathcal{R}} \psi = \psi(\mathcal{R}^{-1}\mathbf{r}),$$ {#eq-rotation-def}
+$$\psi_{\textrm{rotated}}(\mathbf{r}) = \hat{U}_{\mathcal{R}} \psi = \psi(\mathcal{R}^{-1}\mathbf{r}).$$ {#eq-wavefunction-rotation}
 
-where $\hat{U}_{\mathcal{R}}$ is some unitary operator acting on
-quantum wavefunctions.  Note that the input to $\psi$ on the rightmost
-side involves $\mathcal{R}^{-1}$ and not $\mathcal{R}$, because we
-work out the rotated wavefunction at each $\mathbf{r}$ by *reversing*
-the rotation and asking what value the *old* wavefunction had at
+Note that the input to $\psi$ on the right involves
+$\mathcal{R}^{-1}$, not $\mathcal{R}$, because the rotated
+wavefunction at each $\mathbf{r}$ is found by *reversing* the rotation
+and asking what the *old* wavefunction was at
 $\mathcal{R}^{-1}\mathbf{r}$.^[This means we are describing a
-so-called **active rotation** — as opposed to a **passive rotation**,
-which involves rotating the coordinate system rather than the state.]
+so-called **active rotation**, whereby the *physical system* is
+rotated — as opposed to a **passive rotation**, which involves
+rotating the coordinates.]
 
-It turns out that if $\mathcal{R}$ is a counterclockwise rotation by
-angle $\phi$ around the unit vector $\mathbf{n}$, then
+What is $\hat{U}_{\mathcal{R}}$?  Before working this out, we must
+understand how the angular momentum operators transform under
+rotation.  Let $\hat{J}_{\mathbf{n}}$ denote the angular momentum
+around an arbitrary axis $\mathbf{n}$.  We postulate that this has a
+vector-like linear decomposition,
 
-$$\hat{U}_{\mathcal{R}} = \exp\!\left(-\frac{i\phi}{\hbar}\,\mathbf{n}\cdot\hat{\mathbf{L}}\right).$$ {#eq-unitary-rotation}
+$$\hat{J}_{\mathbf{n}} \equiv \sum_{i} n_i\, \hat{J}_i.$$ {#eq-J-cartesian-decomp}
 
-This is closely analogous to the relationship between the momentum and
-translation operators discussed in @sec-momentum-operator.  We can
-prove it using @eq-rotation-def; see [Exercise N](#sec-basics-exercises).
+The angular momentum should be “rotationally covariant”, meaning that
+measuring $\hat{J}_{\mathbf{n}}$ is equivalent to rotating the system
+to any other axis $\mathbf{n}'$, measuring $\hat{J}_{\mathbf{n}'}$,
+and rotating back.  Hence,
 
-We can use this to express angular momentum operators for any axis,
-not just the three Cartesian coordinate axes we started out with.  Let
-$\hat{J}_{\mathbf{n}}$ denote the angular momentum operator for a
-rotation axis $\mathbf{n}$.  Then what is the angular momentum
-operator for another axis $\mathbf{n}' = \mathcal{R}\mathbf{n}$?  To
-work this out, consider how $\hat{J}_{\mathbf{n}}$ acts on an
-arbitrary wavefunction $\psi_1$:
+$$\hat{U}_{\mathcal{R}}^\dagger \,\hat{J}_{\mathcal{R}\mathbf{n}} \, \hat{U}_{\mathcal{R}} = \hat{J}_{\mathcal{n}} \;\;\;\textrm{for~all}\;\mathcal{R},\mathbf{n}.$$
 
-$$\hat{J}_{\mathbf{n}} \psi_1(\mathbf{r}) = \psi_2(\mathbf{r}).$$
+Replacing $\mathbf{n} \rightarrow \mathcal{R}^{-1}\mathbf{n} =
+\mathcal{R}^{T}\mathbf{n}$ in this equation gives
+$\hat{U}_{\mathcal{R}}^\dagger \,\hat{J}_{\mathbf{n}} \,
+\hat{U}_{\mathcal{R}} = \hat{J}_{\mathcal{R}^{T}\mathcal{n}}$.
+Plugging @eq-J-cartesian-decomp into both sides, and noting that this
+holds for any $\mathbf{n}$, leads us to the transformation formula
 
-Evidently, if we subject both $\psi_1$ and $\psi_2$ to a rotation
-$\mathcal{R}$, then $\hat{J}_{\mathbf{n}'}$ must act in the same way
-on those rotated wavefunctions:
+$$\hat{U}_{\mathcal{R}}^\dagger \hat{J}_i \hat{U}_{\mathcal{R}} = \sum_j \mathcal{R}_{ij} \hat{J}_j\;\;\;\textrm{for~all}\;\mathcal{R}.$$ {#eq-angular-momentum-transform}
 
-$$\begin{aligned}\hat{J}_{\mathbf{n}'} \left(\hat{U}_{\mathcal{R}} \psi_1\right) &= \hat{U}_{\mathcal{R}} \psi_2 \\ \Rightarrow\;\;\; \hat{U}_{\mathcal{R}}^\dagger \hat{J}_{\mathbf{n}'} \hat{U}_{\mathcal{R}} \psi_1 &= \psi_2.\end{aligned}$$
+Next, we postulate the following form for the rotation operator, when
+rotating about Cartesian axis $i$ by a counterclockwise angle $\phi$:
 
-But this must hold for any wavefunction, so
+$$\hat{U}_i(\phi) = e^{-i\phi \hat{J}_i / \hbar}.$$ {#eq-cartesian-rotation}
 
-$$\hat{U}_{\mathcal{R}}^\dagger \hat{J}_{\mathcal{R}\mathbf{n}} \hat{U}_{\mathcal{R}} = \hat{J}_{\mathbf{n}} \;\;\;\Leftrightarrow \;\;\; \hat{J}_{\mathcal{R}\mathbf{n}} = \hat{U}_{\mathcal{R}} \hat{J}_{\mathbf{n}} \hat{U}_{\mathcal{R}}^\dagger.$$ {#eq-angular-momentum-rotator}
+This is directly analogous to how the momentum and translation
+operators are related (see @sec-momentum-operator), with the rotation
+angle taking the role of the position coordinate.  This then
+generalizes to an arbitrary rotation.  Let
+$\mathcal{R}(\mathbf{n},\phi)$ denote a counterclockwise rotation of
+$\phi$ around an arbitrary axis $\mathbf{n}$.  Such an axis can also
+be expressed as a rotation from any Cartesian axis by taking
+$\mathbf{n} = \mathcal{R}_{\mathbf{n},i} \mathbf{e}_i$ for some
+rotation matrix $\mathcal{R}_{\mathbf{n},i}$.  The rotation matrix
+thus decomposes into
 
+$$\mathcal{R}(\mathbf{n},\phi) = \mathcal{R}_{\mathbf{n},i} \mathcal{R}_i(\phi) \mathcal{R}_{\mathbf{n},i}^{-1},$$
 
+where $\mathcal{R}_i(\phi)$ denotes the elementary rotation around
+axis $i$.  Intuitively, this says $\mathcal{R}(\mathbf{n},\phi)$ can
+be implemented by rotating the system from the $\mathbf{n}$ axis to
+the $i$ axis, turning counterclockwise by $\phi$, then rotating back.
+The rotation operator must decompose similarly:
 
+$$\begin{aligned} \hat{U}_{\mathcal{R}(\mathbf{n},\phi)} &= \hat{U}_{\mathcal{R}_{\mathbf{n},i}} \hat{U}_i(\phi) \hat{U}_{\mathcal{R}_{\mathbf{n},i}}^{\dagger} \\ &= \exp\left[-\frac{i\phi}{\hbar} \hat{U}_{\mathcal{R}_{\mathbf{n},i}} \hat{J}_i \hat{U}_{\mathcal{R}_{\mathbf{n},i}}^{\dagger} \right] \\ &= e^{-i\phi \hat{J}_{\mathbf{n}}/\hbar}.\end{aligned}$$ {#eq-Jn-identity}
 
+In the first step, we have used $\hat{U}_{\mathcal{R}^{-1}} =
+\hat{U}_{\mathcal{R}}^{-1} = \hat{U}_{\mathcal{R}}^{\dagger}$, and in
+the second step we have used @eq-cartesian-rotation together with a
+resummation of the exponential.
+
+... Finally, show that the orbital angular momentum operators actually
+rotate wavefunction according to @eq-wavefunction-rotation...
 
 <!-- ## One-dimensional potentials -->
 
