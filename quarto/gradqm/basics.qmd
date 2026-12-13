@@ -1218,9 +1218,9 @@ rotate wavefunction according to @eq-wavefunction-rotation...
 3. (a) Using the explicit form of the Pauli matrices, derive the following identity, which was used in deriving @eq-rabi-rotated-h:
 $$\hat{U}_3(\theta) \,\hat{\sigma}_1\, \hat{U}_3^\dagger(\theta) = \hat{\sigma}_1\cos\theta - \hat{\sigma}_2\sin\theta, \quad \hat{U}_3(\theta) \equiv e^{i\theta\,\hat{\sigma}_3/2}.$$
 
-   (b) Show that this is a special case of the general relation between angular momentum operators along different axes, @eq-angular-momentum-rotator.  Identify the rotation matrix $\mathcal{R}$ being used for this case.
+   (b) Show that this is a special case of the general relation between angular momentum operators along different axes, @eq-angular-momentum-transform.  Identify the rotation for this case (note: check the direction of the rotation angle).
 
-4. Solve the Schr\"odinger equation @eq-static-field-hamiltonian:
+4. Solve the Schrödinger equation @eq-static-field-hamiltonian:
    $$i \hbar \frac{d}{dt} |\psi_R(t)\rangle
 = \left(E_0 + \frac{\hbar \delta\omega}{2} \hat{\sigma}_3 - \frac{\hbar\Omega_d}{2} \,\hat{\sigma}_1 \right) |\psi_R(t)\rangle, \quad \delta\omega \equiv \omega_d - \Delta \omega.$$
    Then derive Rabi oscillation.
