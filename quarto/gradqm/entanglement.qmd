@@ -319,9 +319,10 @@ chapter.
 ## Partial measurements {#sec-partialmeasurements}
 <!-- \label{sec:partialmeasurements} -->
 
-Let us recall how measurements work in basic quantum theory.  Each
-observable $Q$ is described by some Hermitian operator $\hat{Q}$,
-which has an eigenbasis $\{|q\rangle\}$ such that
+Let us briefly recap how measurements work in basic quantum theory
+(@sec-states-and-observables).  Each observable $Q$ is described by
+some Hermitian operator $\hat{Q}$, which has an eigenbasis
+$\{|q\rangle\}$ such that
 
 $$\hat{Q}|q\rangle = q |q\rangle.$$
 
@@ -806,19 +807,23 @@ below:
 
 ![](fig/bellaxes.png){fig-align="center" width="250" fig-alt="Three spin measurement axes S1, S2, and S3 in the x-z plane, separated by 120 degrees"}
 
-Referring to this diagram, we can express the three spin operators as
+Using our knowledge of spin operators (@sec-angular-momentum –
+@sec-rotation-operators), we can express these as follows (see
+@eq-rotational-covariance):
 
 $$\begin{aligned}
 \hat{S}_1 &= \frac{\hbar}{2} \, \hat{\sigma}_3 &&= \hat{S}_z \\
 \hat{S}_2 &= \frac{\hbar}{2} \, \left[\cos(2\pi/3) \hat{\sigma}_3 + \sin(2\pi/3)\hat{\sigma}_1\right] &&= \hat{U}^\dagger \hat{S}_z \hat{U} \\
-\hat{S}_3 &= \frac{\hbar}{2} \, \left[\cos(2\pi/3) \hat{\sigma}_3 - \sin(2\pi/3)\hat{\sigma}_1\right] &&= \hat{U} \hat{S}_z \hat{U}^\dagger,
+\hat{S}_3 &= \frac{\hbar}{2} \, \left[\cos(2\pi/3) \hat{\sigma}_3 - \sin(2\pi/3)\hat{\sigma}_1\right] &&= \hat{U} \hat{S}_z \hat{U}^\dagger.
 \end{aligned}$$ {#eq-bell-axes}
 
-where
+Here,
 
-$$\hat{U} = e^{(i\pi/3) \hat{\sigma}_2} = \begin{pmatrix} 1/2 & \sqrt{3}/2\\ -\sqrt{3}/2 & 1/2 \end{pmatrix}.$$ {#eq-Uform}
+$$\hat{U} = e^{(i\pi/3) \hat{\sigma}_2} = \begin{pmatrix} 1/2 & \sqrt{3}/2\\ -\sqrt{3}/2 & 1/2 \end{pmatrix}$$ {#eq-Uform}
 
-Referring to the discussion of rotation operators in @sec-angular-momentum, we see that $\hat{U}$ represents a *clockwise* rotation of $2\pi/3$ around the $y$ axis, consistent with the diagram.
+is the rotation operator for a *clockwise* rotation of $2\pi/3$ around
+the $y$ axis, consistent with the above diagram and
+@eq-cartesian-rotation.
  
 Suppose Alice chooses $S_1$, while Bob chooses $S_2$.  Note that the
 eigenstates of $\hat{S}_2$ are
@@ -1265,11 +1270,11 @@ ideas related to the entanglement phenomenon: the **Many Worlds
   Interpretation** of quantum mechanics.
 
 So far, when describing the phenomenon of state collapse, we have
-relied on the measurement postulate (see
-@sec-partialmeasurements), which is part of the
-**Copenhagen Interpretation** of quantum mechanics.  This is how
-quantum mechanics is typically taught, and also how physicists usually
-think about measurement when doing practical calculations.
+relied on the measurement postulate (@sec-states-and-observables and
+@sec-partialmeasurements), which is part of the **Copenhagen
+Interpretation** of quantum mechanics.  This is how quantum mechanics
+is typically taught, and also how physicists usually think about
+measurement when doing practical calculations.
 
 However, the measurement postulate has two bad features:
 

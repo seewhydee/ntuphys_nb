@@ -1044,13 +1044,15 @@ $$\begin{aligned}
   \end{aligned}$$
 where $\mu \ne \nu$ and $\lambda \ne \sigma$.  The matrix elements of
 $\hat{V}^{(2)}$ are
-$$\langle n_\mu = 1, n_\nu = 1 | \hat{V}^{(2)} |n_\lambda = 1, n_\sigma = 1\rangle
+
+$$\begin{multline}\langle n_\mu = 1, n_\nu = 1 | \hat{V}^{(2)} |n_\lambda = 1, n_\sigma = 1\rangle \\
   = \frac{1}{2} \Big(
   \langle\mu|\langle\nu|\hat{V}^{(2)}|\lambda\rangle|\sigma\rangle
   + \langle\nu|\langle\mu|\hat{V}^{(2)}|\lambda\rangle|\sigma\rangle
   + \langle\mu|\langle\nu|\hat{V}^{(2)}|\sigma\rangle|\lambda\rangle
   + \langle\nu|\langle\mu|\hat{V}^{(2)}|\sigma\rangle|\lambda\rangle
-  \Big).$${#eq-ip-mat0}
+  \Big).\end{multline}$${#eq-ip-mat0}
+
 On the other hand, the matrix elements of $\hat{V}$ are
 $$\begin{aligned}
   \langle n_\mu = 1, n_\nu = 1 | \hat{V} |n_\lambda = 1, n_\sigma = 1\rangle
