@@ -1,4 +1,4 @@
-# Basics of Quantum Theory
+# Basics of Quantum Theory {#sec-chapter-basics}
 
 Quantum theory, or quantum mechanics, is the fundamental physical
 framework describing all objects of microscopic size (and, so far as
@@ -410,41 +410,46 @@ $$|\psi_R(t)\rangle = \hat{U}_3^\dagger(\omega_d t)\,|\psi(t)\rangle \;\;\;\Left
 Then we can rewrite the Schrödinger equation, @eq-schrodinger, as
 $$\begin{aligned}i\hbar\frac{d}{dt}\left(\hat{U}_3(\omega_d t)\,|\psi_R(t)\rangle\right) 
 &= i\hbar \left(\frac{d\hat{U}_3(\omega_d t)}{dt} + \hat{U}_3(\omega_d t) \frac{d}{dt}\right) |\psi_R(t)\rangle \\&= \hat{H}(t) \hat{U}_3(\omega_d t) |\psi_R(t)\rangle.\end{aligned}$$
+
 Taking $(d/dt)\hat{U}_3(\omega_d t) = (i\omega_d/2) \, \hat{\sigma}_3
 \, \hat{U}_3(\omega_d t)$, along with @eq-rabi-rotated-h on the right
-side, we arrive at a transformed Schrödinger equation for the
-co-rotating frame:
+side, we obtain:
+
 $$
 \begin{aligned}i \hbar \frac{d}{dt} |\psi_R(t)\rangle
 &= \left(E_0 + \frac{\hbar \delta\omega}{2} \hat{\sigma}_3 - \frac{\hbar\Omega_d}{2} \,\hat{\sigma}_1 \right) |\psi_R(t)\rangle, \\ \delta\omega &\equiv \omega_d - \Delta \omega.\end{aligned}
 $$ {#eq-static-field-hamiltonian}
-This features a static magnetic field pointing in the $x$-$z$ plane,
-with the exact direction depending on $\Omega_d$ and the “frequency
-detuning” $\delta\omega$.  We will skip the remaining steps in solving
-@eq-static-field-hamiltonian, which can be accomplished analytically;
-afterwards, we can use @eq-co-rotating-state to retrieve the state in
-the original (non-co-rotating) frame.  If the atom is prepared in
-$|g\rangle$ at $t=0$, the analytic solution shows that the occupation
-probability for the excited state varies sinusoidally:
+
+This is a transformed Schrödinger equation for the co-rotating frame,
+featuring a static magnetic field pointing in the $x$-$z$ plane.
+After solving @eq-static-field-hamiltonian, we can use
+@eq-co-rotating-state to retrieve the state in the original
+(non-co-rotating) frame.  We will skip the details, leaving it as
+[Exercise 4](#sec-basics-exercises).  What we find, at the end, is
+that after the atom is prepared in $|g\rangle$ at $t=0$, the excited
+state's probability has the form
+
 $$
 P_e(t) = \Big|\langle e|\psi(t)\rangle\Big|^2 \propto \sin^2\! \left(\frac{1}{2}\,\sqrt{\Omega_d^2 + \delta\omega^2} \,t\right).
 $$
-This phenomenon is called **Rabi oscillation**.  The derivation
-is worked out in [Exercise 4](#sec-basics-exercises).
 
-Aside from atomic physics, this two-level model and its associated
-spin interpretation are frequently employed in quantum computing.  For
-example, qubits based on superconducting circuits can be manipulated
-by radio-frequency pulses, which act as driving fields; by adjusting
-the pulse duration and/or the qubit's parameters, we can rotate the
-spin qubit in various directions, allowing us to implement various
-kinds of quantum logic gates.
+Hence, the atom hops periodically between the ground state and excited
+state, a phenomenon known as **Rabi oscillation**.  For the full
+derivation, please go through [Exercise 4](#sec-basics-exercises).
+
+Aside from atomic physics, this kind of two-level model is frequently
+employed in quantum computing.  For example, qubits based on
+superconducting circuits can be manipulated by radio-frequency pulses,
+which act as driving fields.  By adjusting the pulse duration and/or
+the qubit's parameters, we can rotate the spin qubit in various
+directions, allowing us to implement various kinds of quantum logic
+gates.
 
 ## Lattices {#sec-lattices}
 
 Lattice models are a useful class of quantum models describing
-particles on discrete spatial grids.  They provide a useful way to
-accommodate the concept of *spatial position* in quantum mechanics,
+particles on discrete spatial grids.  They provide a way to
+accommodate the concept of spatial position in quantum mechanics,
 without the complications of continuous variables (which we will
 handle in @sec-wavefunctions).  Lattice models are also commonly used
 in condensed matter physics to describe electrons moving in
@@ -609,11 +614,12 @@ on a single site, at time $t = 0$:
 
 Therefore, following the Schrödinger equation @eq-schrodinger, the
 state after time $\delta t$ is
+
 $$\begin{aligned}|\psi(\delta t)\rangle &= |n_0\rangle + \frac{\delta t}{i\hbar} \hat{H} |\psi(0)\rangle + O(\delta t^2) \\ &= |n_0\rangle - \frac{J \delta t}{i\hbar}\big(|n_0+1\rangle + |n_0-1\rangle\big) + O(\delta t^2).\end{aligned}$$ {#eq-quantum-walk-hop}
+
 Evidently, part of the particle's state has “hopped” to the left and
 right of the initial site $n_0$.  With increasing $t$, the particle
-continues hopping to sites further away, in a process called a
-**quantum walk**.
+continues hopping further, a process called a **quantum walk**.
 
 In fact, we can do better than @eq-quantum-walk-hop and derive the
 full quantum walk solution for all $t$.  To do this, we exploit the
@@ -663,7 +669,7 @@ $$\begin{aligned}|\psi(t)\rangle &= \frac{1}{\sqrt{N}} \sum_{p} \Psi_p
 \, e^{-iE_pt/\hbar} \, |k_p\rangle \\ \Rightarrow \langle n
 |\psi(t)\rangle &= \frac{1}{N} \sum_{p} \Psi_p \, e^{-iE_pt/\hbar} \, e^{ik_px_n} \equiv \mathrm{IDFT}_n\{ \Psi_p \, e^{-iE_pt/\hbar} \}, \end{aligned}$$
 where $\mathrm{IDFT}(\cdots)$ denotes the
-[inverse discrete Fourier transform](https://en.wikipedia.org/wiki/Discrete_Fourier_transform).  From this, we see that the quantum walk is a discrete form of [diffraction](https://en.wikipedia.org/wiki/Diffraction): in classical optics, the same “Fourier transform, propagate, then inverse Fourier transform” procedure is used to calculate diffraction patterns.
+[inverse discrete Fourier transform](https://en.wikipedia.org/wiki/Discrete_Fourier_transform).  From this, we see that the quantum walk is a discrete form of [diffraction](https://en.wikipedia.org/wiki/Diffraction).  In classical optics, exactly the same “Fourier transform, propagate, then inverse Fourier transform” procedure is used to calculate diffraction patterns.
 
 ## Wavefunctions {#sec-wavefunctions}
 
@@ -674,10 +680,10 @@ wavefunctions depending on a single position coordinate $x$:
 $$|\psi\rangle \;\; \leftrightarrow \;\; \psi(x), \;x\in\mathbb{R}.$$ {#eq-wavefunction}
 
 (The generalization to higher dimensions will be handled later, in
-@sec-angular-momentum.)  Let us also suppose that space is infinite,
-so that $x$ runs over all of $\mathbb{R}$.  We can now proceed to
-formulate the theory of such wavefunctions, following more or less the
-same steps employed for lattice models in @sec-lattices.
+@sec-angular-momentum.)  We also suppose that space is infinite, so
+that $x$ runs over all of $\mathbb{R}$.  To see how such wavefunctions
+work in quantum theory, we can follow the same steps employed for
+lattice models in @sec-lattices, with a few important adjustments.
 
 The first thing to note is that complex wavefunctions obey the axioms
 for complex vector spaces, since they can form linear combinations:
@@ -698,8 +704,7 @@ $\psi(x) = \exp(ikx)$, since
 
 $$\int_{-\infty}^\infty |e^{ikx}|^2 \; dx = \int_{-\infty}^\infty dx \rightarrow \infty.$$
 
-For square-integrable functions, which *do* satisfy
-@eq-l2-normalizable, we can define
+For functions that *are* square-integrable, we can define
 
 $$\langle \psi_1 | \psi_2 \rangle \equiv \int_{-\infty}^\infty \; \psi_1^*(x) \psi_2(x) \; dx,$$
 
@@ -707,9 +712,8 @@ and show that this satisfies the inner product axioms.  Thereafter, a
 result called the [Riesz–Fischer
 theorem](https://en.wikipedia.org/wiki/Riesz%E2%80%93Fischer_theorem)
 ensures that the vector space is complete, so square-integrable
-complex functions form a valid complex Hilbert space.  We can express
-the customary normalization of state vectors like so:
-
+complex functions form a valid complex Hilbert space.  We can also
+express the customary normalization of states like so:
 
 $$\langle \psi |\psi\rangle = \int_{-\infty}^\infty |\psi(x)|^2\; dx = 1.$$ {#eq-wavefunction-normalization}
 
@@ -1025,16 +1029,12 @@ system are further constrained as follows:
 
 ### Rotation operators {#sec-rotation-operators}
 
-Suppose we have a system that can be rotated in 3D space, such as one
-represented by a wavefunction $\psi(\mathbf{r})$.  When we rotate the
-system by some rotation matrix $\mathcal{R}$ (a $3\times 3$ *special*
-orthogonal matrix, i.e. an orthogonal matrix with
-$\det\mathcal{R}=+1$), that must be equivalent to acting on the state
-with some unitary operator $\hat{U}_\mathcal{R}$, called the **rotation
-operator**:^[This restriction is not merely cosmetic: angular momentum
-is a pseudovector, so for an improper rotation ($\det\mathcal{R}=-1$)
-the right-hand side of @eq-angular-momentum-transform would need an
-extra factor of $\det\mathcal{R}$.]
+Suppose we have a physical system that can be rotated in 3D space.  If
+we apply a rotation described by a rotation matrix $\mathcal{R}$ (a
+$3\times 3$ orthogonal matrix with $\det\mathcal{R}=1$), that must be
+equivalent to acting on the quantum state with some unitary operator
+$\hat{U}_\mathcal{R}$, called the **rotation operator**.  For example,
+if a system is represented by a wavefunction $\psi(\mathbf{r})$, then
 
 $$\psi_{\textrm{rotated}}(\mathbf{r}) = \hat{U}_{\mathcal{R}} \psi = \psi(\mathcal{R}^{-1}\mathbf{r}).$$ {#eq-wavefunction-rotation}
 
@@ -1060,7 +1060,7 @@ This is directly analogous to how the momentum and translation
 operators are related (see @sec-momentum-operator), with the rotation
 angle taking the role of the position coordinate.
 
-With these assumptions, let us study how rotations affect angular
+With these assumptions, let us work out how rotations affect angular
 momentum.  Angular momentum should be a “rotationally covariant”
 observable, meaning that measuring $\hat{J}_{\mathbf{n}}$, with any
 axis $\mathbf{n}$, must be equivalent to rotating the system by any
