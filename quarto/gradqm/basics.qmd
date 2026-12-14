@@ -141,21 +141,21 @@ lurking in the postulates:
   consequences, as we shall see in @sec-chapter-entanglement.
 
 These are not minor theoretical quirks, but foundational problems that
-physicists have attempted (and failed) to resolve for decades.
-However, their presence does not invalidate the power and utility of
-quantum theory as a whole, so let us put aside our doubts for now.  In
-the rest of this chapter, we will review how to use the quantum
-postulates, and go over some elementary theoretical models: two-level
-systems (qubits), particles in discrete space, and particles in
-continuous space.
+physicists have attempted (and failed) to resolve for decades.  Still,
+they do not invalidate the power and utility of quantum theory as a
+whole, so let us put aside our doubts for now.  In the rest of this
+chapter, we will review the basic consequences of quantum postulates,
+and some elementary quantum models such as two-level systems (qubits),
+particles in discrete space, and particles in continuous space.
 
 ### Expectation values
 
 The **expectation value** for an observable $\hat{A}$ with a state
 $|\psi\rangle$ refers to the mean result obtained by repeatedly
-measuring $\hat{A}$ over a statistical ensemble of systems, each
-prepared in state $|\psi\rangle$.  We can derive this using the Born
-rule, @eq-measurement:
+measuring $\hat{A}$ over an ensemble of systems, each prepared in
+state $|\psi\rangle$.  We can derive this using the Born rule,
+@eq-measurement:
+
 $$\begin{aligned}\langle A\rangle &= \sum_n a_n\, P_n \\ &= \sum_n a_n\,\big|\langle n|\psi\rangle\big|^2 \\ &= \sum_n a_n \, \langle \psi| n \rangle \, \langle n|\psi\rangle \\ &= \sum_n \langle \psi| \hat{A} | n \rangle \, \langle n|\psi\rangle \\&= \langle\psi|\,\hat{A}\,|\psi\rangle.\end{aligned}$$
 Since the eigenvalues $\{a_n\}$ and probabilities $P_n$ are real,
 $\langle A\rangle$ is real.  In the next-to-last step, we
@@ -171,97 +171,106 @@ eigenstates form an orthonormal basis for the Hilbert space (the
 ### Time evolution {#sec-time-evolution}
 
 The Schrödinger equation, @eq-schrodinger, is a first-order homogenous
-linear differential equation.  Therefore, if we specify an initial
-state $|\psi(t')\rangle$, the state at any other time,
+linear differential equation.  This implies that if we specify an
+initial state $|\psi(t')\rangle$, the state at any other time,
 $|\psi(t)\rangle$, is uniquely determined (assuming no measurement
 occurred in the interim).  Formally, we can write
+
 $$|\psi(t)\rangle = \hat{U}(t,t')\,|\psi(t')\rangle,$$
+
 where $\hat{U}$ is called the **time-evolution operator**.  Since the
-Schrödinger equation is norm-preserving, it follows that
-$\hat{U}$ is a **unitary operator** (see [Exercise 1](#sec-basics-exercises)), i.e.,
+Schrödinger equation is norm-preserving, $\hat{U}$ must be a **unitary
+operator** (see [Exercise 1](#sec-basics-exercises)), i.e.,
+
 $$\hat{U}(t,t')^\dagger = \hat{U}(t,t')^{-1}\;\;\textrm{for any}\;\;t,t'.$$
 
 If the system has a time-independent Hamiltonian
 $\hat{H}$, then it can be shown that
+
 $$\hat{U}(t, t') = \exp\!\left(-\frac{i}{\hbar}\hat{H} \cdot (t-t')\right),$$
+
 where “$\exp$” denotes an operator exponential.^[If the Hamiltonian is
-time-dependent, the relation between $\hat{U}(t,t')$ and
-$\hat{H}(t)$ becomes more complicated.  The main difficulty is that
-$\hat{H}(t)$ at different times may not commute, and this may be resolved
-by introducing a so-called “time-ordered exponential”.  The details
-will not concern us here.]  Consequently, if we prepare the system at time $t'$ in an energy eigenstate $|n\rangle$, with eigenvalue $E_n$, then
+time-dependent, the relation between $\hat{U}(t,t')$ and $\hat{H}(t)$
+becomes more complicated.  The main difficulty is that $\hat{H}(t)$ at
+different times may not commute, and this may be resolved by
+introducing a so-called “time-ordered exponential”.  The details will
+not concern us here.]  If we prepare the system at time $t'$ in an
+energy eigenstate $|n\rangle$, with eigenvalue $E_n$, then
+
 $$|\psi(t)\rangle = e^{-iE_n(t-t')/\hbar}|n\rangle.$$
-This implies that an energy eigenstate of a time-independent
-Hamiltonian is a “stationary” state: as time progresses, the state
-vector accumulates a phase $\Delta\phi = -E_n(t-t')/\hbar$, but it
-remains an energy eigenstate with the same eigenvalue.  If we
-subsequently perform any measurement on the system, the outcome
-probabilities do not depend on $t$ or $t'$.  (*After* the measurement,
-of course, it undergoes state collapse in the usual way).
+
+Thus, an energy eigenstate of a time-independent Hamiltonian is a
+stationary state: as time progresses, the state vector accumulates a
+phase $\Delta\phi = -E_n(t-t')/\hbar$, but it remains an energy
+eigenstate with the same eigenvalue.  Consequently, if we subsequently
+perform any measurement on the system, the outcome probabilities do
+not vary with the time of measurement.  (*After* the measurement, of
+course, the state collapses and may no longer be an energy
+eigenstate.)
 
 ## Qubits
 
 Different quantum systems can have different state spaces.  The
 simplest nontrivial complex Hilbert space is the space of
 two-component complex vectors, denoted by $\mathbb{C}^2$.  Such
-systems are generically called **two-level systems**.^[This is because
-each observable (including the Hamiltonian) is a $2\times2$ matrix,
-and has two eigenvalues.]  Nowadays, with the advent of quantum
-computing, they are also commonly referred to as **qubits** (i.e.,
-quantum bits); we will adopt this term.
+systems are called **two-level systems**.^[This is because each
+observable (including the Hamiltonian) is a $2\times2$ matrix, and has
+two eigenvalues.]  Nowadays, with the advent of quantum computing,
+they are also commonly referred to as **qubits** (“quantum bits”).
 
-Let us choose an arbitrary basis for the 2D Hilbert space, consisting of
-the orthonormal basis vectors
+Let us choose an arbitrary basis for the 2D Hilbert space, consisting
+of the orthonormal basis vectors
+
 $$|+\rangle \leftrightarrow \begin{pmatrix}1\\0\end{pmatrix}, \quad
 |-\rangle \leftrightarrow \begin{pmatrix}0\\1\end{pmatrix}.$$
-(Here, $\leftrightarrow$ denotes the representation of an abstract
-vector in a given basis.)  Any vector in $\mathbb{C}^2$ can be written
-as
+
+Here, $\leftrightarrow$ denotes the representation of an abstract
+vector in a given basis.  Any vector in $\mathbb{C}^2$ can now be
+written as
+
 $$|\psi\rangle = \psi_+ |+\rangle + \psi_-|-\rangle \;\;\;\leftrightarrow\;\;\;\begin{pmatrix}\psi_+ \\ \psi_-\end{pmatrix},$$
-for some pair of coefficients $\psi_\pm \in \mathbb{C}.$ The basis
-vectors can also be employed in the resolution of the identity:
+
+for some coefficients $\psi_\pm \in \mathbb{C}.$ The basis vectors can
+also be employed in the resolution of the identity:
+
 $$\hat{I} = |+\rangle \, \langle +| \;+\; |-\rangle \, \langle -| \;\;\leftrightarrow \;\;
 \begin{pmatrix}1&0\\0&1\end{pmatrix}.$$
 
 ### Pauli matrices {#sec-Pauli-matrices}
 
-What observables can a qubit have?  Its observables consist of
+What observables can a qubit have?  Its observables are represented by
 $2\times2$ Hermitian matrices, which are characterized by four real
 parameters (the diagonal elements are real, which gives two, and the
 complex off-diagonal elements are conjugates of each other, giving
-another two).  We can write any such matrix as the linear combination
+another two).  Any such matrix can be written as the linear
+combination
 
 $$\hat{A} = \alpha_0 \hat{I} + \alpha_1 \hat{\sigma}_1 + \alpha_2 \hat{\sigma}_2 + \alpha_3 \hat{\sigma}_3,\;\;\;\alpha_{n} \in \mathbb{R},$$ {#eq-pauli-superposition}
 
 where $\hat{I}$ is the $2\times2$ identity matrix, and $\sigma_1,
-\dots, \sigma_3$ are the **Pauli matrices**:
+\dots, \sigma_3$ are the **Pauli matrices**,
 
 $$\hat{\sigma}_1 = \begin{pmatrix}0&1\\1&0\end{pmatrix}, \,
 \hat{\sigma}_2 = \begin{pmatrix}0&-i\\ i&0\end{pmatrix}, \,
 \hat{\sigma}_3 = \begin{pmatrix}1&0\\ 0&-1\end{pmatrix}.$$ {#eq-pauli}
 
 In @eq-pauli-superposition, the identity and Pauli matrices serve as a
-linear basis for observables.  These matrices are Hermitian (i.e.,
-observables), and linearly independent, meaning that each cannot be
-written as a linear combination of the others.  Thus, $\alpha_0,
-\dots, \alpha_3$ supply the four real parameters describing an
-arbitrary qubit observable.
+linear basis for observables.  The matrices are Hermitian (i.e.,
+observables), and linearly independent (i.e., each cannot be written
+as a linear combination of the others).  Thus, $\alpha_0, \dots,
+\alpha_3$ supply the four real parameters we desired.
 
-This is not the only possible way to parameterize the observables of a
-qubit, but it has some *very* nice properties:
+This is not the only possible way to parameterize a qubit's
+observables, but it has some *very* nice properties:
 
-* The leading term, $\alpha_0\hat{I}$, is the "trivial" part
-  of the matrix.  We can always split off such a term from any
-  $2\times2$ Hermitian matrix $\hat{A}$, using the coefficient
-  $\alpha_0 = \mathrm{Tr}(\hat{A})/2$.  This term has the same trace
-  as $\hat{A}$, so the remaining part of the matrix is traceless
-  and satisfies a simplified eigenvalue equation:
-  $$\begin{aligned}\hat{A} |\psi\rangle
-  = \left(\alpha_0 \hat{I} + \alpha_1 \hat{\sigma}_1 + \alpha_2 \hat{\sigma}_2 + \alpha_3 \hat{\sigma}_3\right)|\psi\rangle &= \lambda |\psi\rangle \\
-  \Rightarrow \qquad\qquad\qquad
-  \left(\alpha_1 \hat{\sigma}_1 + \alpha_2 \hat{\sigma}_2 + \alpha_3 \hat{\sigma}_3\right)|\psi\rangle &= \left(\lambda - \alpha_0\right) |\psi\rangle.\end{aligned}$$
-  Thus, $\alpha_0$ merely shifts the eigenvalues, and only the
-  remaining terms determine the eigenstates.
+* The leading term, $\alpha_0\hat{I}$, is the "trivial" part that can
+  always be split off from any $2\times2$ Hermitian matrix $\hat{A}$,
+  leaving a remainder that is traceless and satisfies a simplified
+  eigenvalue equation:
+  $$\left(\alpha_1 \hat{\sigma}_1 + \alpha_2 \hat{\sigma}_2 + \alpha_3 \hat{\sigma}_3\right)|\psi\rangle = \left(\lambda - \alpha_0\right) |\psi\rangle.$$
+  Thus, $\alpha_0$ merely shifts the eigenvalues, while the remaining
+  terms determine the actual eigenstates, and how far the eigenvalues
+  deviate from $\alpha_0$.
 
 * The three remaining matrices are $2\times2$, traceless, and
   Hermitian.  If we try to form an orthonormal basis of such
@@ -270,11 +279,10 @@ qubit, but it has some *very* nice properties:
   $$\begin{aligned}
   \left\{\hat{\sigma}_i, \hat{\sigma}_j\right\} &= 2\delta_{ij} \hat{I}, \\
   \left[\hat{\sigma}_i, \hat{\sigma}_j\right] &= 2i \sum_{k=1}^3\epsilon_{ijk}\, \hat{\sigma}_k,\end{aligned}\qquad i,j,k\in\{1,2,3\},$$ {#eq-Lie-commutators}
-  where $\epsilon_{ijk}$ denotes the Levi-Civita symbol.  The Pauli
-  matrices, @eq-pauli, satisfy these relations.  Often, when
+  where $\epsilon_{ijk}$ denotes the [Levi-Civita symbol](https://en.wikipedia.org/wiki/Levi-Civita_symbol).
+  The Pauli matrices, @eq-pauli, satisfy these relations.  Often, when
   manipulating formulas containing Pauli matrices, it is advantageous
-  to use these relations instead of working with the explicit
-  matrices.
+  to use these relations rather than the explicit matrices.
 
 ### Pauli matrices and spin
 
@@ -283,112 +291,107 @@ defines a [**Lie algebra**](https://en.wikipedia.org/wiki/Lie_algebra)
 called $\mathfrak{su}(2)$.  Remarkably, this Lie algebra also pops up
 in the quantum theory of angular momentum in three-dimensional space.
 
-Here is a brief sketch of this topic, which will be covered properly
-later when we talk about wavefunctions in @sec-wavefunctions.  Given a
-wavefunction $\psi(\mathbf{r})$, where $\mathbf{r}$ is a 3D position
-vector, we ask how it transforms under rotations.  After analyzing
-this systematically, we find that a rotation of the system around a
+Here is a brief sketch of the topic of angular momentum, which will be
+covered properly later when we talk about wavefunctions in
+@sec-wavefunctions.  Given a state $|\psi\rangle$, we can ask how it
+transforms under spatial rotations.  After analyzing this question
+systematically, one finds that a rotation of the system around a
 Cartesian axis $i \in \{1,2,3\}$, by a counterclockwise angle $\phi$,
-is represented by a unitary operator of the form
+is represented by a unitary operator
 
 $$\hat{U}_i(\phi) = e^{-i\phi\hat{J}_i/\hbar},$$ {#eq-rotation-operator}
 
-where $\hat{J}_1$, $\hat{J}_2$, and $\hat{J}_3$ are **angular
-momentum** observables (see @sec-angular-momentum) which satisfy the
-commutation relations
+where $\hat{J}_1$, $\hat{J}_2$, and $\hat{J}_3$ are a set of **angular
+momentum** observables satisfying the commutation relations
 
 $$\left[\hat{J}_i, \hat{J}_j\right] = i\hbar \sum_{k=1}^3 \epsilon_{ijk} \, \hat{J}_k,\qquad i,j,k\in\{1,2,3\}.$$ {#eq-Lie-algebra}
 
-Now, we take the conceptual leap of postulating that @eq-Lie-algebra
-*defines* angular momentum observables tied to 3D rotations.  In other
-words, these commutation relations are more fundamental than the
-wavefunctions used to derive them.  This opens the door to other forms
-of angular momentum!  In particular, particles like the electron turn
-out to possess a property called **spin**, an intrinsic form of
-angular momentum that does not come from having a rotating
-wavefunction.
+We will go into more detail in @sec-angular-momentum.  For now, the
+key point is that any set of operators satisfying @eq-Lie-algebra may
+describe angular momentum observables tied to 3D rotations!  In fact,
+it turns out that particles like the electron possess a property
+called **spin**, which is a form of angular momentum intrinsic to the
+particle (and not attributable to a rotation of the particle's
+wavefunction), and the Pauli matrices play a key role in describing
+this.
 
-The Pauli matrices play a key role in describing spin.  Comparing
-@eq-Lie-algebra to @eq-Lie-commutators, we realize that Pauli matrices
-form a 2D representation^[The dimension of the representation refers
-the size of the matrices.  Thus, the Pauli matrices, which are
+Comparing @eq-Lie-algebra to @eq-Lie-commutators, we see that Pauli
+matrices form a 2D representation^[The dimension of the representation
+refers the size of the matrices.  Thus, the Pauli matrices, which are
 $2\times2$, form a 2D representation of the Lie algebra
-$\mathfrak{su}(2)$.  The Lie algebra can have other representations as
-well; for example, *orbital* angular momentum leads to a 3D
-representation.  (By the way, that 3D representation is a
-representation for $\mathfrak{su}(2)$ and *not* $\mathfrak{su}(3)$.
-The latter refers to another Lie algebra with different commutation
-relations.)] of $\mathfrak{su}(2)$, according to the mapping
+$\mathfrak{su}(2)$.  There are also higher-dimensional representations
+of $\mathfrak{su}(2)$; for example, *orbital* angular momentum gives a
+3D representation.  (By the way: that 3D representation is a
+representation for $\mathfrak{su}(2)$, *not* $\mathfrak{su}(3)$; the
+latter refers to another Lie algebra with different commutation
+relations.)] of $\mathfrak{su}(2)$, via the mapping
 
 $$\hat{S}_i = \frac{\hbar}{2}\, \hat{\sigma}_i.$$ {#eq-spin-map}
 
-Here, we follow the standard convention of denoting spin angular
-momentum operators as $\hat{S}_i \equiv \hat{J}_i$.  Based on this
-mapping, the operator corresponding to the square of the total angular
-momentum is
+Here, we follow the convention of denoting spin angular momentum
+operators as $\hat{S}_i \equiv \hat{J}_i$.  The operator corresponding
+to the squared total angular momentum (see @sec-angular-momentum) is
 
-$$\begin{aligned}\hat{\mathbf{S}}^2 \equiv \hat{S}_1^2 + \hat{S}_2^2 + \hat{S}_3^2 &= \left(\frac{\hbar}{2}\right)^2 \big(\hat{\sigma_1}^2 + \hat{\sigma_2}^2 + \hat{\sigma_3}^2\big) \\ &= \left(\frac{\hbar}{2}\right)^2 \cdot 3 \\&= \hbar^2 s(s+1),\end{aligned}$$
+$$\begin{aligned}\hat{\mathbf{S}}^2 \equiv \hat{S}_1^2 + \hat{S}_2^2 + \hat{S}_3^2 &= \left(\frac{\hbar}{2}\right)^2 \big(\hat{\sigma_1}^2 + \hat{\sigma_2}^2 + \hat{\sigma_3}^2\big) \\ &= \left(\frac{\hbar}{2}\right)^2 \cdot 3 \\&= \hbar^2 s(s+1),\;\;\;\mathrm{where}\;s = \frac{1}{2}.\end{aligned}$$
 
-where $s = 1/2$ is called the total angular momentum quantum number.
-By contrast, the corresponding quantum number for orbital angular
-momentum is restricted to non-negative integers, $\ell = 0, 1, 2,
-\dots$ (see @sec-angular-momentum).  Consequently, the Pauli
-matrices are said to describe a **spin-1/2 degree of freedom**.
+Consequently, the Pauli matrices are said to describe a **spin-1/2
+degree of freedom**.
 
 ### Rabi oscillations
 
-Due to the relationship between Pauli matrices and spin, it is common
-to interpret qubits as spin-1/2 degrees of freedom, even if they
-aren't *actually* spin.
-
-An example of this practice occurs in the theory of a **two-level
-atom**.  Suppose an atom has a ground state $|g\rangle$ and an excited
-state $|e\rangle$, whose energies differ by $\hbar\Delta \omega$.  Its
-Hamiltonian is
+Due to the relationship between Pauli matrices and spin, it is often
+useful to interpret qubit-type systems as spins, even if they aren't
+actually spins.  An example of this practice is found in the theory of
+**two-level atoms**.  Suppose an atom has a ground state $|g\rangle$
+and an excited state $|e\rangle$, whose energies differ by
+$\hbar\Delta \omega$.  Its Hamiltonian is
 
 $$
 \begin{aligned}\hat{H}_0 &= \left(E_0 - \frac{\hbar\Delta \omega}{2}\right) |g\rangle\langle g| + \left(E_0 + \frac{\hbar\Delta \omega}{2}\right) |e\rangle\langle e| \\&= E_0 - \frac{\hbar \Delta\omega}{2} \hat{\sigma}_3,\end{aligned}
 $$
 
-where $E_0$ is the average energy of the two states.  Let the atom be
-illuminated by an electromagnetic wave, or “driving field”, which
-induces transitions from the ground state to the excited state or vice
-versa.  The Hamiltonian then becomes
+where $E_0$ is the average energy of the two states.  Suppose the atom
+is illuminated by an electromagnetic wave, or “driving field”, which
+induces transitions from the ground state to the excited state and
+vice versa.  The Hamiltonian then becomes
 
 $$
 \hat{H}(t) = \hat{H}_0 - \frac{\hbar \Omega_d}{2} \Big(e^{-i\omega_d t} |e\rangle\langle g| + e^{i\omega_d t} |g\rangle\langle e| \Big).
 $$
 
-The new term on the right describes the effect of the driving field,
-and it depends on $\omega_d$ (the angular frequency of the driving
-field) and $\Omega_d$ (a parameter describing the driving strength,
-defined in units of frequency and called the **Rabi frequency**).  We
-will skip over how this driving term is derived, but you can convince
-yourself that it makes sense based on its features: (i) it is
-Hermitian, (ii) it is time-dependent with angular frequency
-$\omega_d$, and (iii) it induces transitions between the two atomic
-states.
+The newly-added terms describe the effect of the driving field, and
+depend on $\omega_d$ (the angular frequency of the driving field) and
+$\Omega_d$ (a parameter describing the driving strength, defined in
+units of frequency and called the **Rabi frequency**).  We will skip
+over how these driving terms are derived, but you can convince
+yourself that their features make sense: they are time-dependent,
+varying with angular frequency $\omega_d$, and they induce transitions
+between the two atomic levels.  Also, the Hamiltonian remains
+Hermitian.
 
 Using the basis $\{|g\rangle, |e\rangle\}$, we can write the
-full Hamiltonian as
+Hamiltonian in terms of Pauli matrices:
+
 $$\hat{H}(t) = E_0 - \frac{\hbar\Delta \omega}{2} \hat{\sigma}_3 - \frac{\hbar\Omega_d}{2}\left[\cos(\omega_d t) \hat{\sigma}_1 - \sin(\omega_d t) \hat{\sigma}_2\right].$$ {#eq-rabi-time-dependent}
-If we introduce the spin operator from @eq-spin-map, the Hamiltonian
-maps into
-$$\hat{H}(t) = E_0 - \begin{pmatrix}\Omega_d\cos(\omega_dt)\\ -\Omega_d\sin(\omega_dt) \\ \Delta \omega\end{pmatrix} \cdot\, \hat{\mathbf{S}}.$$ {#eq-rotating-field}
-This is equivalent to the Hamiltonian for a magnetic dipole moment
-(consisting of the spin $\hat{\mathbf{S}}$ times some scale factor) in
-a *rotating* magnetic field.  As depicted below, the magnetic field
-has a static part pointing along $z$, and a time-dependent part that
-rotates with angular frequency $\omega_d$ in the $x$-$y$
-plane.
+
+If we introduce the spin operator from @eq-spin-map, this becomes
+
+$$\hat{H}(t) = E_0 - \begin{pmatrix}\Omega_d\cos(\omega_dt)\\ -\Omega_d\sin(\omega_dt) \\ \Delta \omega\end{pmatrix} \cdot\, \hat{\mathbf{S}},$$ {#eq-rotating-field}
+
+which is equivalent to the Hamiltonian for a magnetic dipole moment
+(the spin $\hat{\mathbf{S}}$ times some scale factor) in a *rotating*
+magnetic field.  The situation is depicted in the figure below:
 
 ![](fig/magdipole.png){fig-align="center" width="500" fig-alt="Diagram of a two-level quantum system (left) and the corresponding magnetic dipole in a magnetic field (right)."}
 
-This insight can be used to solve the Schrödinger equation for this
-system: since the magnetic field is rotating (albeit in the abstract
-space defined by the spin mapping, not a physical space), we should go
-to a co-rotating frame!  Using @eq-rotation-operator, we define the
-rotation operator
+In the spin picture, the (fictitious) magnetic field has a static part
+pointing along $z$, and a time-dependent part that rotates with
+angular frequency $\omega_d$ in the $x$-$y$ plane.
+
+This turns out to be very helpful for solving the Schrödinger
+equation!  The magnetic field is rotating, which implies that we
+should go to a co-rotating frame.  Using @eq-rotation-operator, define
+the rotation operator
 
 $$\hat{U}_3(\theta) = e^{i\theta\,\hat{\sigma}_3/2}.$$
 
