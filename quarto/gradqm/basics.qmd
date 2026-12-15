@@ -453,8 +453,8 @@ accommodate the concept of spatial position in quantum mechanics,
 without the complications of continuous variables (which we will
 handle in @sec-wavefunctions).  Lattice models are also commonly used
 in condensed matter physics to describe electrons moving in
-crystalline solids (i.e., materials whose atoms are arranged in
-discrete, regularly-spaced patterns).
+crystalline solids, and in this context they are often called
+**tight-binding models**.
 
 Let us consider a particle that can exist on certain discrete points,
 or **sites**, arranged in a 1D or higher-dimensional grid called a
@@ -590,7 +590,7 @@ $2\pi\hbar/a$; it is also called **quasimomentum**, to distinguish it
 from the non-periodic form of momentum we will study in
 @sec-wavefunctions.
 
-### Quantum walks
+### Quantum walks {#sec-quantum-walks}
 
 The time-evolution of a particle on a lattice is typically governed by
 a “hopping” Hamiltonian describing how the particle jumps between
@@ -630,12 +630,11 @@ Hence, each quasimomentum eigenstate is also an energy eigenstate, with energy
 
 $$E_p = - 2J \, \cos(k_p a), \;\;\; \mathrm{where}\;\;k_p = \frac{2\pi p}{Na}.$$ {#eq-momentum-energy-1dring}
 
-This $E$-vs-$k$ equation is called a **dispersion relation**. One of
-the things it tells us is the **group velocity**, which specifies how
-quickly a wavepacket can travel in the lattice (see [Exercise
-5](#sec-basics-exercises)):
+The $E$-vs-$k$ equation is called a **dispersion relation**. From it
+we can also obtain the **group velocity**, which says how fast signals
+can travel in the lattice (see [Exercise 5](#sec-basics-exercises)):
 
-$$v^{(g)}=\frac{1}{\hbar}\frac{dE}{dk}=\frac{2Ja}{\hbar}\sin(ka),$$
+$$v^{(g)}=\frac{1}{\hbar}\frac{dE}{dk}=\frac{2Ja}{\hbar}\sin(ka).$$
 
 As an example, the plots below show the dispersion relation, as well
 as the variation of $v^{(g)}$ with $k_p$, for a lattice with $N = 41$.
@@ -645,12 +644,12 @@ $\pi/a$.
 
 ![](fig/dispersion.png){fig-align="center" width="600" fig-alt="Plot of E versus k (left) and v versus k (right) for a 1D lattice with N = 41."}
 
-We see that the energy occupies a finite “band”, with the group
-velocity vanishing at the top and bottom of the band.  This sort of
-behavior is very important in solid-state physics, where the
-occurrence of discrete electronic energy bands underpins the existence
-of electrical insulators and semiconductors, and many other phenomena
-in the physics of materials.
+We see that the energies occupy a finite interval or “band”, with the
+group velocity vanishing at the top and bottom of the band.  In
+condensed matter physics, electrons moving in materials display
+exactly this sort of behavior, and such discrete electronic energy
+bands underpin the existence of electrical insulators and
+semiconductors.
 
 Now, suppose the particle on the lattice is prepared in an arbitrary
 initial state at $t = 0$:
@@ -1258,7 +1257,29 @@ $$\hat{U}_3(\theta) \,\hat{\sigma}_1\, \hat{U}_3^\dagger(\theta) = \hat{\sigma}_
 = \left(E_0 + \frac{\hbar \delta\omega}{2} \hat{\sigma}_3 - \frac{\hbar\Omega_d}{2} \,\hat{\sigma}_1 \right) |\psi_R(t)\rangle, \quad \delta\omega \equiv \omega_d - \Delta \omega.$$
    Then derive Rabi oscillation.
 
-5. (Quantum walk) Derive the group velocity of a wavepacket in the lattice.
+5. Suppose we have a lattice model for an infinite 1D lattice, similar
+   to those described in @sec-lattices.  Instead of specifying the
+   lattice's Hamiltonian, let us only state that its energy
+   eigenstates are all plane waves of the (non-normalized) form
+   $$\langle n | \psi_k\rangle \equiv \Psi_k(n) = e^{ikna},$$
+   with energy eigenvalues $E(k)$.  Here, $n \in \mathbb{Z}$ denotes
+   the site indices, $a$ is the inter-site spacing, and $k \in
+   [-\pi/a,\pi/a]$ is the wavenumber.  Note that, unlike in
+   @sec-quantum-walks, (i) we do not give any definite formula for the
+   dispersion relation, as the Hamiltonian is not specified, and (ii)
+   $k$ is continuous not discrete, since the lattice size is infinite.
+
+   (a) Let the system be initially prepared in the (non-normalized)
+   state $$|\psi(t=0)\rangle = \int dk \;e^{-\gamma (k-k_0)^2}
+   |k\rangle,$${#eq-1dwaveansatz} for some $k_0$, with $\gamma$ large
+   enough that the integrand vanishes as $k \rightarrow \pm\pi/2$.
+   Show that for all $t \ge 0$, $|\langle n|\psi(t)\rangle|^2$ versus
+   $n$ takes the form of a Gaussian, with the center of the Gaussian
+   moving with velocity $$v^{(g)}=\frac{1}{\hbar}\; \frac{dE}{dk}.$$
+
+   (b) Explain why $v^{(g)}$ is a general property (the “group
+   velocity”) that describes how quickly signals can move through the
+   lattice, and is not just something specific to @eq-1dwaveansatz.
 
 6. Continuum limit of lattice...
   Probability conservation on the lattice.
