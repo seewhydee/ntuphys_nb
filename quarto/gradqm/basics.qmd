@@ -363,40 +363,41 @@ The newly-added terms describe the effect of the driving field, and
 depend on $\omega_d$ (the angular frequency of the driving field) and
 $\Omega_d$ (a parameter describing the driving strength, defined in
 units of frequency and called the **Rabi frequency**).  We will skip
-over how these driving terms are derived, but you can convince
-yourself that their features make sense: they are time-dependent,
-varying with angular frequency $\omega_d$, and they induce transitions
-between the two atomic levels.  Also, the Hamiltonian remains
-Hermitian.
+over how these terms are derived, but you can convince yourself that
+they make sense: they are time-dependent, vary with angular frequency
+$\omega_d$, and induce transitions between the two atomic levels.
+Also, the Hamiltonian is manifestly Hermitian.
 
-Using the basis $\{|g\rangle, |e\rangle\}$, we can write the
-Hamiltonian in terms of Pauli matrices:
+In the basis $\{|g\rangle, |e\rangle\}$, we can express the
+Hamiltonian using Pauli matrices:
 
 $$\hat{H}(t) = E_0 - \frac{\hbar\Delta \omega}{2} \hat{\sigma}_3 - \frac{\hbar\Omega_d}{2}\left[\cos(\omega_d t) \hat{\sigma}_1 - \sin(\omega_d t) \hat{\sigma}_2\right].$$ {#eq-rabi-time-dependent}
 
-If we introduce the spin operator from @eq-spin-map, this becomes
+Introducing the spin operator from @eq-spin-map, this becomes
 
-$$\hat{H}(t) = E_0 - \begin{pmatrix}\Omega_d\cos(\omega_dt)\\ -\Omega_d\sin(\omega_dt) \\ \Delta \omega\end{pmatrix} \cdot\, \hat{\mathbf{S}},$$ {#eq-rotating-field}
+$$\hat{H}(t) = E_0 - \begin{pmatrix}\Omega_d\cos(\omega_dt)\\ -\Omega_d\sin(\omega_dt) \\ \Delta \omega\end{pmatrix} \cdot\, \hat{\mathbf{S}}.$$ {#eq-rotating-field}
 
-which is equivalent to the Hamiltonian for a magnetic dipole moment
-(the spin $\hat{\mathbf{S}}$ times some scale factor) in a *rotating*
-magnetic field.  The situation is depicted in the figure below:
+This is equivalent to the Hamiltonian for a magnetic dipole moment
+(the spin $\hat{\mathbf{S}}$ times some scale factor) in a magnetic
+field:
 
 ![](fig/magdipole.png){fig-align="center" width="500" fig-alt="Diagram of a two-level quantum system (left) and the corresponding magnetic dipole in a magnetic field (right)."}
 
-In the spin picture, the (fictitious) magnetic field has a static part
-pointing along $z$, and a time-dependent part that rotates with
-angular frequency $\omega_d$ in the $x$-$y$ plane.
+As depicted on the right, the magnetic field has a static part
+pointing along $z$, and a time-dependent part that rotates in the
+$x$-$y$ plane, with angular frequency $\omega_d$.
 
-This turns out to be very helpful for solving the Schrödinger
-equation!  The magnetic field is rotating, which implies that we
-should go to a co-rotating frame.  Using @eq-rotation-operator, define
-the rotation operator
+Even though the “spin” and “magnetic field” are ficticious quantities
+coming from a formal mathematical analogy, this picture turns out to
+be helpful for solving the Schrödinger equation!  Since the magnetic
+field is rotating, we can simplify the problem by going to a
+co-rotating frame.  Using @eq-rotation-operator, define the rotation
+operator
 
 $$\hat{U}_3(\theta) = e^{i\theta\,\hat{\sigma}_3/2}.$$
 
-It can be shown that the Pauli matrices satisfy the following identity
-(see [Exercise 3](#sec-basics-exercises)):
+The Pauli matrices can be shown to satisfy the following identity (see
+[Exercise 3](#sec-basics-exercises)):
 
 $$\hat{U}_3(\theta) \,\hat{\sigma}_1\, \hat{U}_3^\dagger(\theta) = \hat{\sigma}_1\cos\theta - \hat{\sigma}_2\sin\theta.$$
 
@@ -404,36 +405,40 @@ Hence, @eq-rabi-time-dependent can be rewritten as
 
 $$\hat{H}(t) = \hat{U}_3(\omega_d t)\, \left(E_0 - \frac{\hbar\Delta \omega}{2} \hat{\sigma}_3 - \frac{\hbar\Omega_d}{2} \,\hat{\sigma}_1 \right) \hat{U}_3^\dagger(\omega_d t),$$ {#eq-rabi-rotated-h}
 
-with the factor in the center being independent of $t$.  Next, define
-the state vector in the co-rotating frame,
-$$|\psi_R(t)\rangle = \hat{U}_3^\dagger(\omega_d t)\,|\psi(t)\rangle \;\;\;\Leftrightarrow \;\;\; |\psi(t)\rangle = \hat{U}_3(\omega_d t)\,|\psi_R(t)\rangle.$$ {#eq-co-rotating-state}
+with the factor in the center independent of $t$.  Next, define the
+state vector in the co-rotating frame,
+
+$$|\psi_R(t)\rangle = \hat{U}_3^\dagger(\omega_d t)\,|\psi(t)\rangle.$$ {#eq-co-rotating-state}
+
 Then we can rewrite the Schrödinger equation, @eq-schrodinger, as
-$$\begin{aligned}i\hbar\frac{d}{dt}\left(\hat{U}_3(\omega_d t)\,|\psi_R(t)\rangle\right) 
-&= i\hbar \left(\frac{d\hat{U}_3(\omega_d t)}{dt} + \hat{U}_3(\omega_d t) \frac{d}{dt}\right) |\psi_R(t)\rangle \\&= \hat{H}(t) \hat{U}_3(\omega_d t) |\psi_R(t)\rangle.\end{aligned}$$
+
+$$\begin{aligned}i\hbar\frac{d}{dt}\left(\hat{U}_3(\omega_d
+t)\,|\psi_R(t)\rangle\right) &= i\hbar \left(\frac{d\hat{U}_3(\omega_d
+t)}{dt} + \hat{U}_3(\omega_d t) \frac{d}{dt}\right) |\psi_R(t)\rangle
+\\&= \hat{H}(t) \hat{U}_3(\omega_d t)
+|\psi_R(t)\rangle.\end{aligned}$$
 
 Taking $(d/dt)\hat{U}_3(\omega_d t) = (i\omega_d/2) \, \hat{\sigma}_3
 \, \hat{U}_3(\omega_d t)$, along with @eq-rabi-rotated-h on the right
-side, we obtain:
+side, we obtain a transformed Schrödinger equation for the co-rotating
+frame:
 
-$$
-\begin{aligned}i \hbar \frac{d}{dt} |\psi_R(t)\rangle
-&= \left(E_0 + \frac{\hbar \delta\omega}{2} \hat{\sigma}_3 - \frac{\hbar\Omega_d}{2} \,\hat{\sigma}_1 \right) |\psi_R(t)\rangle, \\ \delta\omega &\equiv \omega_d - \Delta \omega.\end{aligned}
-$$ {#eq-static-field-hamiltonian}
+$$i \hbar \frac{d}{dt} |\psi_R(t)\rangle
+= \left(E_0 + \frac{\hbar \delta\omega}{2} \hat{\sigma}_3 - \frac{\hbar\Omega_d}{2} \,\hat{\sigma}_1 \right) |\psi_R(t)\rangle,$${#eq-static-field-hamiltonian}
 
-This is a transformed Schrödinger equation for the co-rotating frame,
-featuring a static magnetic field pointing in the $x$-$z$ plane.
-After solving @eq-static-field-hamiltonian, we can use
-@eq-co-rotating-state to retrieve the state in the original
-(non-co-rotating) frame.  We will skip the details, leaving it as
-[Exercise 4](#sec-basics-exercises).  What we find, at the end, is
-that after the atom is prepared in $|g\rangle$ at $t=0$, the excited
-state's probability has the form
+where $\delta\omega \equiv \omega_d - \Delta \omega$.  This features a
+static magnetic field pointing in the $x$-$z$ plane.  We can now solve
+@eq-static-field-hamiltonian, and then use @eq-co-rotating-state to
+retrieve the state in the original (non-co-rotating) frame.  We will
+skip the details, and just describe what the solution reveals: if the
+atom is prepared in $|g\rangle$ at $t=0$, then the excited state's
+probability varies as
 
 $$
 P_e(t) = \Big|\langle e|\psi(t)\rangle\Big|^2 \propto \sin^2\! \left(\frac{1}{2}\,\sqrt{\Omega_d^2 + \delta\omega^2} \,t\right).
 $$
 
-Hence, the atom hops periodically between the ground state and excited
+Thus, the atom hops periodically between the ground state and excited
 state, a phenomenon known as **Rabi oscillation**.  For the full
 derivation, please go through [Exercise 4](#sec-basics-exercises).
 
@@ -685,14 +690,12 @@ optics, exactly the same “Fourier transform, propagate, then inverse
 Fourier transform” procedure describes the formation of diffraction
 patterns.
 
-Finally, note that if we take the inter-site spacings to zero ($a
-\rightarrow 0$) and, at the same time, send the number of sites to
-infinity ($N \rightarrow \infty$), the lattice should coalesce into an
-infinite continuous medium.  In this limit, the lattice states must
-turn into continuous wavefunctions defined on $\mathbb{R}$, which is
-the topic of the next section.  It is very instructive to study how
-this limit works; for details, see [Exercise
-6](#sec-basics-exercises).
+Finally, note that if we take the inter-site spacing to zero and the
+number of sites to infinity, the lattice should start to look like a
+continuous medium.  Indeed, it can be shown that if this limit is
+handled correctly, the lattice states become continuous functions
+defined on $\mathbb{R}$, which is the topic of the next section.  For
+details, please work through [Exercise 6](#sec-basics-exercises).
 
 ## Wavefunctions {#sec-wavefunctions}
 
@@ -703,10 +706,10 @@ wavefunctions depending on a single position coordinate $x$:
 $$|\psi\rangle \;\; \leftrightarrow \;\; \psi(x), \;x\in\mathbb{R}.$$ {#eq-wavefunction}
 
 (The generalization to higher dimensions will be handled later, in
-@sec-angular-momentum.)  We also suppose that space is infinite, so
-that $x$ runs over all of $\mathbb{R}$.  To see how such wavefunctions
-work in quantum theory, we can follow the same steps employed for
-lattice models in @sec-lattices, with a few important adjustments.
+@sec-angular-momentum.)  We assume the space is infinite, i.e., $x$
+runs over all of $\mathbb{R}$.  To see how such wavefunctions work in
+quantum theory, we can follow the same steps employed for lattice
+models in @sec-lattices, with a few important adjustments.
 
 The first thing to note is that complex wavefunctions obey the axioms
 for complex vector spaces, since they can form linear combinations:
@@ -935,28 +938,27 @@ time-dependent, combining this with the Schrödinger equation
 $$i \hbar \frac{\partial\psi}{\partial t} = \left[ -\frac{\hbar^2}{2m}
 \frac{\partial^2}{\partial x^2} + V(x,t) \right] \psi(x,t).$$ {#eq-schrodinger-wave-equation}
 
-We call this the **Schrödinger wave equation**; the extra word "wave"
-signifies that this is a partial differential equation involving a
-wavefunction acted upon by space (and time) derivatives, whereas the
-"Schrödinger equation" deals with abstract state vectors.
+We call this the **Schrödinger wave equation**.  The extra word “wave”
+signifies that this is a partial differential equation involving
+spatial derivatives, whereas “Schrödinger equation” by itself deals
+with abstract state vectors.  Using this, we can now derive a
+**continuity equation** for the probability density,
+@eq-wavefunction-1d-prob-density:
 
-Using @eq-schrodinger-wave-equation, we can derive a **continuity
-equation** for the probability density, @eq-wavefunction-1d-prob-density:
-
-$$\begin{aligned}\frac{\partial \rho}{\partial t} &= \frac{\partial \psi^*}{\partial t} \psi(x,t) + \psi^*(x,t) \frac{\partial \psi}{\partial t} \\ &= -\frac{1}{i\hbar} \left[ -\frac{\hbar^2}{2m}
-\frac{\partial^2 \psi^*}{\partial x^2} + V \psi^* \right] \psi + \frac{1}{i\hbar} \psi^*\left[ -\frac{\hbar^2}{2m}
-\frac{\partial^2\psi}{\partial x^2} + V(x,t)\psi \right] \\
+$$\begin{aligned}\frac{\partial \rho}{\partial t} &= \frac{\partial \psi^*}{\partial t} \psi(x,t) + \textrm{c.c.} \\ &= -\frac{1}{i\hbar} \left[ -\frac{\hbar^2}{2m}
+\frac{\partial^2 \psi^*}{\partial x^2} + V \psi^* \right] \psi + \textrm{c.c.} \\
 &= \frac{\hbar}{2mi} \left(\frac{\partial^2 \psi^*}{\partial x^2} \psi - \psi^*\frac{\partial^2 \psi}{\partial x^2} \right) \\
 &= - \frac{\partial J}{\partial x},\end{aligned}$$
 
-where
+where “c.c.” stands for the complex conjugate of the preceding term,
+and
 
-$$J(x,t) = \frac{\hbar}{2mi} \left(\psi^* \frac{\partial \psi}{\partial x} - \psi \frac{\partial \psi^*}{\partial x}\right) = \frac{\hbar}{m}\, \mathrm{Im}\!\left[\psi^* \frac{\partial \psi}{\partial x}\right]$$
+$$J(x,t) = \frac{\hbar}{2mi} \left(\psi^* \frac{\partial \psi}{\partial x} - \textrm{c.c.}\right) = \frac{\hbar}{m}\, \mathrm{Im}\!\left[\psi^* \frac{\partial \psi}{\partial x}\right]$$
 
-is the **probability current density**.  This is a nice and memorable
-result, since it does not depend on the potential function $V(x)$.
-But bear in mind that it is not totally general, and depends on the
-Hamiltonian having the form in @eq-hamiltonian-wave-form.
+is the **probability current density**.  This is a memorable result
+that, notably, does not depend on the potential $V(x)$.  But bear in
+mind that it is not totally general: we derived it by assuming the
+Hamiltonian has the form of @eq-hamiltonian-wave-form.
 
 ### 3D space and angular momentum {#sec-angular-momentum}
 
@@ -1083,10 +1085,10 @@ This is directly analogous to how the momentum and translation
 operators are related (see @sec-momentum-operator), with the rotation
 angle taking the role of the position coordinate.
 
-With these assumptions, let us work out how rotations affect angular
-momentum.  Angular momentum should be a “rotationally covariant”
-observable, meaning that measuring $\hat{J}_{\mathbf{n}}$, with any
-axis $\mathbf{n}$, must be equivalent to rotating the system by any
+Using these, let us analyze how rotations affect angular momentum.
+Angular momentum should be a “rotationally covariant” observable,
+meaning that measuring $\hat{J}_{\mathbf{n}}$, with any axis
+$\mathbf{n}$, must be equivalent to rotating the system by any
 $\mathcal{R}$, measuring $\hat{J}_{\mathcal{R}\mathbf{n}}$, and
 rotating back.  Hence,
 
@@ -1104,8 +1106,8 @@ and @eq-J-cartesian-decomp.  Alternatively, it can be derived directly
 from @eq-J-cartesian-decomp and the Lie algebra, hence validating
 rotational covariance; see [Exercise 10](#sec-basics-exercises).
 
-Using these results, we can express $\hat{U}_\mathcal{R}$ for
-arbitrary rotations.  Let $\mathcal{R}(\mathbf{n},\phi)$ denote a
+From these results, we can express $\hat{U}_\mathcal{R}$ for arbitrary
+rotations.  Let $\mathcal{R}(\mathbf{n},\phi)$ denote a
 counterclockwise rotation of $\phi$ around an axis $\mathbf{n}$.  The
 axis can also be expressed as a rotation from any Cartesian axis $i$
 by taking $\mathbf{n} = \mathcal{R}_{\mathbf{n},i} \mathbf{e}_i$ for
