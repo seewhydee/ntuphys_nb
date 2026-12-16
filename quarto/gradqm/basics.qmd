@@ -1050,7 +1050,7 @@ system are further constrained as follows:
 
 * For *orbital* angular momentum, the quantum number $j$ can only take
   on integer values: $$\ell = j \in \{0, 1, 2, \dots\}.$$ For details,
-  see @sec-appendix-a and [Exercise 11](#sec-basics-exercises).
+  see @sec-appendix-a and [Exercise 9](#sec-basics-exercises).
 
 ### Rotation operators {#sec-rotation-operators}
 
@@ -1104,7 +1104,7 @@ To see this, plug $\mathcal{R}\mathbf{n} = \mathbf{e}_i
 @eq-rotational-covariance, then use the orthogonality of $\mathcal{R}$
 and @eq-J-cartesian-decomp.  Alternatively, it can be derived directly
 from @eq-J-cartesian-decomp and the Lie algebra, hence validating
-rotational covariance; see [Exercise 10](#sec-basics-exercises).
+rotational covariance; see [Exercise 8](#sec-basics-exercises).
 
 From these results, we can express $\hat{U}_\mathcal{R}$ for arbitrary
 rotations.  Let $\mathcal{R}(\mathbf{n},\phi)$ denote a
@@ -1323,20 +1323,7 @@ $$\hat{U}_3(\theta) \,\hat{\sigma}_1\, \hat{U}_3^\dagger(\theta) = \hat{\sigma}_
    box).  Show that this yields the same set of momentum eigenstates
    in the $L \rightarrow \infty$ limit.
 
-8. (Probability current) Compute $J(x)$ for (a)
-   $\psi=\Psi_i e^{ikx}$; (b) a standing wave
-   $\psi=\sqrt{2/L}\,\sin(n\pi x/L)$.  Explain why a real wavefunction
-   carries no net current.
-
-9. (Time evolution) For a two-level system with
-   $\hat{H}=\frac{\hbar\omega_0}{2}\hat{\sigma}_3$ and initial state
-   $|\psi(0)\rangle=\frac{1}{\sqrt2}\big(|+\rangle+|-\rangle\big)$, find
-   $|\psi(t)\rangle$, and compute
-   $\langle\hat{\sigma}_1\rangle(t)$, $\langle\hat{\sigma}_2\rangle(t)$,
-   $\langle\hat{\sigma}_3\rangle(t)$.  Interpret the result as
-   precession.
-
-10. In this problem, we will derive how angular momentum operators
+8. In this problem, we will derive how angular momentum operators
     transform under rotations.
 	
 	(a) Using $\hat{U}_i(\phi)=\exp(-i\phi\hat{J}_i/\hbar)$ (@eq-cartesian-rotation) and the Lie algebra (@eq-Lie-algebra), show that $$\frac{d}{d\phi}\left[\hat{U}_i^\dagger(\phi) \; \hat{J}_j\; \hat{U}_i(\phi) \right] = - \sum_k \epsilon_{ijk}\, \hat{U}_i^\dagger(\phi) \, \hat{J}_k\, \hat{U}_i(\phi).$$ Hence, show that $$\hat{U}_i^\dagger(\phi) \;\hat{J}_j \;\hat{U}_i(\phi) = \sum_k \left[\mathcal{R}_i(\phi)\right]_{jk}\hat{J}_k,$$ for every $i,j=1,2,3$, where $\mathcal{R}_i(\phi)$ denotes the rotation matrix for a counterclockwise rotation of angle $\phi$ around Cartesian axis $i$.
@@ -1344,44 +1331,44 @@ $$\hat{U}_3(\theta) \,\hat{\sigma}_1\, \hat{U}_3^\dagger(\theta) = \hat{\sigma}_
     (b) Prove the general covariance property for arbitary rotations,
     @eq-rotational-covariance: $$\hat{U}_{\mathcal{R}}^\dagger \,\hat{J}_{\mathcal{R}\mathbf{n}} \, \hat{U}_{\mathcal{R}} = \hat{J}_{\mathbf{n}}.$$
 
-11. In @eq-rotation-operator-n, we derived the rotation operator for a
-    general rotation operator:
-    $$\hat{U}_{\mathcal{R}(\mathbf{n},\phi)} = e^{-i\phi
-    \hat{J}_{\mathbf{n}}/\hbar}.$$ In this problem, we want to show
-    that after substituting in the orbital angular momentum
-    $\hat{\mathbf{J}} = \hat{\mathbf{L}} =
-    \hat{\mathbf{r}}\times\hat{\mathbf{p}}$, this operator indeed
-    rotates wavefunctions counterclockwise by $\phi$ around axis
-    $\mathbf{n}$.
+9. In @eq-rotation-operator-n, we derived the rotation operator for a
+   general rotation operator:
+   $$\hat{U}_{\mathcal{R}(\mathbf{n},\phi)} = e^{-i\phi
+   \hat{J}_{\mathbf{n}}/\hbar}.$$ In this problem, we want to show
+   that after substituting in the orbital angular momentum
+   $\hat{\mathbf{J}} = \hat{\mathbf{L}} =
+   \hat{\mathbf{r}}\times\hat{\mathbf{p}}$, this operator indeed
+   rotates wavefunctions counterclockwise by $\phi$ around axis
+   $\mathbf{n}$.
 
-    (a) Using @eq-p-gradient, and the cyclic triple product identity,
-    show that
-    $$\hat{U}_{\mathcal{R}(\mathbf{n},\phi)} = \exp\left[-\phi\left(\mathbf{n}\times\mathbf{r}\right)\cdot\nabla\right].$$ {#eq-orbital-rotation-gradient}
+   (a) Using @eq-p-gradient, and the cyclic triple product identity,
+   show that
+   $$\hat{U}_{\mathcal{R}(\mathbf{n},\phi)} = \exp\left[-\phi\left(\mathbf{n}\times\mathbf{r}\right)\cdot\nabla\right].$$ {#eq-orbital-rotation-gradient}
 
-    (b) Take $\mathbf{n} = \mathbf{e}_3$.  In spherical (or
-    cylindrical coordinates if you prefer), show that the rotation
-    operator becomes $$\hat{U}_3(\phi) = \exp\left[-\phi
-    \frac{\partial}{\partial\varphi}\right],$$ where $\varphi$ is the
-    azimuthal coordinate around $\mathbf{e}_3$.  Hence, prove that
-    $$\hat{U}_3(\phi)\,\psi(r,\theta,\varphi) =
-    \psi(r,\theta,\varphi-\phi).$${#eq-e3-rotation} (Hint: see how we
-    handled the translation operator in @sec-momentum-operator.)
+   (b) Take $\mathbf{n} = \mathbf{e}_3$.  In spherical (or
+   cylindrical coordinates if you prefer), show that the rotation
+   operator becomes $$\hat{U}_3(\phi) = \exp\left[-\phi
+   \frac{\partial}{\partial\varphi}\right],$$ where $\varphi$ is the
+   azimuthal coordinate around $\mathbf{e}_3$.  Hence, prove that
+   $$\hat{U}_3(\phi)\,\psi(r,\theta,\varphi) =
+   \psi(r,\theta,\varphi-\phi).$${#eq-e3-rotation} (Hint: see how we
+   handled the translation operator in @sec-momentum-operator.)
 
-    (c) Complete the argument to show that, for a general rotation
-    axis $\mathbf{n}$,
-    $$\hat{U}_{\mathcal{R}(\mathbf{n},\phi)}\psi(\mathbf{r})
-    = \psi\left(\mathcal{R}(\mathbf{n},\phi)^{-1}\mathbf{r}\right).$$
+   (c) Complete the argument to show that, for a general rotation
+   axis $\mathbf{n}$,
+   $$\hat{U}_{\mathcal{R}(\mathbf{n},\phi)}\psi(\mathbf{r})
+   = \psi\left(\mathcal{R}(\mathbf{n},\phi)^{-1}\mathbf{r}\right).$$
 
-    (d) By using @eq-e3-rotation with $\phi = 2\pi$, show that the
-    eigenvalues of $\hat{L}_3$ must be restricted to integer multiples
-    of $\hbar$ (specifically, half-integer multiples are not allowed).
+   (d) By using @eq-e3-rotation with $\phi = 2\pi$, show that the
+   eigenvalues of $\hat{L}_3$ must be restricted to integer multiples
+   of $\hbar$ (specifically, half-integer multiples are not allowed).
 
-12. (Harmonic oscillator) From $[x,p]=i\hbar$, prove $[a,a^\dagger]=1$,
+10. (Harmonic oscillator) From $[x,p]=i\hbar$, prove $[a,a^\dagger]=1$,
    and re-derive $E_n=\hbar\omega(n+\tfrac12)$ from
    $\hat{H}=\hbar\omega(a^\dagger a+\tfrac12)$.  Find $\psi_0(x)$ from
    $a|0\rangle=0$.
 
-13. (Variational principle) Use the normalized Gaussian trial state
+11. (Variational principle) Use the normalized Gaussian trial state
    $\psi(x;\gamma)=\left(\frac{2\gamma}{\pi}\right)^{1/4}e^{-\gamma x^2}$
    for the oscillator; compute $\langle H\rangle$ as a function of
    $\gamma$ and minimize it.  (This is the same trick used in
