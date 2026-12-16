@@ -631,8 +631,9 @@ Hence, each quasimomentum eigenstate is also an energy eigenstate, with energy
 $$E_p = - 2J \, \cos(k_p a), \;\;\; \mathrm{where}\;\;k_p = \frac{2\pi p}{Na}.$$ {#eq-momentum-energy-1dring}
 
 The $E$-vs-$k$ equation is called a **dispersion relation**. From it
-we can also obtain the **group velocity**, which says how fast signals
-can travel in the lattice (see [Exercise 5](#sec-basics-exercises)):
+we can also obtain the **group velocity**, which says how fast
+wave-packets can travel in the lattice (see [Exercise
+5](#sec-basics-exercises)):
 
 $$v^{(g)}=\frac{1}{\hbar}\frac{dE}{dk}=\frac{2Ja}{\hbar}\sin(ka).$$
 
@@ -1257,48 +1258,68 @@ $$\hat{U}_3(\theta) \,\hat{\sigma}_1\, \hat{U}_3^\dagger(\theta) = \hat{\sigma}_
 = \left(E_0 + \frac{\hbar \delta\omega}{2} \hat{\sigma}_3 - \frac{\hbar\Omega_d}{2} \,\hat{\sigma}_1 \right) |\psi_R(t)\rangle, \quad \delta\omega \equiv \omega_d - \Delta \omega.$$
    Then derive Rabi oscillation.
 
-5. Suppose we have a lattice model for an infinite 1D lattice, similar
-   to those described in @sec-lattices.  Instead of specifying the
-   lattice's Hamiltonian, let us only state that its energy
-   eigenstates are all plane waves of the (non-normalized) form
-   $$\langle n | \psi_k\rangle \equiv \Psi_k(n) = e^{ikna},$$
-   with energy eigenvalues $E(k)$.  Here, $n \in \mathbb{Z}$ denotes
-   the site indices, $a$ is the inter-site spacing, and $k \in
-   [-\pi/a,\pi/a]$ is the wavenumber.  Note that, unlike in
-   @sec-quantum-walks, (i) we do not give any definite formula for the
-   dispersion relation, as the Hamiltonian is not specified, and (ii)
-   $k$ is continuous not discrete, since the lattice size is infinite.
+5. Consider a lattice model for an infinite ($N \rightarrow \infty$)
+   1D lattice.  We will not specify the Hamiltonian precisely, but let
+   us assume the energy eigenstates are all plane waves whose energies
+   are given by some dispersion relation $E(k)$, where $k \in [-\pi/a,
+   \pi/a]$.  Let the discrete wavefunctions have the (non-normalized)
+   form $$\langle n | \psi_k\rangle = e^{ikna}.$$
+   Here, $n \in \mathbb{Z}$ denotes the site indices, and $a$ is the
+   inter-site spacing.  Note that $k$ reduces to a continuous variable
+   by @eq-k-quantization, since we have taken $N\rightarrow \infty$
+   while keeping $a$ fixed.
 
    (a) Let the system be initially prepared in the (non-normalized)
    state $$|\psi(t=0)\rangle = \int dk \;e^{-\gamma (k-k_0)^2}
-   |k\rangle,$${#eq-1dwaveansatz} for some $k_0$, with $\gamma$ large
-   enough that the integrand vanishes as $k \rightarrow \pm\pi/2$.
-   Show that for all $t \ge 0$, $|\langle n|\psi(t)\rangle|^2$ versus
-   $n$ takes the form of a Gaussian, with the center of the Gaussian
-   moving with velocity $$v^{(g)}=\frac{1}{\hbar}\; \frac{dE}{dk}.$$
+   |k\rangle,$${#eq-1dwaveansatz} for some $k_0$.  Assume $\gamma a^2
+   \gg 1$, so that the integrand vanishes as $k \rightarrow \pm\pi/a$.
+   By Taylor expanding $E(k)$ around $k = 0$, up to order $k^2$, show
+   that $|\langle n|\psi(t)\rangle|^2$ versus $n$ is approximately a
+   Gaussian for all $t \ge 0$.  Show also that the center of this
+   Gaussian moves with velocity $$v^{(g)}=\frac{1}{\hbar}\;
+   \frac{dE}{dk}.$$
 
    (b) Explain why $v^{(g)}$ is a general property (the “group
-   velocity”) that describes how quickly signals can move through the
-   lattice, and is not just something specific to @eq-1dwaveansatz.
+   velocity”) describing how quickly wave-packets can move through the
+   lattice, rather than being specific to @eq-1dwaveansatz.
 
-6. Continuum limit of lattice...
-  Probability conservation on the lattice.
-  Site probabilities $P_n(t)=|\psi_n(t)|^2$ sum to one:
-  $\sum_n P_n=1$ at all $t$. With the hopping Hamiltonian, probability flows between neighboring
-  sites.  Define the discrete current
-  $$J_{n\to n+1} = \frac{2J}{\hbar}\,\mathrm{Im}\!\big[\psi_n^*\,\psi_{n+1}\big],$$
-  then the Schrödinger equation implies the discrete continuity
-  equation
-  $$\frac{dP_n}{dt} = -\big(J_{n\to n+1} - J_{n-1\to n}\big).$$
+6. Consider the 1D lattice model presented in @sec-quantum-walks,
+   consisting of $N$ sites along a ring, with inter-site spacing $a$.
+   The Hamiltonian is $$\hat{H} = - J \sum_{n = 1}^N \big(|n+1\rangle
+   \, \langle n| \, + \, |n\rangle \, \langle n+1| \big),$$ where
+   $J\in\mathbb{R}^+$, and the site indices are expressed modulo $N$
+   (as the lattice is a ring).
+   
+   (a) Keeping the ring circumference $Na \equiv L$ fixed and finite,
+   take the limit $N\rightarrow \infty$ (so $a \rightarrow 0$).  By
+   defining the continuous position coordinate $x = na$, show that we
+   can represent state vectors by continuous wavefunctions,
+   $$\langle n|\psi\rangle \;\; \overset{x = na}{\longrightarrow} \;\;
+   \mathcal{C}\, \psi(x).$$ Figure out the appropriate normalization
+   constant $\mathcal{C}$.  Then, prove that the time-independent
+   Schrödinger equation takes on the form $$\left[-\frac{\hbar^2}{2m}
+   \, \frac{d^2}{dx^2} + V_0\right] \psi(x) = E\psi(x).$$ Express $m$
+   and $V_0$ in terms of $J$, $N$ and/or $a$.  Hence, explain how $J$
+   should scale with $N$ so that this remains a well-defined
+   Schrödinger equation in the $N\rightarrow \infty$ limit.
 
+   (b) In the limit described in part (a), are the energy eigenstates'
+   wavenumbers quantized, or do they become a continuum?
+   
+   (c) Starting from the limit described in part (a), take $L
+   \rightarrow \infty$, and show that the system describes continuous
+   wavefunctions defined on $\mathbb{R}$, as in @sec-wavefunctions.
+   Explain what would change if we took the limits in a different way,
+   such as by fixing $a$ and taking $N\rightarrow\infty$ first, like
+   in problem 5.
+   
 7. In @sec-momentum-eigenstates, we derived the eigenstates of a
-particle in an empty infinite space by considering a box of length
-$L$ on each side, applying periodic boundary conditions, and taking
-$L \rightarrow \infty$.  Suppose we instead use Dirichlet boundary
-conditions (i.e., the wavefunction vanishes on the walls of the
-box).  Show that this gives rise to the same set of momentum
-eigenstates in the $L \rightarrow \infty$ limit.
-
+   particle in an empty infinite space by considering a box of length
+   $L$ on each side, applying periodic boundary conditions, and taking
+   $L \rightarrow \infty$.  Suppose we instead use Dirichlet boundary
+   conditions (i.e., the wavefunction vanishes on the walls of the
+   box).  Show that this yields the same set of momentum eigenstates
+   in the $L \rightarrow \infty$ limit.
 
 8. (Probability current) Compute $J(x)$ for (a)
    $\psi=\Psi_i e^{ikx}$; (b) a standing wave
