@@ -1511,10 +1511,27 @@ harmonic oscillator, satisfying $[\hat{a},\hat{a}^\dagger] = 1$.
 :::
 
 ::: {#exr-1-qho-variational}
-(Variational principle) Use the normalized Gaussian trial state
-$\psi(x;\gamma)=\left(\frac{2\gamma}{\pi}\right)^{1/4}e^{-\gamma x^2}$
-for the oscillator; compute $\langle H\rangle$ as a function of
-$\gamma$ and minimize it.  (This is the same trick used in Chapter 3.)
+In this problem, we will see how close we can get to the ground state
+energy of the harmonic oscillator by using the variational theorem
+(@eq-variational-theorem) with a clumsy guess.
+
+Take the trial wavefunction
+
+$$\psi_\kappa(x) = \frac{e^{-\kappa |x|}}{\sqrt{\kappa}},$$
+
+where $\kappa \in \mathbb{R}^+$ is a variable parameter.  Note that
+the $1/\sqrt{\kappa}$ factor ensures normalization.  Using the
+harmonic oscillator Hamiltonian (@eq-qho-ham), calculate its energy
+expectation value:
+
+$$E(\kappa) = \int_{-\infty}^\infty dx \; \psi_\kappa^*(x) \hat{H} \psi_\kappa(x).$$
+
+Hint: at $x = 0$, the wavefunction $\psi_\kappa(x)$ has a kink, so its
+derivative contains a delta function.
+
+Then, by calculating $dE/d\kappa$, find the minimum of $E(\kappa)$.
+How does this compare to the true ground state energy $E_0 =
+\hbar\omega_0/2$?
 :::
 
 ::: {#exr-1-J-transform}
