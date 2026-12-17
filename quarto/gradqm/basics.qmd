@@ -156,7 +156,8 @@ measuring $\hat{A}$ over an ensemble of systems, each prepared in
 state $|\psi\rangle$.  We can derive this using the Born rule,
 @eq-measurement:
 
-$$\begin{aligned}\langle A\rangle &= \sum_n a_n\, P_n \\ &= \sum_n a_n\,\big|\langle n|\psi\rangle\big|^2 \\ &= \sum_n a_n \, \langle \psi| n \rangle \, \langle n|\psi\rangle \\ &= \sum_n \langle \psi| \hat{A} | n \rangle \, \langle n|\psi\rangle \\&= \langle\psi|\,\hat{A}\,|\psi\rangle.\end{aligned}$$
+$$\begin{aligned}\langle A\rangle &= \sum_n a_n\, P_n \\ &= \sum_n a_n\,\big|\langle n|\psi\rangle\big|^2 \\ &= \sum_n a_n \, \langle \psi| n \rangle \, \langle n|\psi\rangle \\ &= \sum_n \langle \psi| \hat{A} | n \rangle \, \langle n|\psi\rangle \\&= \langle\psi|\,\hat{A}\,|\psi\rangle.\end{aligned}$$ {#eq-expectation-value}
+
 Since the eigenvalues $\{a_n\}$ and probabilities $P_n$ are real,
 $\langle A\rangle$ is real.  In the next-to-last step, we
 used a maneuver called the **resolution of the identity**,
@@ -167,6 +168,18 @@ This works because $\hat{A}$ is Hermitian, so by the [spectral
 theorem](https://en.wikipedia.org/wiki/Spectral_theorem) its
 eigenstates form an orthonormal basis for the Hilbert space (the
 “eigenbasis of $\hat{A}$”).
+
+A corollary of @eq-expectation-value is that
+
+$$\min_n a_n \le \langle\psi|\,\hat{A}\,|\psi\rangle \le \max_n a_n\;\;\;\textrm{for~any}\;|\psi\rangle \in \mathscr{H}.$$ {#eq-variational-theorem}
+
+This is called the **variational theorem**.  It is particularly handy
+for large-scale quantum systems where calculating eigenvalues and
+eigenstates is computationally intractable, but calculating
+expectation values remains feasible.  By plugging in different guesses
+for $|\psi\rangle$ and finding the smallest/largest resulting
+expectation values, we can obtain an estimate for the smallest/largest
+eigenvalue of $\hat{A}$.
 
 ### Time evolution {#sec-time-evolution}
 
