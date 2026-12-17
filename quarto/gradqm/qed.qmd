@@ -298,7 +298,7 @@ In other words, the gauge transformed Hamiltonian has the same energy
 spectrum, and its eigenfunctions are the original eigenfunctions
 modified by a phase factor involving $\Lambda(\mathbf{r})$.
 
-### The Aharonov–Bohm effect {#sec-aharonov–bohm-effect}
+### The Aharonov–Bohm effect
 
 The Hamiltonian's gauge symmetry might tempt us to speculate that even
 though $\hat{H}$ is expressed using $\Phi$ and $\mathbf{A}$, maybe
@@ -1263,8 +1263,9 @@ $$\begin{aligned}
   \end{aligned}$${#eq-qed-Wresult}
 where $\omega = (E_1 - E_0)/\hbar$ is the resonance frequency.
 
-Finally, we calculate the density of states, which
-results in (see [Exercise 3](#sec-qed-exercises)):
+Finally, we calculate the density of states, which results in (see
+@exr-6-photon-dos):
+
 $$\mathcal{D}(\hbar \omega) = \frac{\omega^2}{\pi^2\hbar c^3}.$${#eq-qed-DE}
 
 Plugging @eq-qed-Wresult and @eq-qed-DE into @eq-qed-newfermi,
@@ -1293,29 +1294,38 @@ Golden Rule are within striking distance of the experimental values.
 
 ## Exercises {#sec-qed-exercises}
 
-1. In @sec-em-quantization, we derived the vector
-   potential operator, in an infinite volume, to be
-   $$\hat{\mathbf{A}}(\mathbf{r},t) = \int d^3k \sum_{\lambda} 
+::: {#exr-6-qed-units}
+In @sec-em-quantization, we derived the vector potential operator, in
+an infinite volume, to be
+
+$$\hat{\mathbf{A}}(\mathbf{r},t) = \int d^3k \sum_{\lambda} 
   \sqrt{\frac{\hbar}{16\pi^3\epsilon_0\omega_{\mathbf{k}}}}\,
   \Big(\hat{a}_{\mathbf{k}\lambda} \, e^{i(\mathbf{k}\cdot\mathbf{r} - \omega_{\mathbf{k}} t)}
   + \mathrm{h.c.}\Big)\, \mathbf{e}_{\mathbf{k}\lambda}.$$
-   Since $[\hat{a}_{\mathbf{k}\lambda},
-    \hat{a}^\dagger_{\mathbf{k}'\lambda'}] =
-  \delta^3(\mathbf{k}-\mathbf{k}') \delta_{\lambda\lambda'}$, the
-  creation and annihilation operators each have units of $[x^{3/2}]$.
-  Prove that $\hat{\mathbf{A}}$ has the same units as the classical
-  vector potential.
 
-2. Repeat the spontaneous decay rate calculation from
-   @sec-decay using the finite-volume versions of the
-   creation/annihilation operators and the vector potential operator
-   @eq-qed-Aoperator.  Show that it yields the same result
-   @eq-qed-alpha.
+Since $[\hat{a}_{\mathbf{k}\lambda}, \hat{a}^\dagger_{\mathbf{k}'\lambda'}] =
+\delta^3(\mathbf{k}-\mathbf{k}') \delta_{\lambda\lambda'}$, the
+creation and annihilation operators each have units of
+$[x^{3/2}]$.  Prove that $\hat{\mathbf{A}}$ has the same units as
+the classical vector potential.
+:::
 
-3. The density of photon states at energy $E$ is defined as
-   $$\mathcal{D}(E) = 2\int \frac{d^3k}{(2\pi)^3}\; \delta(E-E_{\mathbf{k}}),$$
-   where $E_{\mathbf{k}} = \hbar c |\mathbf{k}|$.  Note the factor of 2
-   accounting for the polarizations.  Prove that
-   $$\mathcal{D}(E) = \frac{E^2}{\pi^2\hbar^3c^3}.$$
+::: {#exr-6-decay-finite-volume}
+Repeat the spontaneous decay rate calculation from @sec-decay using
+the finite-volume versions of the creation/annihilation operators and
+the vector potential operator @eq-qed-Aoperator.  Show that it yields
+the same result @eq-qed-alpha.
+:::
+
+::: {#exr-6-photon-dos}
+The density of photon states at energy $E$ is defined as
+
+$$\mathcal{D}(E) = 2\int \frac{d^3k}{(2\pi)^3}\; \delta(E-E_{\mathbf{k}}),$$
+
+where $E_{\mathbf{k}} = \hbar c |\mathbf{k}|$.  Note the factor of 2
+accounting for the polarizations.  Prove that
+   
+$$\mathcal{D}(E) = \frac{E^2}{\pi^2\hbar^3c^3}.$$
+:::
 
 ---

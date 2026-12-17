@@ -537,7 +537,7 @@ $\mathbf{r}'$.
 @eq-propagator can be solved analytically for different values of the
 spatial dimension $d$.  In the following, we will work through the
 derivation for $d = 3$.  The derivations for $d = 1$ and $d = 2$ are
-left as [exercises](#sec-scattering-exercises).
+left as @exr-2-propagator-1d and @exr-2-propagator-2d.
 
 ### Derivation of the 3D propagator{#sec-3d-propagator}
 
@@ -634,7 +634,7 @@ $$\langle\mathbf{r}|\hat{G}_0|\mathbf{r}'\rangle = \frac{2m}{\hbar^2} \times \be
 
 For each $d$, the causal propagator describes a wave propagating
 isotropically outward from $\mathbf{r}'$.  In 2D, the out-going
-circular wave is described by a Hankel function (see Appendix A).
+circular wave is described by a Hankel function (see @sec-appendix-a).
 
 ## Scattering amplitudes in 3D {#sec-3d-scat}
 
@@ -725,7 +725,7 @@ scattering problem: the initial and final momenta, the scattering
 potential, and the Green's function.  Although this result was derived
 for the 3D case, it also holds for other dimensions, the only
 difference being that the $2\pi^2$ is replaced by other numerical
-factors.
+factors (see @exr-2-scattering-amplitude-2d-3d).
 
 ### Example: uniform spherical well in 3D {#sec-uniform-spherical-well}
 
@@ -739,7 +739,7 @@ $$V(\mathbf{r}) = \begin{cases}-U, & |\mathbf{r}| \le R \\ \;\;\;\,0,
 As it turns out, this particular scattering problem can be solved
 exactly by exploiting the spherical symmetry of $V(\mathbf{r})$.  The
 solution method, called **partial wave analysis**, is explained in
-Appendix A.  Its result is
+@sec-appendix-a.  Its result is
 
 $$\begin{aligned}f(\mathbf{k}_i \rightarrow \mathbf{k}_f) &= \frac{1}{2ik}\, \sum_{\ell =0}^\infty \big(e^{2i\delta_\ell} - 1\big) \big(2\ell+1\big)\, P_{\ell}(\hat{\mathbf{k}}_i\cdot \hat{\mathbf{k}}_f), \\ \mathrm{where}\;\; \delta_\ell &= \frac{\pi}{2} - \mathrm{arg}\!\left[k {h_\ell^+}'(kR) \, j_\ell(qR) - qh_\ell^+(kR)\, j_\ell'(qR)\right], \\ q &= \sqrt{2m(E+U)/\hbar^2} \\ k &\equiv |\mathbf{k}_i| = |\mathbf{k}_f|.\end{aligned}$${#eq-fresult_well}
 
@@ -819,7 +819,8 @@ bear.  We will see an example in the next chapter.
 
 ## Exercises{#sec-scattering-exercises}
 
-1. Using the results for the 1D delta-function scattering problem from
+::: {#exr-2-current}
+Using the results for the 1D delta-function scattering problem from
 @sec-1d-scattering, calculate the probability current
 
 $$J(x) = \frac{\hbar}{2mi}\left(\psi^*\frac{d\psi}{dx} - \psi\frac{d\psi^*}{dx}\right),$$
@@ -827,12 +828,16 @@ $$J(x) = \frac{\hbar}{2mi}\left(\psi^*\frac{d\psi}{dx} - \psi\frac{d\psi^*}{dx}\
 where $\psi(x)$ is the *total* (incident + scattered) wavefunction.
 Explain the relationship between the values of $J$ on the left and
 right side of the scatterer.
+:::
 
-2. Derive the causal 1D propagator:
+::: {#exr-2-propagator-1d}
+Derive the causal 1D propagator:
 
 $$\langle x|\hat{G}_0|x'\rangle = \frac{2m}{\hbar^2} \cdot \frac{1}{2ik} \exp\left(ik|x-x'|\right).$$
+:::
 
-3. Derive the causal 2D propagator:
+::: {#exr-2-propagator-2d}
+Derive the causal 2D propagator:
 
 $$\langle\mathbf{r}|\hat{G}_0|\mathbf{r}'\rangle = \frac{2m}{\hbar^2}\;
 \frac{1}{4i} H^+_0(k|\mathbf{r}-\mathbf{r'}|).$$
@@ -840,22 +845,29 @@ $$\langle\mathbf{r}|\hat{G}_0|\mathbf{r}'\rangle = \frac{2m}{\hbar^2}\;
 You should be able to adapt many of the steps in the 3D propagator
 derivation from @sec-3d-propagator.  When evaluating the polar
 integral, you may want to refer to the discussion of Bessel and Hankel
-functions in Appendix A.  You may also need the following mathematical
-identity between the Hankel functions:
+functions in @sec-appendix-a.  You may also need the following
+mathematical identity between the Hankel functions:
 
 $$H_m^+(z) = - (-1)^m \, H_m^-(-z).$$
+:::
 
-4. In place of the causal Green's function, @eq-causal-green, consider
-an **anticausal propagator** defined by using an infinitesimal
-imaginary energy shift of the opposite sign:
+::: {#exr-2-anticausal}
+In place of the causal Green's function, @eq-causal-green, consider an
+**anticausal propagator** defined by using an infinitesimal imaginary
+energy shift of the opposite sign:
+
 $$\hat{G_0} = \lim_{\varepsilon\rightarrow 0^+} \big(E - \hat{H}_0 - i \varepsilon\big)^{-1}.$$
-    A. Whereas the causal propagators represent outgoing waves, explain
+
+(a) Whereas the causal propagators represent outgoing waves, explain
 why anticausal propagators represent incoming waves.
 
-    B. By adapting the derivation in @sec-3d-propagator, derive the
-anticausal propagator in 3D space.  (Hint: you will need to change
-the contour integral.)
+(b) By adapting the derivation in @sec-3d-propagator, derive the
+anticausal propagator in 3D space.  (Hint: you will need to change the
+contour integral.)
+:::
 
-5. @eq-fresult gives an expression for the scattering amplitude, but
-it applies specifically to 3D space.  Derive the corresponding
+::: {#exr-2-scattering-amplitude-2d-3d}
+@eq-fresult gives an expression for the scattering amplitude, but it
+applies specifically to 3D space.  Derive the corresponding
 expressions for 1D and 2D.
+:::

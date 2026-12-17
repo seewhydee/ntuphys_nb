@@ -67,12 +67,7 @@ well with $U = 30$ and $a=1$ (in units where $\hbar = m =1$).  The
 energy spectrum is shown on the left side.  There are five discrete
 bound states; their plots of $|\psi|^2$ versus $x$ are shown on the
 right side.  These results were computed using the transfer matrix
-method described in Appendix B.
-
-<!-- We can solve the time-independent Schrödinger wave equation for this -->
-<!-- Hamiltonian using a simple technique called the **transfer matrix -->
-<!-- method**.  Some key aspects of the calculation are described below; -->
-<!-- the rest of the details are given in Appendix B. -->
+method described in @sec-appendix-b.
 
 ![](fig/boundvsextended.png){fig-align="center" width="600" fig-alt="Eigenenergies of the finite square well (left), and probability density plots for the bound states (right)"}
 
@@ -151,9 +146,10 @@ in the exterior region:
 
 $$\psi_s(x) = \Psi_i \times \begin{cases}f_- \,e^{-ik_ix}, & x \le -b \\ f_+ \,e^{ik_ix}, & x \ge b.\end{cases}$$
 
-We can calculate $f_\pm$ via the transfer matrix method (see Appendix
-B).  The figure below shows numerical results obtained for $U =
-20,\,V_b = 30,\,a=1$, and $b \in \{ 1.2, 1.4\}$, with $\hbar = m = 1$.
+We can calculate $f_\pm$ via the transfer matrix method (see
+@sec-appendix-b).  The figure below shows numerical results obtained
+for $U = 20,\,V_b = 30,\,a=1$, and $b \in \{ 1.2, 1.4\}$, with $\hbar
+= m = 1$.
 
 ![](fig/resonances.png){fig-align="center" width="500" fig-alt="Graph of transmittance through the potential barrier, versus energy E.  The curve exhibits a set of sharp peaks, which are indicated to occur near the bound state energies for another potential function V_alt"}
 
@@ -694,67 +690,86 @@ very convenient way to estimate the widths of resonance peaks.
 
 ## Exercises{#sec-resonances-exercises}
 
-1. Use the variational theorem (@eq-variational-theorem) to prove that
-   a 1D potential well has at least one bound state.  Assume that the
-   potential $V(x)$ satisfies $V(x) < 0$ for all $x$, and
-   $V(x)\rightarrow 0$ for $x\rightarrow\pm\infty$.  The Hamiltonian
-   is $$\hat{H} = - \frac{\hbar^2}{2m} \frac{d^2}{dx^2} + V(x).$$
-   Consider a (real) trial wavefunction $$\psi(x;\gamma) =
-   \left(\frac{2\gamma}{\pi}\right)^{1/4} \,e^{-\gamma x^2}.$$ Note
-   that this is normalized to unity. Now, prove that $$\begin{aligned}
-   \langle E \rangle &= \int_{-\infty}^\infty dx \; \psi(x) \, \hat{H}
-   \,\psi(x) \\ &= \frac{\hbar^2}{2m} \int_{-\infty}^\infty dx\,
+::: {#exr-3-variational}
+Use the variational theorem (@eq-variational-theorem) to prove that a
+1D potential well has at least one bound state.  Assume that the
+potential $V(x)$ satisfies $V(x) < 0$ for all $x$, and
+$V(x)\rightarrow 0$ for $x\rightarrow\pm\infty$.  The Hamiltonian is
+   
+$$\hat{H} = - \frac{\hbar^2}{2m} \frac{d^2}{dx^2} + V(x).$$
+
+Consider a (real) trial wavefunction
+
+$$\psi(x;\gamma) = \left(\frac{2\gamma}{\pi}\right)^{1/4} \,e^{-\gamma x^2}.$$
+
+Note that this is normalized to unity. Now, prove that
+   
+$$\begin{aligned} \langle E \rangle
+&= \int_{-\infty}^\infty dx \; \psi(x) \, \hat{H} \,\psi(x) \\
+&= \frac{\hbar^2}{2m} \int_{-\infty}^\infty dx\,
    \left(\frac{d\psi}{dx}\right)^2 \;+\; \int_{-\infty}^\infty dx\;
-   V(x) \,\psi^2(x) \\ &= A\sqrt{\gamma} \left[\sqrt{\gamma} \;+\, B
-   \int_{-\infty}^\infty dx\; V(x) \;e^{-2\gamma x^2} \right],
-   \end{aligned}$$ where $A$ and $B$ are positive real constants to be
-   determined.  By looking at the quantity in square brackets in the
-   limit $\gamma \rightarrow 0$, argue that $\langle E \rangle < 0$ in
-   this limit.  Hence, explain why this implies the existence of a
-   bound state.
+   V(x) \,\psi^2(x) \\
+&= A\sqrt{\gamma} \left[\sqrt{\gamma} \;+\,
+   B \int_{-\infty}^\infty dx\; V(x) \;e^{-2\gamma x^2} \right],\end{aligned}$$
+   
+where $A$ and $B$ are positive real constants to be determined.  By
+looking at the quantity in square brackets in the limit $\gamma
+\rightarrow 0$, argue that $\langle E \rangle < 0$ in this limit.
+Hence, explain why this implies the existence of a bound state.
 
-   Finally, try generalizing this approach to the case of a 2D
-   radially-symmetric potential well $V(x,y) = V(r)$, where $r =
-   \sqrt{x^2+y^2}$.  Identify which part of the argument fails in 2D.
+Finally, try generalizing this approach to the case of a 2D
+radially-symmetric potential well $V(x,y) = V(r)$, where $r =
+\sqrt{x^2+y^2}$.  Identify which part of the argument fails in 2D.
+:::
 
-2. In this problem, you will investigate the existence of bound states
-  in a 3D potential well that is finite, uniform, and
-  spherically-symmetric.  The potential function is
+::: {#exr-3-bound-states-3d}
+In this problem, we will investigate the existence of bound states in
+a 3D potential well that is finite, uniform, and spherically
+symmetric.  The potential function is
+
 $$V(r,\theta,\phi) = -U\Theta(a-r),$$
+
 where $a$ is the radius of the spherical well, $U$ is the depth, and
 $(r,\theta,\phi)$ are spherical coordinates defined in the usual way.
 
-    The solution involves a variant of the partial wave analysis
-    discussed in Appendix A.  For $E < 0$, the Schrödinger equation
-    reduces to
+The solution involves a variant of the partial wave analysis discussed
+in @sec-appendix-a.  For $E < 0$, the Schrödinger equation reduces to
+
 $$\begin{cases}\Big(\nabla^2 + q^2\Big) \psi(r,\theta,\phi) = 0 \;\;\mathrm{where}\;\; q = \sqrt{2m(E+U)/\hbar^2}, \;\;&\mathrm{for} \; r \le a \\ \Big(\nabla^2 - \gamma^2\Big) \psi(r,\theta,\phi) = 0 \;\;\mathrm{where}\;\; \gamma = \sqrt{-2mE/\hbar^2}, \;\;&\mathrm{for} \; r \ge a. \end{cases}$$
+
 For the first equation (called the Helmholtz equation), we seek
 solutions of the form
+
 $$\psi(r,\theta,\phi) = f(r) \, Y_{\ell m}(\theta,\phi),$$
-where $Y_{\ell m}(\theta,\phi)$ are [spherical harmonics](https://en.wikipedia.org/wiki/Spherical_harmonics),
-and the integers $l$ and $m$ are angular momentum quantum numbers
-satisfying $l \ge 0$ and $-l \le m \le l$.
 
-    Substituting into the Helmholtz equation yields
+where $Y_{\ell m}(\theta,\phi)$ are [spherical
+harmonics](https://en.wikipedia.org/wiki/Spherical_harmonics), and the
+integers $l$ and $m$ are angular momentum quantum numbers satisfying
+$l \ge 0$ and $-l \le m \le l$.
+
+Substituting into the Helmholtz equation yields
+
 $$r^2\frac{d^2f}{dr^2} + 2r \frac{df}{dr}+\left[q^2r^2-l(l+1)\right] f(r) = 0,$$
-    which is the spherical Bessel equation.  The solutions to
-    this equation that are non-divergent at $r = 0$ are $f(r) =
-    j_\ell(qr)$, where $j_\ell$ is a spherical Bessel function
-    of the first kind.
 
-    Similarly, solutions for the second equation can be written as
-    $\psi(r,\theta,\phi) = g(r) \, Y_{\ell m}(\theta,\phi),$ yielding an
-    equation for $g(r)$ called the modified spherical Bessel
-    equation.  The solutions which do not diverge as $r\rightarrow
-    \infty$ are $g(r) = k_\ell(\gamma r)$, where $k_\ell$ is called a
-    modified spherical Bessel function of the second kind.
+which is the spherical Bessel equation.  The solutions to this
+equation that are non-divergent at $r = 0$ are $f(r) = j_\ell(qr)$,
+where $j_\ell$ is a spherical Bessel function of the first kind.
 
-    Using the above facts, show that the condition for a bound state to
-    exist is
+Similarly, solutions for the second equation can be written as
+$\psi(r,\theta,\phi) = g(r) \, Y_{\ell m}(\theta,\phi),$ yielding an
+equation for $g(r)$ called the modified spherical Bessel equation.
+The solutions which do not diverge as $r\rightarrow \infty$ are $g(r)
+= k_\ell(\gamma r)$, where $k_\ell$ is called a modified spherical
+Bessel function of the second kind.
+
+Using the above facts, show that the condition for a bound state to
+exist is
+
 $$\frac{qj_\ell'(qa)}{j_\ell(qa)} = \frac{\gamma k_\ell'(\gamma a)}{k_\ell(\gamma a)},$$
-    where $j_\ell'$ and $k_\ell'$ denote the derivatives of the relevant
-    special functions, and $q$ and $\gamma$ depend on $E$ and $U$ as
-    described above.  Write a program to search for the bound state
-    energies at any given $a$ and $U$, and hence determine the
-    conditions under which the potential does not support bound
-    states.
+
+where $j_\ell'$ and $k_\ell'$ denote the derivatives of the relevant
+special functions, and $q$ and $\gamma$ depend on $E$ and $U$ as
+described above.  Write a program to search for the bound state
+energies at any given $a$ and $U$, and hence determine the conditions
+under which the potential does not support bound states.
+:::

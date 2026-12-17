@@ -193,7 +193,7 @@ $$|\psi(t)\rangle = \hat{U}(t,t')\,|\psi(t')\rangle,$$
 
 where $\hat{U}$ is called the **time-evolution operator**.  Since the
 Schrödinger equation is norm-preserving, $\hat{U}$ must be a **unitary
-operator** (see [Exercise 1](#sec-basics-exercises)), i.e.,
+operator** (see @exr-1-evolution), i.e.,
 
 $$\hat{U}(t,t')^\dagger = \hat{U}(t,t')^{-1}\;\;\textrm{for any}\;\;t,t'.$$
 
@@ -286,9 +286,9 @@ observables, but it has some *very* nice properties:
   deviate from $\alpha_0$.
 
 * The three remaining matrices are $2\times2$, traceless, and
-  Hermitian.  If we try to form an orthonormal basis of such
-  matrices, a set of reasonable choices (see [Exercise 2](#sec-basics-exercises)) leads to the anticommutation and
-  commutation relations
+  Hermitian.  If we try to form an orthonormal basis of such matrices,
+  a set of reasonable choices (see @exr-1-pauli) leads to the
+  anticommutation and commutation relations
   $$\begin{aligned}
   \left\{\hat{\sigma}_i, \hat{\sigma}_j\right\} &= 2\delta_{ij} \hat{I}, \\
   \left[\hat{\sigma}_i, \hat{\sigma}_j\right] &= 2i \sum_{k=1}^3\epsilon_{ijk}\, \hat{\sigma}_k,\end{aligned}\qquad i,j,k\in\{1,2,3\},$$ {#eq-Lie-commutators}
@@ -410,7 +410,7 @@ operator
 $$\hat{U}_3(\theta) = e^{i\theta\,\hat{\sigma}_3/2}.$$
 
 The Pauli matrices can be shown to satisfy the following identity (see
-[Exercise 3](#sec-basics-exercises)):
+@exr-1-spin-rotation):
 
 $$\hat{U}_3(\theta) \,\hat{\sigma}_1\, \hat{U}_3^\dagger(\theta) = \hat{\sigma}_1\cos\theta - \hat{\sigma}_2\sin\theta.$$
 
@@ -447,13 +447,11 @@ skip the details, and just describe what the solution reveals: if the
 atom is prepared in $|g\rangle$ at $t=0$, then the excited state's
 probability varies as
 
-$$
-P_e(t) = \Big|\langle e|\psi(t)\rangle\Big|^2 \propto \sin^2\! \left(\frac{1}{2}\,\sqrt{\Omega_d^2 + \delta\omega^2} \,t\right).
-$$
+$$P_e(t) = \Big|\langle e|\psi(t)\rangle\Big|^2 \propto \sin^2\! \left(\frac{1}{2}\,\sqrt{\Omega_d^2 + \delta\omega^2} \,t\right).$$ {#eq-rabi-oscillation}
 
 Thus, the atom hops periodically between the ground state and excited
 state, a phenomenon known as **Rabi oscillation**.  For the full
-derivation, please go through [Exercise 4](#sec-basics-exercises).
+derivation, please go through @exr-1-rabi.
 
 Aside from atomic physics, this kind of two-level model is frequently
 employed in quantum computing.  For example, qubits based on
@@ -650,8 +648,7 @@ $$E_p = - 2J \, \cos(k_p a), \;\;\; \mathrm{where}\;\;k_p = \frac{2\pi p}{Na}.$$
 
 The $E$-vs-$k$ equation is called a **dispersion relation**. From it
 we can also obtain the **group velocity**, which says how fast
-wave-packets can travel in the lattice (see [Exercise
-5](#sec-basics-exercises)):
+wave-packets can travel in the lattice (see @exr-1-lattice-v):
 
 $$v^{(g)}=\frac{1}{\hbar}\frac{dE}{dk}=\frac{2Ja}{\hbar}\sin(ka).$$
 
@@ -708,7 +705,7 @@ number of sites to infinity, the lattice should start to look like a
 continuous medium.  Indeed, it can be shown that if this limit is
 handled correctly, the lattice states become continuous functions
 defined on $\mathbb{R}$, which is the topic of the next section.  For
-details, please work through [Exercise 6](#sec-basics-exercises).
+details, please work through @ex-1-continuum.
 
 ## Wavefunctions {#sec-wavefunctions}
 
@@ -1093,7 +1090,7 @@ system are further constrained as follows:
 
 * For *orbital* angular momentum, the quantum number $j$ can only take
   on integer values: $$\ell = j \in \{0, 1, 2, \dots\}.$$ For details,
-  see @sec-appendix-a and [Exercise 9](#sec-basics-exercises).
+  see @sec-appendix-a and @exr-1-J-rotations.
 
 ### Rotation operators {#sec-rotation-operators}
 
@@ -1147,7 +1144,7 @@ To see this, plug $\mathcal{R}\mathbf{n} = \mathbf{e}_i
 @eq-rotational-covariance, then use the orthogonality of $\mathcal{R}$
 and @eq-J-cartesian-decomp.  Alternatively, it can be derived directly
 from @eq-J-cartesian-decomp and the Lie algebra, hence validating
-rotational covariance; see [Exercise 8](#sec-basics-exercises).
+rotational covariance; see @exr-1-J-transform.
 
 From these results, we can express $\hat{U}_\mathcal{R}$ for arbitrary
 rotations.  Let $\mathcal{R}(\mathbf{n},\phi)$ denote a
@@ -1174,8 +1171,8 @@ exponential; and in the final step we used @eq-angular-momentum-transform.
 
 Finally, we can verify that @eq-rotation-operator-n, when applied to
 wavefunctions, indeed rotates them as advertised in
-@eq-wavefunction-rotation.  The details are left as [Exercise
-11](#sec-basics-exercises).
+@eq-wavefunction-rotation.  The details are left as
+@exr-1-J-rotations.
 
 
 <!-- ## One-dimensional potentials -->
@@ -1240,46 +1237,50 @@ wavefunctions, indeed rotates them as advertised in
 
 ## Exercises {#sec-basics-exercises}
 
-1. In @sec-states-and-observables, we noted that the Schrödinger
-   equation is norm-preserving (given that the Hamiltonian is
-   Hermitian): i.e., any solution $|\psi(t)\rangle$ satisfies
-   $\frac{d}{dt}\langle\psi(t)|\psi(t)\rangle = 0$.  In
-   @sec-time-evolution, we further defined the time evolution operator
-   $\hat{U}$: if $|\psi(t)\rangle$ is a solution to the Schrödinger
-   equation, then
-   $$|\psi(t)\rangle = \hat{U}(t,t')\,|\psi(t')\rangle$$
-   for any $t,t'$.  Prove that $\hat{U}(t,t')$ is a unitary operator.
+::: {#exr-1-evolution}
+In @sec-states-and-observables, we noted that the Schrödinger equation
+is norm-preserving (given that the Hamiltonian is Hermitian): i.e.,
+any solution $|\psi(t)\rangle$ satisfies
+$\frac{d}{dt}\langle\psi(t)|\psi(t)\rangle = 0$.  In
+@sec-time-evolution, we further defined the time evolution operator
+$\hat{U}$: if $|\psi(t)\rangle$ is a solution to the Schrödinger
+equation, then $$|\psi(t)\rangle = \hat{U}(t,t')\,|\psi(t')\rangle$$
+for any $t,t'$.  Prove that $\hat{U}(t,t')$ is a unitary operator.
+:::
 
-2. In this exercise, we work through a line of reasoning that yields
-   the Pauli algebra relations, @eq-Lie-commutators.  As discussed in
-   @sec-Pauli-matrices, $2\times2$ Hermitian matrices are
-   characterized by four real parameters, and we can always split off
-   a term $\frac{1}{2}\mathrm{Tr}(\hat{A})\,\hat{I}$, which does not
-   affect the eigenvectors.  This leaves three real
-   parameters to characterize traceless $2\times2$ Hermitian matrices.
+::: {#exr-1-pauli}
+In this exercise, we work through a line of reasoning that yields the
+Pauli algebra relations, @eq-Lie-commutators.  As discussed in
+@sec-Pauli-matrices, $2\times2$ Hermitian matrices are characterized
+by four real parameters, and we can always split off a term
+$\frac{1}{2}\mathrm{Tr}(\hat{A})\,\hat{I}$, which does not affect the
+eigenvectors.  This leaves three real parameters to characterize
+traceless $2\times2$ Hermitian matrices.
    
-   We seek a linear decomposition
-   $$\alpha_1 \hat{\sigma}_1 + \alpha_2 \hat{\sigma}_2 + \alpha_3 \hat{\sigma}_3,\;\; \alpha_i \in \mathbb{R},$$ {#eq-traceless-basis}
-   where $\hat{\sigma}_1, \hat{\sigma}_2, \hat{\sigma}_3$ are traceless
-   Hermitian matrices that we seek to find.
+We seek a linear decomposition
 
-    (a) Explain why we may choose each $\hat{\sigma}_i$ so that its
+$$\alpha_1 \hat{\sigma}_1 + \alpha_2 \hat{\sigma}_2 + \alpha_3 \hat{\sigma}_3,\;\; \alpha_i \in \mathbb{R},$$ {#eq-traceless-basis}
+
+where $\hat{\sigma}_1, \hat{\sigma}_2, \hat{\sigma}_3$ are traceless
+Hermitian matrices that we seek to find.
+
+(a) Explain why we may choose each $\hat{\sigma}_i$ so that its
     eigenvalues are $\{1, -1\}$.  Hence, prove that each matrix
     squares to the identity: $$\hat{\sigma}_i^2 = \hat{I}.$$
     Note that this implies $\hat{\sigma}_i$ is unitary (not just
     Hermitian) and has determinant $-1$.
 
-    (b) Let us require that any two different matrices $\hat{\sigma}_i$
+(b) Let us require that any two different matrices $\hat{\sigma}_i$
     and $\hat{\sigma}_j$ are orthogonal in the [Hilbert--Schmidt inner product](https://en.wikipedia.org/wiki/Hilbert%E2%80%93Schmidt_operator)
 	(a natural way to take the inner product of two operators):
     $$\mathrm{Tr}(\hat{\sigma}_i\hat{\sigma}_j)=0\;\;\mathrm{for}\;\;i\ne j.$$
     Using this, along with the results of part A, prove that
     $$(\hat{\sigma}_i\hat{\sigma}_j)^2=-\hat{I}\;\;\mathrm{for}\;\;i\ne j.$$
 	
-	(c) Using the results of A and B, derive the anticommutation relation
+(c) Using the results of A and B, derive the anticommutation relation
 	$$\left\{\hat{\sigma}_i, \hat{\sigma}_j\right\} = 2\delta_{ij} \hat{I}.$$
 	
-	(d) Consider $\hat{M} = i \sigma_1\sigma_2$.  Prove that this
+(d) Consider $\hat{M} = i \sigma_1\sigma_2$.  Prove that this
     matrix is Hermitian and traceless.  Thus, it too can be expanded
     in the basis of @eq-traceless-basis:
 	$$\hat{M} = \beta_1 \hat{\sigma}_1 + \beta_2 \hat{\sigma}_2 + \beta_3 \hat{\sigma}_3.$$
@@ -1287,133 +1288,149 @@ wavefunctions, indeed rotates them as advertised in
     $\hat{\sigma}_2$, and hence that
 	$$\hat{M} = i \hat{\sigma}_1\hat{\sigma}_2 = \pm \hat{\sigma}_3.$$
 	
-	(e) From the previous step, pick the sign choice $i
+(e) From the previous step, pick the sign choice $i
     \hat{\sigma}_1\hat{\sigma}_2 = - \hat{\sigma}_3.$ Hence, prove that
 	$$\left[\hat{\sigma}_i, \hat{\sigma}_j\right] = 2i\epsilon_{ijk}\, \hat{\sigma}_k.$$
     You may also show that the other sign choice is nothing but a
     permutation of the matrix labels.
+:::
 
-3. (a) Using the explicit form of the Pauli matrices, derive the following identity, which was used in deriving @eq-rabi-rotated-h:
+::: {#exr-1-spin-rotation}
+In this exercise, we derive the spin rotation formulas used in
+deriving @eq-rabi-rotated-h.
+
+(a) Using the explicit form of the Pauli matrices, derive the following identity:
 $$\hat{U}_3(\theta) \,\hat{\sigma}_1\, \hat{U}_3^\dagger(\theta) = \hat{\sigma}_1\cos\theta - \hat{\sigma}_2\sin\theta, \quad \hat{U}_3(\theta) \equiv e^{i\theta\,\hat{\sigma}_3/2}.$$
 
-   (b) Show that this is a special case of the general relation between angular momentum operators along different axes, @eq-angular-momentum-transform.  Identify the rotation for this case (note: check the direction of the rotation angle).
+(b) Show that this is a special case of the general relation between angular momentum operators along different axes, @eq-angular-momentum-transform.  Identify the rotation for this case (note: check the direction of the rotation angle).
+:::
 
-4. Solve the Schrödinger equation @eq-static-field-hamiltonian:
-   $$i \hbar \frac{d}{dt} |\psi_R(t)\rangle
-= \left(E_0 + \frac{\hbar \delta\omega}{2} \hat{\sigma}_3 - \frac{\hbar\Omega_d}{2} \,\hat{\sigma}_1 \right) |\psi_R(t)\rangle, \quad \delta\omega \equiv \omega_d - \Delta \omega.$$
-   Then derive Rabi oscillation.
+::: {#exr-1-rabi}
+Solve the Schrödinger equation @eq-static-field-hamiltonian:
 
-5. Consider a lattice model for an infinite ($N \rightarrow \infty$)
-   1D lattice.  We will not specify the Hamiltonian precisely, but let
-   us assume the energy eigenstates are all plane waves whose energies
-   are given by some dispersion relation $E(k)$, where $k \in [-\pi/a,
-   \pi/a]$.  Let the discrete wavefunctions have the (non-normalized)
-   form $$\langle n | \psi_k\rangle = e^{ikna}.$$
-   Here, $n \in \mathbb{Z}$ denotes the site indices, and $a$ is the
-   inter-site spacing.  Note that $k$ reduces to a continuous variable
-   by @eq-k-quantization, since we have taken $N\rightarrow \infty$
-   while keeping $a$ fixed.
+$$i \hbar \frac{d}{dt} |\psi_R(t)\rangle = \left(E_0 + \frac{\hbar \delta\omega}{2} \hat{\sigma}_3 - \frac{\hbar\Omega_d}{2} \,\hat{\sigma}_1 \right) |\psi_R(t)\rangle, \quad \delta\omega \equiv \omega_d - \Delta \omega.$$
 
-   (a) Let the system be initially prepared in the (non-normalized)
-   state $$|\psi(t=0)\rangle = \int dk \;e^{-\gamma (k-k_0)^2}
-   |k\rangle,$${#eq-1dwaveansatz} for some $k_0$.  Assume $\gamma a^2
-   \gg 1$, so that the integrand vanishes as $k \rightarrow \pm\pi/a$.
-   By Taylor expanding $E(k)$ around $k = 0$, up to order $k^2$, show
-   that $|\langle n|\psi(t)\rangle|^2$ versus $n$ is approximately a
-   Gaussian for all $t \ge 0$.  Show also that the center of this
-   Gaussian moves with velocity $$v^{(g)}=\frac{1}{\hbar}\;
-   \frac{dE}{dk}.$$
+Then derive Rabi oscillation result, @eq-rabi-oscillation.
+:::
 
-   (b) Explain why $v^{(g)}$ is a general property (the “group
-   velocity”) describing how quickly wave-packets can move through the
-   lattice, rather than being specific to @eq-1dwaveansatz.
+::: {#exr-1-lattice-v}
+Consider a lattice model for an infinite ($N \rightarrow \infty$) 1D
+lattice.  We will not specify the Hamiltonian precisely, but let us
+assume the energy eigenstates are all plane waves whose energies are
+given by some dispersion relation $E(k)$, where $k \in [-\pi/a,
+\pi/a]$.  Let the discrete wavefunctions have the (non-normalized)
+form
+$$\langle n | \psi_k\rangle = e^{ikna}.$$
+Here, $n \in \mathbb{Z}$ denotes the site indices, and $a$ is the
+inter-site spacing.  Note that $k$ reduces to a continuous variable by
+@eq-k-quantization, since we have taken $N\rightarrow \infty$ while
+keeping $a$ fixed.
 
-6. Consider the 1D lattice model presented in @sec-quantum-walks,
-   consisting of $N$ sites along a ring, with inter-site spacing $a$.
-   The Hamiltonian is $$\hat{H} = - J \sum_{n = 1}^N \big(|n+1\rangle
-   \, \langle n| \, + \, |n\rangle \, \langle n+1| \big),$$ where
-   $J\in\mathbb{R}^+$, and the site indices are expressed modulo $N$
-   (as the lattice is a ring).
+(a) Let the system be initially prepared in the (non-normalized)
+    state
+	$$|\psi(t=0)\rangle = \int dk \;e^{-\gamma (k-k_0)^2} |k\rangle,$${#eq-1dwaveansatz}
+    for some $k_0$.  Assume $\gamma a^2 \gg 1$, so that the integrand
+    vanishes as $k \rightarrow \pm\pi/a$.  By Taylor expanding $E(k)$
+    around $k = 0$, up to order $k^2$, show that $|\langle
+    n|\psi(t)\rangle|^2$ versus $n$ is approximately a Gaussian for
+    all $t \ge 0$.  Show also that the center of this Gaussian moves
+    with velocity
+	$$v^{(g)}=\frac{1}{\hbar}\; \frac{dE}{dk}.$$
+
+(b) Explain why $v^{(g)}$ is a general property (the “group
+    velocity”) describing how quickly wave-packets can move through the
+    lattice, rather than being specific to @eq-1dwaveansatz.
+:::
+
+::: {#exr-1-continuum}
+Consider the 1D lattice model presented in @sec-quantum-walks,
+consisting of $N$ sites along a ring, with inter-site spacing $a$.
+The Hamiltonian is
+$$\hat{H} = - J \sum_{n = 1}^N \big(|n+1\rangle \, \langle n| \, + \, |n\rangle \, \langle n+1| \big),$$
+where $J\in\mathbb{R}^+$, and the site indices are expressed modulo
+$N$ (as the lattice is a ring).
    
-   (a) Keeping the ring circumference $Na \equiv L$ fixed and finite,
-   take the limit $N\rightarrow \infty$ (so $a \rightarrow 0$).  By
-   defining the continuous position coordinate $x = na$, show that we
-   can represent state vectors by continuous wavefunctions,
-   $$\langle n|\psi\rangle \;\; \overset{x = na}{\longrightarrow} \;\;
-   \mathcal{C}\, \psi(x).$$ Figure out the appropriate normalization
-   constant $\mathcal{C}$.  Then, prove that the time-independent
-   Schrödinger equation takes on the form $$\left[-\frac{\hbar^2}{2m}
-   \, \frac{d^2}{dx^2} + V_0\right] \psi(x) = E\psi(x).$$ Express $m$
-   and $V_0$ in terms of $J$, $N$ and/or $a$.  Hence, explain how $J$
-   should scale with $N$ so that this remains a well-defined
-   Schrödinger equation in the $N\rightarrow \infty$ limit.
+(a) Keeping the ring circumference $Na \equiv L$ fixed and finite,
+    take the limit $N\rightarrow \infty$ (so $a \rightarrow 0$).  By
+    defining the continuous position coordinate $x = na$, show that we
+    can represent state vectors by continuous wavefunctions,
+    $$\langle n|\psi\rangle \;\; \overset{x = na}{\longrightarrow} \;\; \mathcal{C}\, \psi(x).$$
+	Figure out the appropriate normalization
+    constant $\mathcal{C}$.  Then, prove that the time-independent
+    Schrödinger equation takes on the form
+	$$\left[-\frac{\hbar^2}{2m} \, \frac{d^2}{dx^2} + V_0\right] \psi(x) = E\psi(x).$$
+	Express $m$ and $V_0$ in terms of $J$, $N$ and/or $a$.  Hence, explain
+	how $J$ should scale with $N$ so that this remains a well-defined
+    Schrödinger equation in the $N\rightarrow \infty$ limit.
 
-   (b) In the limit described in part (a), are the energy eigenstates'
-   wavenumbers quantized, or do they become a continuum?
-   
-   (c) Starting from the limit described in part (a), take $L
-   \rightarrow \infty$, and show that the system describes continuous
-   wavefunctions defined on $\mathbb{R}$, as in @sec-wavefunctions.
-   Explain what would change if we took the limits in a different way,
-   such as by fixing $a$ and taking $N\rightarrow\infty$ first, like
-   in problem 5.
-   
-7. In @sec-momentum-eigenstates, we derived the eigenstates of a
-   particle in an empty infinite space by considering a box of length
-   $L$ on each side, applying periodic boundary conditions, and taking
-   $L \rightarrow \infty$.  Suppose we instead use Dirichlet boundary
-   conditions (i.e., the wavefunction vanishes on the walls of the
-   box).  Show that this yields the same set of momentum eigenstates
-   in the $L \rightarrow \infty$ limit.
+(b) In the limit described in part (a), are the energy eigenstates'
+    wavenumbers quantized, or do they become a continuum?
 
-8. In this problem, we will derive how angular momentum operators
-    transform under rotations.
+(c) Starting from the limit described in part (a), take $L
+    \rightarrow \infty$, and show that the system describes continuous
+    wavefunctions defined on $\mathbb{R}$, as in @sec-wavefunctions.
+    Explain what would change if we took the limits in a different way,
+    such as by fixing $a$ and taking $N\rightarrow\infty$ first, like
+    in problem 5.
+:::
+
+::: {#exr-1-1d-bcs}
+In @sec-momentum-eigenstates, we derived the eigenstates of a
+particle in an empty infinite space by considering a box of length
+$L$ on each side, applying periodic boundary conditions, and taking
+$L \rightarrow \infty$.  Suppose we instead use Dirichlet boundary
+conditions (i.e., the wavefunction vanishes on the walls of the
+box).  Show that this yields the same set of momentum eigenstates
+in the $L \rightarrow \infty$ limit.
+:::
+
+::: {#exr-1-qho-variational}
+(Variational principle) Use the normalized Gaussian trial state
+$\psi(x;\gamma)=\left(\frac{2\gamma}{\pi}\right)^{1/4}e^{-\gamma x^2}$
+for the oscillator; compute $\langle H\rangle$ as a function of
+$\gamma$ and minimize it.  (This is the same trick used in Chapter 3.)
+:::
+
+::: {#exr-1-J-transform}
+In this problem, we will derive how angular momentum operators
+transform under rotations.
 	
-	(a) Using $\hat{U}_i(\phi)=\exp(-i\phi\hat{J}_i/\hbar)$ (@eq-cartesian-rotation) and the Lie algebra (@eq-Lie-algebra), show that $$\frac{d}{d\phi}\left[\hat{U}_i^\dagger(\phi) \; \hat{J}_j\; \hat{U}_i(\phi) \right] = - \sum_k \epsilon_{ijk}\, \hat{U}_i^\dagger(\phi) \, \hat{J}_k\, \hat{U}_i(\phi).$$ Hence, show that $$\hat{U}_i^\dagger(\phi) \;\hat{J}_j \;\hat{U}_i(\phi) = \sum_k \left[\mathcal{R}_i(\phi)\right]_{jk}\hat{J}_k,$$ for every $i,j=1,2,3$, where $\mathcal{R}_i(\phi)$ denotes the rotation matrix for a counterclockwise rotation of angle $\phi$ around Cartesian axis $i$.
+(a) Using $\hat{U}_i(\phi)=\exp(-i\phi\hat{J}_i/\hbar)$ (@eq-cartesian-rotation) and the Lie algebra (@eq-Lie-algebra), show that $$\frac{d}{d\phi}\left[\hat{U}_i^\dagger(\phi) \; \hat{J}_j\; \hat{U}_i(\phi) \right] = - \sum_k \epsilon_{ijk}\, \hat{U}_i^\dagger(\phi) \, \hat{J}_k\, \hat{U}_i(\phi).$$ Hence, show that $$\hat{U}_i^\dagger(\phi) \;\hat{J}_j \;\hat{U}_i(\phi) = \sum_k \left[\mathcal{R}_i(\phi)\right]_{jk}\hat{J}_k,$$ for every $i,j=1,2,3$, where $\mathcal{R}_i(\phi)$ denotes the rotation matrix for a counterclockwise rotation of angle $\phi$ around Cartesian axis $i$.
 
-    (b) Prove the general covariance property for arbitary rotations,
-    @eq-rotational-covariance: $$\hat{U}_{\mathcal{R}}^\dagger \,\hat{J}_{\mathcal{R}\mathbf{n}} \, \hat{U}_{\mathcal{R}} = \hat{J}_{\mathbf{n}}.$$
+(b) Prove the general covariance property for arbitary rotations,
+@eq-rotational-covariance: $$\hat{U}_{\mathcal{R}}^\dagger \,\hat{J}_{\mathcal{R}\mathbf{n}} \, \hat{U}_{\mathcal{R}} = \hat{J}_{\mathbf{n}}.$$
+:::
 
-9. In @eq-rotation-operator-n, we derived the rotation operator for a
-   general rotation operator:
-   $$\hat{U}_{\mathcal{R}(\mathbf{n},\phi)} = e^{-i\phi
-   \hat{J}_{\mathbf{n}}/\hbar}.$$ In this problem, we want to show
-   that after substituting in the orbital angular momentum
-   $\hat{\mathbf{J}} = \hat{\mathbf{L}} =
-   \hat{\mathbf{r}}\times\hat{\mathbf{p}}$, this operator indeed
-   rotates wavefunctions counterclockwise by $\phi$ around axis
-   $\mathbf{n}$.
+::: {#exr-1-J-rotations}
+In @eq-rotation-operator-n, we derived the rotation operator for a
+general rotation operator:
 
-   (a) Using @eq-p-gradient, and the cyclic triple product identity,
-   show that
+$$\hat{U}_{\mathcal{R}(\mathbf{n},\phi)} = e^{-i\phi \hat{J}_{\mathbf{n}}/\hbar}.$$
+
+In this problem, we want to show that after substituting in the
+orbital angular momentum $\hat{\mathbf{J}} = \hat{\mathbf{L}} =
+\hat{\mathbf{r}}\times\hat{\mathbf{p}}$, this operator indeed rotates
+wavefunctions counterclockwise by $\phi$ around axis $\mathbf{n}$.
+
+(a) Using @eq-p-gradient, and the cyclic triple product identity,
+    show that
    $$\hat{U}_{\mathcal{R}(\mathbf{n},\phi)} = \exp\left[-\phi\left(\mathbf{n}\times\mathbf{r}\right)\cdot\nabla\right].$$ {#eq-orbital-rotation-gradient}
 
-   (b) Take $\mathbf{n} = \mathbf{e}_3$.  In spherical (or
-   cylindrical coordinates if you prefer), show that the rotation
-   operator becomes $$\hat{U}_3(\phi) = \exp\left[-\phi
-   \frac{\partial}{\partial\varphi}\right],$$ where $\varphi$ is the
-   azimuthal coordinate around $\mathbf{e}_3$.  Hence, prove that
-   $$\hat{U}_3(\phi)\,\psi(r,\theta,\varphi) =
-   \psi(r,\theta,\varphi-\phi).$${#eq-e3-rotation} (Hint: see how we
-   handled the translation operator in @sec-momentum-operator.)
+(b) Take $\mathbf{n} = \mathbf{e}_3$.  In spherical (or
+    cylindrical coordinates if you prefer), show that the rotation
+    operator becomes
+	$$\hat{U}_3(\phi) = \exp\left[-\phi \frac{\partial}{\partial\varphi}\right],$$
+    where $\varphi$ is the azimuthal coordinate around $\mathbf{e}_3$.
+	Hence, prove that
+	$$\hat{U}_3(\phi)\,\psi(r,\theta,\varphi) = \psi(r,\theta,\varphi-\phi).$${#eq-e3-rotation}
+	(Hint: see how we handled the translation operator in
+	@sec-momentum-operator.)
 
-   (c) Complete the argument to show that, for a general rotation
-   axis $\mathbf{n}$,
-   $$\hat{U}_{\mathcal{R}(\mathbf{n},\phi)}\psi(\mathbf{r})
-   = \psi\left(\mathcal{R}(\mathbf{n},\phi)^{-1}\mathbf{r}\right).$$
+(c) Complete the argument to show that, for a general rotation
+    axis $\mathbf{n}$,
+    $$\hat{U}_{\mathcal{R}(\mathbf{n},\phi)}\psi(\mathbf{r}) = \psi\left(\mathcal{R}(\mathbf{n},\phi)^{-1}\mathbf{r}\right).$$
 
-   (d) By using @eq-e3-rotation with $\phi = 2\pi$, show that the
-   eigenvalues of $\hat{L}_3$ must be restricted to integer multiples
-   of $\hbar$ (specifically, half-integer multiples are not allowed).
-
-10. (Harmonic oscillator) From $[x,p]=i\hbar$, prove $[a,a^\dagger]=1$,
-   and re-derive $E_n=\hbar\omega(n+\tfrac12)$ from
-   $\hat{H}=\hbar\omega(a^\dagger a+\tfrac12)$.  Find $\psi_0(x)$ from
-   $a|0\rangle=0$.
-
-11. (Variational principle) Use the normalized Gaussian trial state
-   $\psi(x;\gamma)=\left(\frac{2\gamma}{\pi}\right)^{1/4}e^{-\gamma x^2}$
-   for the oscillator; compute $\langle H\rangle$ as a function of
-   $\gamma$ and minimize it.  (This is the same trick used in
-   Chapter 3.)
-
+(d) By using @eq-e3-rotation with $\phi = 2\pi$, show that the
+    eigenvalues of $\hat{L}_3$ must be restricted to integer multiples
+    of $\hbar$ (specifically, half-integer multiples are not allowed).
+:::

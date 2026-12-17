@@ -336,12 +336,11 @@ incoming *and* outgoing waves.
 
 Using @eq-appA-psii-2d and @eq-appA-psii-3d, we can relate the
 scattering matrix to the formulation of the scattering problem.  Let
-us go through the details for 3D, leaving the 2D case as an
-[exercise](#sec-appendix-a-exercises).
+us go through the details just for 3D.
 
-Focusing on 3D, a comparison of @eq-appA-psirdecomp and
-@eq-appA-psii-3d allows us to determine the spherical wave coefficients
-for the incident wave:
+In 3D, a comparison of @eq-appA-psirdecomp and @eq-appA-psii-3d allows
+us to determine the spherical wave coefficients for the incident wave:
+
 $$c^{\pm}_{i, \ell m} = 2 \pi e^{i\ell\pi/2} \,
   Y_{\ell m}^*(\hat{\mathbf{k}}_i)\; \Psi_i.$${#eq-appA-cilm}
 The total wavefunction consists of $\psi_i(\mathbf{r})$ plus the
@@ -472,11 +471,3 @@ angle between the incident and scattered directions.
 
 The formulas in @eq-appA-fresult are used to generate the exact
 scattering amplitude plots shown @sec-uniform-spherical-well.
-
-## Exercises {#sec-appendix-a-exercises}
-
-1. In @sec-partial-waves, we
-   derived an expression for the 3D scattering amplitudes in terms of
-   the scattering matrix $S$, @eq-appA-3dfrelation.  Starting from
-   @eq-appA-psii-2d, derive the corresponding relation for the 2D
-   scattering amplitudes.

@@ -538,8 +538,8 @@ bit of information---i.e., the choice between $S_x$ and $S_z$.
 Upon closer inspection, however, it turns out this scheme is *not*
 workable.  The reason is that quantum states themselves cannot be
 measured; only observables are measured.  By calculating the various
-measurement probabilities, we can prove the following (see [Exercise
-1](#sec-entanglement-exercises)):
+measurement probabilities, we can prove the following (see
+@exr-4-singlet):
 
 * If Alice measures along axis $n$, and Bob then measures along axis
 $n'$, the overall probability for Bob to get either result (i.e., $+$
@@ -1198,12 +1198,15 @@ thermodynamic entropy.
 
 In classical statistical mechanics, entropy is a quantitative measure
 of uncertainty (i.e, lack of information) about a system's underlying
-microscopic state, or "microstate".  Suppose a system has $W$
-possible microstates occurring with probabilities $\{p_1, p_2, \dots,
-p_W\}$.  Then the classical entropy is defined as
+microscopic state, or "microstate".  Suppose a system has $W$ possible
+microstates occurring with probabilities $\{p_1, p_2, \dots, p_W\}$.
+Then the classical entropy is defined as
+
 $$S_{\mathrm{cl.}} = - k_b \sum_{i=1}^W p_i \ln(p_i).$${#eq-Scl}
-It can be shown (see Appendix C) that for *any* probability
+
+It can be shown (see @sec-appendix-c) that for *any* probability
 distribution,
+
 $$0 \le S_{\mathrm{cl.}} \le k_b\ln W.$$
 The lower bound, $S_{\mathrm{cl.}} = 0$, occurs if and only if $p_i =
 \delta_{ik}$ for a specific $k$, which can be interpreted as a
@@ -1411,8 +1414,8 @@ will choose $d_A = 100$.
 
 Now we simply have to pick the inital state (say, $a_1 = 0.7$ and $a_2
 = \sqrt{1-a_1^2}$), and solve the Schrödinger equation numerically
-(for details, refer to Appendix D).  Then we can generate plots like
-this:
+(for details, refer to @sec-appendix-d).  Then we can generate plots
+like this:
 
 ![](fig/decoherence.png){fig-align="center" width="600" fig-alt="Numerical results for the Many Worlds toy model: the upper plot shows the squared overlap of the two apparatus states versus time, and the lower plot shows the entanglement entropy of spin and apparatus versus time"}
 
@@ -1454,40 +1457,45 @@ different theories.
 
 ## Exercises {#sec-entanglement-exercises}
 
-1. Consider the singlet state
+::: {#exr-4-singlet}
+Consider the singlet state
+
 $$|\psi\rangle = \frac{1}{\sqrt{2}} \Big(|\!\uparrow\rangle|\!\downarrow\rangle \,-\, |\!\downarrow\rangle|\!\uparrow\rangle\Big),$$
+
 where the left- and right-hand slots refer to subsystems $A$ and $B$
 respectively, and $\{|\!\uparrow\rangle, |\!\downarrow\rangle\}$
 denote the eigenstates of the spin operator $\hat{S}_z$ with
 eigenvalue $\pm\hbar/2$.
 
-    a. Suppose we perform a measurement on $A$ using a rotated spin
-  observable
-$$\hat{S}_n = \hat{U}^\dagger \hat{S}_z \hat{U},$$
-where $\hat{U}$ is a unitary rotation matrix.  The eigenstates of
-$\hat{S}_n$ are $|\!\pm n\rangle = \hat{U}^\dagger |\!\updownarrow\rangle$, with
-eigenvalues $\pm \hbar/2$.  For each measurement outcome $\pm\hbar/2$,
-prove that the collapsed two-particle state is (up to arbitrary phase
-and normalization factors)
-$$|\psi'\rangle \propto |\pm \!n \rangle\; |\mp\! n\rangle.$$
-Hint: you don't need the explicit form of $\hat{U}$, only the fact
-that it is unitary.
+(a) Suppose we perform a measurement on $A$ using a rotated spin
+    observable
+    $$\hat{S}_n = \hat{U}^\dagger \hat{S}_z \hat{U},$$
+    where $\hat{U}$ is a unitary rotation matrix.  The eigenstates of
+    $\hat{S}_n$ are $|\!\pm n\rangle = \hat{U}^\dagger |\!\updownarrow\rangle$, with
+    eigenvalues $\pm \hbar/2$.  For each measurement outcome $\pm\hbar/2$,
+    prove that the collapsed two-particle state is (up to arbitrary phase
+    and normalization factors)
+    $$|\psi'\rangle \propto |\pm \!n \rangle\; |\mp\! n\rangle.$$
+    Hint: you don't need the explicit form of $\hat{U}$, only the fact
+    that it is unitary.
 
-    b. Denote the probabilities of the two outcomes in part (a) by
-  $P(A_+)$ and $P(A_-)$.  Derive expressions for these two
-  probabilities.
+(b) Denote the probabilities of the two outcomes in part (a) by
+    $P(A_+)$ and $P(A_-)$.  Derive expressions for these two
+    probabilities.
 
-    c. For each of the two outcomes from measuring $S_n$ on $A$, find
-  the measurement probabilities for a subsequent $S_z$ measurement on
-  $B$, denoted by $P(B_+|A_\pm)$ and $P(B_-|A_\pm)$.  Hence, show that
-$$\begin{aligned}
+(c) For each of the two outcomes from measuring $S_n$ on $A$, find
+    the measurement probabilities for a subsequent $S_z$ measurement on
+    $B$, denoted by $P(B_+|A_\pm)$ and $P(B_-|A_\pm)$.  Hence, show that
+    $$\begin{aligned}
     P(B_+) &= P(B_+|A_+) P(A_+) + P(B_+|A_-) P(A_-) = \frac{1}{2}\\
     P(B_-) &= P(B_-|A_+) P(A_+) + P(B_-|A_-) P(A_-) = \frac{1}{2},
-  \end{aligned}$$
-regardless of $n$.  Optional: generalize this to any $B$ measurement
-axis.
+    \end{aligned}$$
+    regardless of $n$.  Optional: generalize this to any $B$ measurement
+    axis.
+:::
 
-2. A spin-1/2 system, which is a subsystem of a larger entity, is
+::: {#exr-4-spin-entropy}
+A spin-1/2 system, which is a subsystem of a larger entity, is
 described by the density operator
 $$\hat{\rho} = \frac{1}{2} |\!\uparrow\rangle \langle\uparrow\!|
   \,+\, \frac{1}{2} |\!\rightarrow\rangle \langle\rightarrow\!|,$$
@@ -1495,12 +1503,15 @@ where
 $$|\!\rightarrow\rangle = \frac{1}{\sqrt{2}} \Big(|\!\uparrow\rangle +
   |\!\downarrow\rangle\Big).$$
 Find the entropy of entanglement.
+:::
 
-3. Consider two distinguishable particles, $A$ and $B$.  The 2D Hilbert
-  space of $A$ is spanned by $\{|m\rangle, |n\rangle\}$ and the
-  3D Hilbert space of $B$ is spanned by $\{|p\rangle, |q\rangle,
+::: {#exr-4-distinguishable}
+Consider two distinguishable particles, $A$ and $B$.  The 2D Hilbert
+space of $A$ is spanned by $\{|m\rangle, |n\rangle\}$ and the
+3D Hilbert space of $B$ is spanned by $\{|p\rangle, |q\rangle,
   |r\rangle\}$.  The two-particle state is
 $$|\psi\rangle = \frac{1}{3} \, |m\rangle|p\rangle + \frac{1}{\sqrt{6}} \, |m\rangle|q\rangle + \frac{1}{\sqrt{18}} \, |m\rangle|r\rangle + \frac{\sqrt{2}}{3} \, |n\rangle|p\rangle + \frac{1}{\sqrt{3}} \, |n\rangle|q\rangle + \frac{1}{3} \, |n\rangle|r\rangle.$$
 Find the entanglement entropy.
+:::
 
 ---

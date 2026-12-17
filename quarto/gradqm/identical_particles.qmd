@@ -91,14 +91,14 @@ The exchange operator has the following properties:
 
 1. $\hat{P}^2 = \hat{I},$ where $\hat{I}$ is the identity operator.
 
-2. $\hat{P}$ is both unitary and Hermitian (see [Exercise 1](#sec-identical-particles-exercises)).
+2. $\hat{P}$ is both unitary and Hermitian (see @exr-5-p-sym).
 
-3. The "slot-swapping" effect of $\hat{P}$ is independent of the
-   basis of $\mathscr{H}^{(1)}$ (see [Exercise 1](#sec-identical-particles-exercises)).
+3. The "slot-swapping" effect of $\hat{P}$ is independent of the basis
+   of $\mathscr{H}^{(1)}$ (see @exr-5-p-sym).
 
-4. $\hat{P}$ commutes with any 2-particle operator that treats the
-   two particles on equal footing, like the Hamiltonian in
-   @eq-ip-exampleH (see [Exercise 2](#sec-identical-particles-exercises)).
+4. $\hat{P}$ commutes with any 2-particle operator that treats the two
+   particles on equal footing, like the Hamiltonian in @eq-ip-exampleH
+   (see @exr-5-exchange-commute).
 
 A symmetry implies a conservation law; since the exchange operator
 $\hat{P}$ is both Hermitian *and* unitary, let us take the conserved
@@ -189,26 +189,26 @@ containing emergent particles that violate the spin-statistics theorem
 is an active area of research in condensed matter physics.
 
 Incidentally, exchange operators are not the only way to formulate
-particle indistinguishability.  Leinaas and
-  Myrheim developed an interesting alternative description of
-indistinguishable particles based on a redefinition of the quantum
-wavefunction.  Normally, a multi-particle wavefunction
-$\Psi(\mathbf{r}_1, \dots, \mathbf{r}_N)$ is a function that maps a
-vector $(\mathbf{r}_1, \dots, \mathbf{r}_N)$ to a complex number.  In
-Leinaas and Myrheim's view, for identical particles the input is not a
-vector, but a more complicated mathematical object with built-in
-invariance under slot exchange: $(\dots, \mathbf{r}_i, \dots,
-\mathbf{r}_j,\dots ) \equiv (\dots, \mathbf{r}_j, \dots,
-\mathbf{r}_i,\dots )$.  By analyzing the properties of such functions,
-bosonic or fermionic wavefunctions can be constructed.  One startling
-outcome of this analysis is that the distinction between fermions and
-bosons is not absolute.  In two spatial dimensions, there is the
-fascinating possibility of particles called **anyons**, which are
-intermediate between fermions and bosons.  A proper discussion of
-anyons requires knowledge about magnetic vector potentials in quantum
-mechanics, which will be discussed in @sec-qed; after having gone
-through that chapter, you may refer to Appendix F, which gives a brief
-introduction to the theory of anyons.
+particle indistinguishability.  Leinaas and Myrheim developed an
+interesting alternative description of indistinguishable particles
+based on a redefinition of the quantum wavefunction.  Normally, a
+multi-particle wavefunction $\Psi(\mathbf{r}_1, \dots, \mathbf{r}_N)$
+is a function that maps a vector $(\mathbf{r}_1, \dots, \mathbf{r}_N)$
+to a complex number.  In Leinaas and Myrheim's view, for identical
+particles the input is not a vector, but a more complicated
+mathematical object with built-in invariance under slot exchange:
+$(\dots, \mathbf{r}_i, \dots, \mathbf{r}_j,\dots ) \equiv (\dots,
+\mathbf{r}_j, \dots, \mathbf{r}_i,\dots )$.  By analyzing the
+properties of such functions, bosonic or fermionic wavefunctions can
+be constructed.  One startling outcome of this analysis is that the
+distinction between fermions and bosons is not absolute.  In two
+spatial dimensions, there is the fascinating possibility of particles
+called **anyons**, which are intermediate between fermions and bosons.
+A proper discussion of anyons requires knowledge about magnetic vector
+potentials in quantum mechanics, which will be discussed in @sec-qed;
+after having gone through that chapter, you may refer to
+@sec-appendix-f, which gives a brief introduction to the theory of
+anyons.
 
 ### Bosons {#sec-bosons}
 
@@ -316,19 +316,22 @@ $|\phi_1,\dots,\phi_N\rangle$ unchanged.
 If the preceding paragraph is unclear, try tracing its logic using
 the three equations in the preceding example.
 
-As for the normalization constant in @eq-ip-nbosons, it can be
-shown that
+As for the normalization constant in @eq-ip-nbosons, it can be shown
+that
+
 $$\mathcal{N} = \sqrt{\frac{1}{N!\, \prod_\mu n_\mu!}},$${#eq-ip-bosonnorm}
+
 where $n_\mu$ denotes the number of particles occupying the
 single-particle basis state $|\varphi_\mu\rangle$, such that $\sum_\mu
-n_\mu = N$.  The proof of @eq-ip-bosonnorm is left as an exercise
-([Exercise 3](#sec-identical-particles-exercises)).
+n_\mu = N$.  The proof of @eq-ip-bosonnorm is left as @exr-5-n-bosons.
 
 In place of @eq-ip-nbosons, $N$-boson states can alternatively be
 expressed as
+
 $$|\phi_1,\phi_2,\dots,\phi_N\rangle = \mathcal{M} \; \sum_{p,\,\textrm{no dupes}}\,
   \Big(|\phi_{p(1)}\rangle  |\phi_{p(2)}\rangle  |\phi_{p(3)}\rangle  \cdots
   |\phi_{p(N)}\rangle\Big),$${#eq-ip-nbosons2}
+
 where the sum omits duplicate permutations (i.e., those yielding the
 same tensor product).  For instance, in the previous example of
 $|\phi_1\rangle = |\phi_2\rangle = |\mu\rangle$ and $|\phi_3\rangle =
@@ -338,6 +341,7 @@ appear separately in the sum, we only write it once, as both
 permutations ultimately refer to $|\mu \rangle |\mu \rangle |\nu
 \rangle$.  If we adopt this convention, the normalization condition
 @eq-ip-bosonnorm is replaced by
+
 $$\mathcal{M} = \sqrt{\frac{\prod_\mu n_\mu!}{N!}}.$$
 
 The $N$-boson states constructed using @eq-ip-nbosons---or, if
@@ -761,12 +765,14 @@ state $|\varnothing\rangle$).
 
 The boson creation/annihilation operators obey the following
 commutation relations:
+
 $$\,[\hat{a}_\mu,\hat{a}_\nu] = [\hat{a}_\mu^\dagger,\hat{a}_\nu^\dagger] = 0,
     \qquad [\hat{a}_\mu,\hat{a}_\nu^\dagger] = \delta_{\mu\nu}.$${#eq-ip-commutations}
+
 These can be derived by taking the matrix elements with respect to the
 occupation number basis.  We will go through the derivation of the
-last commutation relation; the others are left as an exercise
-([Exercise 5](#sec-identical-particles-exercises)).
+last commutation relation; the others are left as
+@exr-5-boson-commutation.
 
 To prove that $[\hat{a}_\mu,\hat{a}_\nu^\dagger] = \delta_{\mu\nu}$,
 first consider the case where the creation/annihilation operators act
@@ -957,8 +963,7 @@ processes, as well as the omitted higher-order terms, leave the total
 particle number unchanged.  In fact, we can formally show that the
 total particle number is conserved:
 $$[\hat{H}, \hat{N}] = 0, \;\;\;\mathrm{where}\;\;\hat{N} \equiv \sum_\mu \hat{a}_\mu^\dagger \hat{a}_\mu.$${#eq-ip-Hdiag}
-This proof is left as an exercise (see
-[Exercise 6](#sec-identical-particles-exercises)).
+This proof is left as @exr-5-number-conserving-op.
 
 Other multi-particle observables can be expressed similarly.  Given
 any single-particle observable $\hat{A}^{(1)}$, we can define an
@@ -1337,12 +1342,13 @@ where $\mathcal{C}$ is a constant that is conventionally taken to be
 real.
 
 How might $\mathcal{C}$ be chosen?  To figure this out, we can study
-the behavior *in the classical limit*.  The classical limit of
-a quantum harmonic oscillator is described by a **coherent
-  state**.  The details of how this state is defined need not concern
-us for now (see Appendix E).  The most important things to know are
-that (i) it can be denoted by $|\alpha\rangle$ where $\alpha \in
-\mathbb{C}$, (ii) it is an eigenstate of the annihilation operator:
+the behavior *in the classical limit*.  The classical limit of a
+quantum harmonic oscillator is described by a **coherent state**.  The
+details of how this state is defined need not concern us for now (see
+@sec-appendix-e).  The most important things to know are that (i) it
+can be denoted by $|\alpha\rangle$ where $\alpha \in \mathbb{C}$, (ii)
+it is an eigenstate of the annihilation operator:
+
 $$\hat{a}|\alpha\rangle = \alpha|\alpha\rangle.$${#eq-ip-coherent}
 Also, (iii) its energy expectation value is
 $$\langle E\rangle = \ \langle\alpha|\hat{H}|\alpha\rangle = \hbar
@@ -1516,54 +1522,82 @@ excitations of underlying entities---quantum fields!
 
 ## Exercises {#sec-identical-particles-exercises}
 
-1. Consider a system of two identical particles.  Each
-   single-particle Hilbert space $\mathscr{H}^{(1)}$ is spanned by a
-   basis $\{|\mu_i\}$.  The exchange operator is defined on
-   $\mathscr{H}^{(1)} \otimes \mathscr{H}^{(1)}$ by
-   $$P \Big (\sum_{ij} \psi_{ij} |\mu_i\rangle|\mu_j\rangle \Big)
-    \;\equiv\;  \sum_{ij} \psi_{ij} |\mu_j\rangle|\mu_i\rangle.$$
-   Prove that $\hat{P}$ is linear, unitary, and Hermitian.  Moreover,
-   prove that the operation is basis-independent: i.e., given any other
-   basis $\{\nu_j\}$ that spans $\mathscr{H}^{(1)}$,
-   $$P \Big (\sum_{ij} \varphi_{ij} |\nu_i\rangle|\nu_j\rangle \Big)
-    \;=\;  \sum_{ij} \varphi_{ij} |\nu_j\rangle|\nu_i\rangle.$$
+::: {#exr-5-p-sym}
+Consider a system of two identical particles.  Each single-particle
+Hilbert space $\mathscr{H}^{(1)}$ is spanned by a basis $\{|\mu_i\}$.
+The exchange operator is defined on $\mathscr{H}^{(1)} \otimes
+\mathscr{H}^{(1)}$ by
 
-2. Prove that the exchange operator commutes with the Hamiltonian
-   $$\hat{H} = - \frac{\hbar^2}{2m_e} \Big(\nabla_1^2 + \nabla^2_2\Big) + \frac{e^2}{4\pi\varepsilon_0|\mathbf{r}_1 - \mathbf{r}_2|}.$$
+$$P \Big (\sum_{ij} \psi_{ij} |\mu_i\rangle|\mu_j\rangle \Big) \;\equiv\;  \sum_{ij} \psi_{ij} |\mu_j\rangle|\mu_i\rangle.$$
 
-3. An $N$-boson state can be written as
-   $$|\phi_1,\phi_2,\dots,\phi_N\rangle = \mathcal{N} \sum_p \Big(|\phi_{p(1)}\rangle  |\phi_{p(2)}\rangle  |\phi_{p(3)}\rangle  \cdots  |\phi_{p(N)}\rangle\Big).$$
-   Prove that the normalization constant is
-   $$\mathcal{N} = \sqrt{\frac{1}{N!\prod_\mu n_\mu!}},$$
-   where $n_\mu$ denotes the number of particles occupying the
-   single-particle state $\mu$.
+Prove that $\hat{P}$ is linear, unitary, and Hermitian.  Moreover,
+prove that the operation is basis-independent: i.e., given any other
+basis $\{\nu_j\}$ that spans $\mathscr{H}^{(1)}$,
 
-4. $\mathscr{H}_{+}^{(N)}$ and $\mathscr{H}_{-}^{(N)}$ denote the
-   Hilbert spaces of $N$-particle states that are totally symmetric and
-   totally antisymmetric under exchange, respectively.  Prove that
-   $$\begin{aligned}
+$$P \Big (\sum_{ij} \varphi_{ij} |\nu_i\rangle|\nu_j\rangle \Big)
+\;=\; \sum_{ij} \varphi_{ij} |\nu_j\rangle|\nu_i\rangle.$$
+:::
+
+::: {#exr-5-exchange-commute}
+Prove that the exchange operator commutes with the Hamiltonian
+
+$$\hat{H} = - \frac{\hbar^2}{2m_e} \Big(\nabla_1^2 + \nabla^2_2\Big) +
+\frac{e^2}{4\pi\varepsilon_0|\mathbf{r}_1 - \mathbf{r}_2|}.$$
+:::
+
+::: {#exr-5-n-bosons}
+An $N$-boson state can be written as
+
+$$|\phi_1,\phi_2,\dots,\phi_N\rangle = \mathcal{N} \sum_p \Big(|\phi_{p(1)}\rangle  |\phi_{p(2)}\rangle  |\phi_{p(3)}\rangle  \cdots  |\phi_{p(N)}\rangle\Big).$$
+
+Prove that the normalization constant is
+
+$$\mathcal{N} = \sqrt{\frac{1}{N!\prod_\mu n_\mu!}},$$
+
+where $n_\mu$ denotes the number of particles occupying the
+single-particle state $\mu$.
+:::
+
+::: {#exr-5-hilbert-dimensionality}
+$\mathscr{H}_{+}^{(N)}$ and $\mathscr{H}_{-}^{(N)}$ denote the Hilbert
+spaces of $N$-particle states that are totally symmetric and totally
+antisymmetric under exchange, respectively.  Prove that
+
+$$\begin{aligned}
     \mathrm{dim}\left(\mathscr{H}_{+}^{(N)}\right) &= \frac{(d+N-1)!}{N!(d-1)!}, \\
     \mathrm{dim}\left(\mathscr{H}_{-}^{(N)}\right) &= \frac{d!}{N!(d-N)!}.
   \end{aligned}$$
+:::
 
-5. Prove that for boson creation and annihilation operators, $[\hat{a}_\mu,\hat{a}_\nu] = [\hat{a}_\mu^\dagger,\hat{a}_\nu^\dagger] = 0$.
+::: {#exr-5-boson-commutation}
+Prove that for boson creation and annihilation operators, $[\hat{a}_\mu,\hat{a}_\nu] = [\hat{a}_\mu^\dagger,\hat{a}_\nu^\dagger] = 0$.
+:::
 
-6. Let $\hat{A}_1$ be an observable (Hermitian operator) for
-   single-particle states.  Given a single-particle basis
-   $\{|\varphi_1\rangle,|\varphi_2\rangle,\dots\}$, define the
-   bosonic multi-particle observable
-   $$\hat{A} = \sum_{\mu\nu} \,a^\dagger_\mu \; \langle\varphi_\mu|\hat{A}_1|\varphi_\nu\rangle \; a_\nu,$$
-   where $a_\mu^\dagger$ and $a_\mu$ are creation and annihilation
-   operators satisfying the usual bosonic commutation relations,
-   $[a_\mu,a_\nu] = 0$ and $[a_\mu,a_\nu^\dagger] = \delta_{\mu\nu}$.
-   Prove that $\hat{A}$ commutes with the total number operator:
-   $$\Big[\hat{A}, \sum_\mu a^\dagger_\mu a_\mu \Big] = 0.$$
-   Next, repeat the proof for a fermionic multi-particle observable
-   $$\hat{A} = \sum_{\mu\nu} \,c^\dagger_\mu \; \langle\varphi_\mu|\hat{A}_1|\varphi_\nu\rangle \; c_\nu,$$
-   where $c_\mu^\dagger$ and $c_\mu$ are creation and annihilation
-   operators satisfying the fermionic anticommutation relations,
-   $\{c_\mu,c_\nu\} = 0$ and $\{c_\mu,c_\nu^\dagger\} = \delta_{\mu\nu}$.
-   In this case, prove that
-   $$\Big[\hat{A}, \sum_\mu c^\dagger_\mu c_\mu \Big] = 0.$$
+::: {#exr-5-number-conserving-op}
+Let $\hat{A}_1$ be an observable (Hermitian operator) for
+single-particle states.  Given a single-particle basis
+$\{|\varphi_1\rangle,|\varphi_2\rangle,\dots\}$, define the bosonic
+multi-particle observable
+   
+$$\hat{A} = \sum_{\mu\nu} \,a^\dagger_\mu \; \langle\varphi_\mu|\hat{A}_1|\varphi_\nu\rangle \; a_\nu,$$
+
+where $a_\mu^\dagger$ and $a_\mu$ are creation and annihilation
+operators satisfying the usual bosonic commutation relations,
+$[a_\mu,a_\nu] = 0$ and $[a_\mu,a_\nu^\dagger] = \delta_{\mu\nu}$.
+Prove that $\hat{A}$ commutes with the total number operator:
+
+$$\Big[\hat{A}, \sum_\mu a^\dagger_\mu a_\mu \Big] = 0.$$
+
+Next, repeat the proof for a fermionic multi-particle observable
+   
+$$\hat{A} = \sum_{\mu\nu} \,c^\dagger_\mu \; \langle\varphi_\mu|\hat{A}_1|\varphi_\nu\rangle \; c_\nu,$$
+
+where $c_\mu^\dagger$ and $c_\mu$ are creation and annihilation
+operators satisfying the fermionic anticommutation relations,
+$\{c_\mu,c_\nu\} = 0$ and $\{c_\mu,c_\nu^\dagger\} = \delta_{\mu\nu}$.
+In this case, prove that
+
+$$\Big[\hat{A}, \sum_\mu c^\dagger_\mu c_\mu \Big] = 0.$$
+:::
 
 ---
