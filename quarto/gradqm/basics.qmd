@@ -1001,6 +1001,108 @@ however, that it is specific to Hamiltonians matching
 @eq-hamiltonian-wave-form, and is *not* a general property of all
 quantum wavefunctions.
 
+### The harmonic oscillator {#sec-qho}
+
+The quantum harmonic oscillator is a important quantum model whose
+Hamiltonian is
+
+$$\hat{H} = \frac{\hat{p}^2}{2m} + \frac{1}{2}m\omega_0^2 \hat{x}^2.$$ {#eq-qho-ham}
+
+This is a special case of the Hamiltonian for a nonrelativistic 1D
+particle, @eq-hamiltonian-wave-form, with a harmonic oscillator
+potential function, $V \propto x^2$.  It is customary (and later
+highly convenient) to write the spring constant as $m\omega_0^2$,
+where $\omega_0$ is the natural frequency of the oscillator.
+
+This Hamiltonian has a very special mathematical structure, which is
+best appreciated if we define the re-scaled position and momentum
+operators
+
+$$\hat{X} = \sqrt{\frac{m\omega_0}{\hbar}} \hat{x}, \;\;\; \hat{P} = \frac{1}{\sqrt{\hbar m\omega_0}} \hat{p}.$$
+
+Plugging these into @eq-canonical-commutation-1d, we find that these
+obey the amended commutation relation
+
+$$[\hat{X}, \hat{P}] = i.$$ {#eq-rescaled-canonical}
+
+The quantum harmonic oscillator Hamiltonian @eq-qho-ham can now be
+written in a slightly nicer form,
+
+$$\hat{H} = \frac{\hbar\omega_0}{2} \left(\hat{P}^2 + \hat{X}^2\right).$$ {#eq-qho-ham2}
+
+To further tease out the structure of this Hamiltonian, define the
+so-called **ladder operators**, $\hat{a}$ and $\hat{a}^\dagger$:
+
+$$\left\{\begin{aligned}\hat{a} &= \frac{\hat{X} + i\hat{P}}{\sqrt{2}}, \\ \hat{a}^\dagger &= \frac{\hat{X} - i\hat{P}}{\sqrt{2}}\end{aligned}\right. \;\;\Leftrightarrow \;\; \left\{\begin{aligned}\hat{X} &= \frac{\hat{a}+\hat{a}^\dagger}{\sqrt{2}} \\ \hat{P} &= \frac{\hat{a}-\hat{a}^\dagger}{\sqrt{2}i} \end{aligned}\right.$$
+
+Using @eq-rescaled-canonical, we can show that
+
+$$\left[\hat{a},\hat{a}^\dagger\right] = 1.$$ {#eq-ladder-comm}
+
+And thus, the Hamiltonian @eq-qho-ham2 can be written as
+
+$$\hat{H} = \frac{\hbar\omega_0}{2} \left(\hat{a}\hat{a}^\dagger + \hat{a}^\dagger\hat{a}\right) = \hbar\omega_0\left(\hat{a}^\dagger\hat{a} + \frac{1}{2}\right).$$ {#eq-qho-ham3}
+
+Now, suppose $|\psi\rangle$ is an energy eigenvalue with energy $E$.
+Consider that happens when we act with the Hamiltonian on the state
+$\hat{a}^\dagger|\psi\rangle$:
+
+$$\hat{H}\big(\hat{a}^\dagger|\psi\rangle\big) = \hbar\omega_0\left(\hat{a}^\dagger\hat{a}+\frac{1}{2}\right) \hat{a}^\dagger|\psi\rangle.$$
+
+After bringing the $\hat{a}^\dagger$ into the parentheses, we can use
+@eq-ladder-comm to write $\hat{a}^\dagger\hat{a}\hat{a}^\dagger =
+\hat{a}^\dagger \left(\hat{a}^\dagger\hat{a} + 1\right)$.  Thus, the
+above equation becomes
+
+$$\hat{H}\big(\hat{a}^\dagger|\psi\rangle\big) = \hat{a}^\dagger \left(\hat{H} + \hbar\omega_0\right) |\psi\rangle = \left(E + \hbar\omega_0\right) \big(\hat{a}^\dagger|\psi\rangle\big).$$ {#eq-raising-qho}
+
+In other words, $\hat{a}^\dagger|\psi\rangle$, if nonzero, is an
+energy eigenstate with eigenvalue $E + \hbar\omega_0$.  (We emphasize
+“if nonzero” because eigenstates must be zero; more on that
+momentarily.)  Likewise, we can show that
+
+$$\hat{H}\big(\hat{a}|\psi\rangle\big) = (E - \hbar\omega_0) \big(\hat{a}|\psi\rangle\big).$$ {#eq-lowering-qho}
+
+Thus, $\hat{a}^\dagger|\psi\rangle$, if nonzero, is an energy
+eigenstate with eigenvalue $E - \hbar\omega_0$.
+
+@eq-raising-qho and @eq-lowering-qho imply that we can start from any
+one energy eigenstate, and repeatedly apply $\hat{a}^\dagger$ (the
+**raising operator**) or $\hat{a}$ (the **lowering operator**) to
+construct additional energy eigenstates whose energies extend upward
+or downward by increments of $\hbar\omega_0$.  This “ladder” of
+discrete energy eigenvalues will keep going, in either direction,
+unless it is stopped by hitting the condition
+
+$$\hat{a}|\psi\rangle = 0\;\;\; \textrm{or}\;\;\; \hat{a}^\dagger|\psi\rangle = 0$$
+
+for some $|\psi\rangle$.  The latter condition turns out to be
+impossible (see @exr-1-no-ladder-top), which implies that there is no
+largest energy eigenvalue—the ladder keeps climbing upward to
+$+\infty$.  On the other hand, the former condition is not only
+possible but *must happen*, because the energy spectrum is bounded
+below by $\min[V] = 0$, which implies that there must be a lowest
+energy eigenvalue (see @eq-floor-1d).  This state is moreover unique
+(see @exr-1-no-ladder-top).  We denote it by $|0\rangle$ and call it
+the **ground state** of the harmonic oscillator. Plugging in
+@eq-qho-ham3,
+
+$$\hat{a}|0\rangle \;\;\; \Rightarrow \;\;\;\hat{H}|0\rangle
+= \hbar\omega_0 \left(\hat{a}^\dagger\hat{a}+\frac{1}{2}\right)|0\rangle
+= \frac{\hbar\omega}{2} |0\rangle.$$
+
+Hence, the energy spectrum of the quantum harmonic oscillator is
+
+$$E_n = \hbar\omega_0 \left(n+\frac{1}{2}\right), \;\;n = 0,1,2,\dots,$$
+
+with all the other energy eigenstates being generated from the ground
+state by repeated application of the raising operator: $|n\rangle
+\propto (\hat{a}^\dagger)^n|0\rangle$.  Finding the normalization
+factor is a little gnarly, but it can be worked out by induction, and
+the resulting normalized energy eigenstates are
+
+$$|n\rangle = \frac{\left(\hat{a}^\dagger\right)^n}{\sqrt{n!}} |0\rangle.$$
+
 ### 3D space and angular momentum {#sec-angular-momentum}
 
 We have discussed wavefunctions in 1D space, and how they are acted
@@ -1383,6 +1485,28 @@ $L \rightarrow \infty$.  Suppose we instead use Dirichlet boundary
 conditions (i.e., the wavefunction vanishes on the walls of the
 box).  Show that this yields the same set of momentum eigenstates
 in the $L \rightarrow \infty$ limit.
+:::
+
+::: {#exr-1-no-ladder-top}
+Let $\hat{a}$ and $\hat{a}^\dagger$ be ladder operators for the
+harmonic oscillator, satisfying $[\hat{a},\hat{a}^\dagger] = 1$.
+
+(a) Suppose there exists a nonzero state $|\psi\rangle$ such that
+   $$\hat{a}^\dagger |\psi\rangle = 0.$$
+   Prove that this would imply
+   $$\langle\psi|\hat{a}^\dagger \hat{a}|\psi\rangle < 0.$$
+   Hence, prove that the quantum harmonic's energy spectrum has no upper
+   bound.
+
+(b) The ground state $|0\rangle$ is a normalizable state satisfying
+    $$\hat{a}|0\rangle = 0.$$
+   By reexpressing $\hat{a}$ in terms of $x$ and $\hat{p} =
+   -i\hbar\partial/\partial x$, show that the ground state must be
+   unique up to multiplication by a constant.
+   
+(c) Is it possible to prove the uniqueness of the ground state using
+    only the ladder operators, without falling back on the wavefunction
+    representation?  Show how, or explain why not.
 :::
 
 ::: {#exr-1-qho-variational}
