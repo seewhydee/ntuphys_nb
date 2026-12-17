@@ -17,7 +17,7 @@ The mathematical formulation of quantum mechanics most physicists use
 today is based on the **Dirac–von Neumann axioms**, put together in
 the 1930s by [Paul Dirac](https://en.wikipedia.org/wiki/Paul_Dirac)
 and [John von Neumann](https://en.wikipedia.org/wiki/John_von_Neumann), which
-unifies and systematizes the Schrödinger and Heisenberg theories using
+unify and systematize the Schrödinger and Heisenberg theories using
 the mathematical language of linear algebra.
 
 In this chapter, we review the basic principles of the theory.  This
@@ -56,9 +56,9 @@ these postulates:
     of Hilbert space, including its dimension, is system-specific.
     State vectors are customarily **normalized to unity**, i.e.,
     $$\langle \psi|\psi\rangle = 1.$$
-    We normalize state vectors because the rest of the theory only
-    cares about the "direction" of $|\psi\rangle$, not its overall
-    magnitude or phase (see postulates 3 and 4 below).
+    We do this because the rest of the theory only cares about the
+    "direction" of $|\psi\rangle$, not its overall magnitude or phase
+    (see postulates 3 and 4 below).
 
 2.  **Observables**---An observable is a linear operator, $\hat{A}$,
     acting on state vectors.^[We use hats, $\hat{\cdots}$, to denote
@@ -251,12 +251,11 @@ $$\hat{I} = |+\rangle \, \langle +| \;+\; |-\rangle \, \langle -| \;\;\leftright
 
 ### Pauli matrices {#sec-Pauli-matrices}
 
-What observables can a qubit have?  Its observables are represented by
-$2\times2$ Hermitian matrices, which are characterized by four real
-parameters (the diagonal elements are real, which gives two, and the
-complex off-diagonal elements are conjugates of each other, giving
-another two).  Any such matrix can be written as the linear
-combination
+What observables can a qubit have?  Each observable is represented by
+a $2\times2$ Hermitian matrix, which can be characterized by four real
+parameters (two from the real diagonal elements, and another two from
+the off-diagonal elements, which are complex conjugates of each
+other).  Such a matrix can also be written as the linear combination
 
 $$\hat{A} = \alpha_0 \hat{I} + \alpha_1 \hat{\sigma}_1 + \alpha_2 \hat{\sigma}_2 + \alpha_3 \hat{\sigma}_3,\;\;\;\alpha_{n} \in \mathbb{R},$$ {#eq-pauli-superposition}
 
@@ -271,12 +270,13 @@ In @eq-pauli-superposition, the identity and Pauli matrices serve as a
 linear basis for observables.  The matrices are Hermitian (i.e.,
 observables), and linearly independent (i.e., each cannot be written
 as a linear combination of the others).  Thus, $\alpha_0, \dots,
-\alpha_3$ supply the four real parameters we desired.
+\alpha_3$ supply the four real parameters needed to describe
+$\hat{A}$.
 
 This is not the only possible way to parameterize a qubit's
 observables, but it has some *very* nice properties:
 
-* The leading term, $\alpha_0\hat{I}$, is the "trivial" part that can
+* The leading term, $\alpha_0\hat{I}$, is a "trivial" piece that can
   always be split off from any $2\times2$ Hermitian matrix $\hat{A}$,
   leaving a remainder that is traceless and satisfies a simplified
   eigenvalue equation:
@@ -325,8 +325,7 @@ describe angular momentum observables tied to 3D rotations!  In fact,
 it turns out that particles like the electron possess a property
 called **spin**, which is a form of angular momentum intrinsic to the
 particle (and not attributable to a rotation of the particle's
-wavefunction), and the Pauli matrices play a key role in describing
-this.
+wavefunction).  The Pauli matrices play a key role in describing this.
 
 Comparing @eq-Lie-algebra to @eq-Lie-commutators, we see that Pauli
 matrices form a 2D representation^[The dimension of the representation
@@ -347,13 +346,13 @@ to the squared total angular momentum (see @sec-angular-momentum) is
 
 $$\begin{aligned}\hat{\mathbf{S}}^2 \equiv \hat{S}_1^2 + \hat{S}_2^2 + \hat{S}_3^2 &= \left(\frac{\hbar}{2}\right)^2 \big(\hat{\sigma_1}^2 + \hat{\sigma_2}^2 + \hat{\sigma_3}^2\big) \\ &= \left(\frac{\hbar}{2}\right)^2 \cdot 3 \\&= \hbar^2 s(s+1),\;\;\;\mathrm{where}\;s = \frac{1}{2}.\end{aligned}$$
 
-Consequently, the Pauli matrices are said to describe a **spin-1/2
-degree of freedom**.
+Consequently, the Pauli matrices are said to describe a **spin-1/2**
+system.
 
 ### Rabi oscillations
 
-Due to the relationship between Pauli matrices and spin, it is often
-useful to interpret qubit-type systems as spins, even if they aren't
+Due to the close relationship between Pauli matrices and spin-1/2
+systems, qubits are commonly treated like spins even if they aren't
 actually spins.  An example of this practice is found in the theory of
 **two-level atoms**.  Suppose an atom has a ground state $|g\rangle$
 and an excited state $|e\rangle$, whose energies differ by
@@ -372,14 +371,16 @@ $$
 \hat{H}(t) = \hat{H}_0 - \frac{\hbar \Omega_d}{2} \Big(e^{-i\omega_d t} |e\rangle\langle g| + e^{i\omega_d t} |g\rangle\langle e| \Big).
 $$
 
-The newly-added terms describe the effect of the driving field, and
-depend on $\omega_d$ (the angular frequency of the driving field) and
-$\Omega_d$ (a parameter describing the driving strength, defined in
-units of frequency and called the **Rabi frequency**).  We will skip
-over how these terms are derived, but you can convince yourself that
-they make sense: they are time-dependent, vary with angular frequency
-$\omega_d$, and induce transitions between the two atomic levels.
-Also, the Hamiltonian is manifestly Hermitian.
+The newly-added terms describe the effect of the driving field.  We
+will skip over how they are derived, but we can convince ourselves
+that the form makes sense.  The two driving terms are Hermitian
+conjugates of each other, so the sum is manifestly Hermitian.  Each
+term is time-dependent, varying periodically with an angular frequency
+$\omega_d$ (which corresponds to the angular frequency of the driving
+field), and induces transitions between the two atomic levels.  The
+overall strength of the driving terms is set by the parameter
+$\Omega_d$, which is called the **Rabi frequency** and is defined to
+have units of frequency.
 
 In the basis $\{|g\rangle, |e\rangle\}$, we can express the
 Hamiltonian using Pauli matrices:
@@ -396,9 +397,9 @@ field:
 
 ![](fig/magdipole.png){fig-align="center" width="500" fig-alt="Diagram of a two-level quantum system (left) and the corresponding magnetic dipole in a magnetic field (right)."}
 
-As depicted on the right, the magnetic field has a static part
-pointing along $z$, and a time-dependent part that rotates in the
-$x$-$y$ plane, with angular frequency $\omega_d$.
+As depicted on the right side of the figure, the magnetic field has a
+static part pointing along $z$, and a time-dependent part that rotates
+in the $x$-$y$ plane, with angular frequency $\omega_d$.
 
 Even though the “spin” and “magnetic field” are ficticious quantities
 coming from a formal mathematical analogy, this picture turns out to
@@ -705,7 +706,7 @@ number of sites to infinity, the lattice should start to look like a
 continuous medium.  Indeed, it can be shown that if this limit is
 handled correctly, the lattice states become continuous functions
 defined on $\mathbb{R}$, which is the topic of the next section.  For
-details, please work through @ex-1-continuum.
+details, please work through @exr-1-continuum.
 
 ## Wavefunctions {#sec-wavefunctions}
 
