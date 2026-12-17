@@ -1202,7 +1202,7 @@ Suppose we have a physical system that can be rotated in 3D space.  If
 we apply a rotation described by a rotation matrix $\mathcal{R}$ (a
 $3\times 3$ orthogonal matrix with $\det\mathcal{R}=1$), that must be
 equivalent to acting on the quantum state with some unitary operator
-$\hat{U}_\mathcal{R}$, called the **rotation operator**.  For example,
+$\hat{U}_{\mathcal{R}}$, called the **rotation operator**.  For example,
 if a system is represented by a wavefunction $\psi(\mathbf{r})$, then
 
 $$\psi_{\textrm{rotated}}(\mathbf{r}) = \hat{U}_{\mathcal{R}} \psi = \psi(\mathcal{R}^{-1}\mathbf{r}).$$ {#eq-wavefunction-rotation}
@@ -1250,7 +1250,7 @@ and @eq-J-cartesian-decomp.  Alternatively, it can be derived directly
 from @eq-J-cartesian-decomp and the Lie algebra, hence validating
 rotational covariance; see @exr-1-J-transform.
 
-From these results, we can express $\hat{U}_\mathcal{R}$ for arbitrary
+From these results, we can express $\hat{U}_{\mathcal{R}}$ for arbitrary
 rotations.  Let $\mathcal{R}(\mathbf{n},\phi)$ denote a
 counterclockwise rotation of $\phi$ around an axis $\mathbf{n}$.  The
 axis can also be expressed as a rotation from any Cartesian axis $i$

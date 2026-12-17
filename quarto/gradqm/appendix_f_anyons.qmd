@@ -21,8 +21,9 @@ the figure below:
 
 Each flux tube is an infinitely thin concentration of magnetic flux
 $\Phi_B$, which can be described by a singular vector potential (see
-@sec-aharonov–bohm-effect).  If $\mathbf{r}_n$ is the center of the
-$n$-th particle, its vector potential is
+@sec-aharonov-bohm).  If $\mathbf{r}_n$ is the center of the $n$-th
+, its vector potential is
+
 $$\mathbf{A}^{(n)}(\mathbf{r}) = \frac{\Phi_B}{2\pi
     |\mathbf{r}-\mathbf{r}_n|} \; \mathbf{e}_\phi^{(n)}(\mathbf{r}),$${#eq-appF-Asolenoid}
 where $\mathbf{e}_\phi^{(n)}(\mathbf{r})$ denotes the azimuthal unit
