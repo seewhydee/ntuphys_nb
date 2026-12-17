@@ -919,31 +919,60 @@ closely matches what we found for discrete lattices in
 
 Here is the most commonly-used Hamiltonian acting upon wavefunctions,
 which describes a nonrelativistic particle of mass $m$ in a
-real-valued potential $V(x)$:
+real-valued potential $V$:
 
-$$\hat{H} = \frac{\hat{p}^2}{2m} + V(\hat{x}).$$ {#eq-hamiltonian-wave-form}
+$$\hat{H} = \frac{\hat{p}^2}{2m} + V(\hat{x}, t).$$ {#eq-hamiltonian-wave-form}
 
-Evidently, the first term corresponds to the particle's kinetic
-energy, and the second term to the potential energy.  If we
-left-multiply this equation by $\langle x|$ and right-multiply by any
-normalized state $|\psi\rangle$, and use @eq-momentum-derivatives, we
-obtain
+Evidently, the two terms correspond to the kinetic energy and
+potential energy respectively.  Note that the potential function may
+vary with time $t$.
 
-$$\langle x |\hat{H} |\psi\rangle = -\frac{\hbar^2}{2m} \frac{d^2\psi}{dx^2} + V(x) \psi(x).$$
+The expectation values of this Hamiltonian have an interesting
+feature.  For any normalized state $|\psi\rangle$ corresponding to a
+wavefunction $\psi(x)$,
 
-If we now allow the state (and possibly the potential) to be
-time-dependent, combining this with the Schrödinger equation
-@eq-schrodinger yields
+$$\begin{aligned} \langle \psi|\hat{H}|\psi\rangle
+&= \int_\infty^\infty dx \;\; \left(-\frac{\hbar^2}{2m} \psi^*(x) \frac{d^2\psi}{dx^2} + V(x) |\psi(x)|^2 \right) \\
+&= -\frac{\hbar^2}{2m} \left[\psi^*\frac{d\psi}{dx}\right]_\infty^\infty
+	+ \int_\infty^\infty dx \;\; \left(\frac{\hbar^2}{2m} \left| \frac{d\psi}{dx}\right|^2 + V(x) |\psi(x)|^2 \right).\end{aligned}
+$$
 
-$$i \hbar \frac{\partial\psi}{\partial t} = \left[ -\frac{\hbar^2}{2m}
+In these equations, we have omitted the $t$-dependence of the
+potential, but they hold for each $t$.  In the final line, the first
+term is obtained from integrating by parts, and vanishes as $\psi(x)$
+is square-integrable.^[This works for other boundary conditions as
+well, e.g. if the wavefunctions are defined on a finite interval with
+Dirichlet or Neumann boundary conditions.]  In the remaining integral,
+the first term of the integrand is strictly non-negative, and therefore
+
+$$\langle \psi|\hat{H}|\psi\rangle \ge \int_\infty^\infty dx \; V(x)\; |\psi(x)|^2 \ge \left[\min_{x} V(x)\right] .$$ {#eq-floor-1d}
+
+By substituting any energy eigenstate as $|\psi\rangle$, we see that
+the energy spectrum is bounded below by the minimum of the potential
+(assuming the minimum exists).  This matches our classical intuition,
+which says that because the kinetic energy is non-negative, the total
+energy must be at least the minimum of the potential function.
+
+Next, let us left-multiply @eq-hamiltonian-wave-form by $\langle x|$
+and right-multiply by a normalized state $|\psi(t)\rangle$:
+
+$$\langle x |\hat{H} |\psi(t)\rangle = -\frac{\hbar^2}{2m} \frac{d^2\psi}{dx^2} + V(x,t) \psi(x,t).$$
+
+Substituting this into the Schrödinger equation (@eq-schrodinger)
+yields
+
+$$i \hbar \frac{\partial\psi(x,t)}{\partial t} = \left[ -\frac{\hbar^2}{2m}
 \frac{\partial^2}{\partial x^2} + V(x,t) \right] \psi(x,t).$$ {#eq-schrodinger-wave-equation}
 
 We call this the **Schrödinger wave equation**.  The extra word “wave”
-signifies that this is a partial differential equation involving
-spatial derivatives, whereas “Schrödinger equation” by itself deals
-with abstract state vectors.  Using this, we can now derive a
-**continuity equation** for the probability density,
-@eq-wavefunction-1d-prob-density:
+signifies that this is a partial differential equation (in space and
+time) for wavefunctions, whereas “Schrödinger equation” by itself
+refers to an ordinary differential equation (in time) for abstract
+state vectors.
+
+Using @eq-schrodinger-wave-equation, we can derive a **continuity
+equation** for the probability density
+(@eq-wavefunction-1d-prob-density):
 
 $$\begin{aligned}\frac{\partial \rho}{\partial t} &= \frac{\partial \psi^*}{\partial t} \psi(x,t) + \textrm{c.c.} \\ &= -\frac{1}{i\hbar} \left[ -\frac{\hbar^2}{2m}
 \frac{\partial^2 \psi^*}{\partial x^2} + V \psi^* \right] \psi + \textrm{c.c.} \\
@@ -956,9 +985,10 @@ and
 $$J(x,t) = \frac{\hbar}{2mi} \left(\psi^* \frac{\partial \psi}{\partial x} - \textrm{c.c.}\right) = \frac{\hbar}{m}\, \mathrm{Im}\!\left[\psi^* \frac{\partial \psi}{\partial x}\right]$$
 
 is the **probability current density**.  This is a memorable result
-that, notably, does not depend on the potential $V(x)$.  But bear in
-mind that it is not totally general: we derived it by assuming the
-Hamiltonian has the form of @eq-hamiltonian-wave-form.
+that, notably, does not depend on the potential $V(x)$.  Bear in mind,
+however, that it is specific to Hamiltonians matching
+@eq-hamiltonian-wave-form, and is *not* a general property of all
+quantum wavefunctions.
 
 ### 3D space and angular momentum {#sec-angular-momentum}
 

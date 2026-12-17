@@ -51,9 +51,8 @@ also prove that:
 
 * The bound states form a discrete set, with energy eigenvalues $\{ E_1, E_2, \cdots \}$.
 
-* There is a lower energy bound of $-U$, stemming from the variational
-principle.  Hence, each bound state energy $E_n$ satisfies $-U \le E_n
-< 0$.
+* The energy is bounded below by $-U$ (@eq-floor-1d).  Hence, each
+bound state energy $E_n$ satisfies $-U \le E_n < 0$.
 
 For $E > 0$, the situation is quite different.  Outside the well, any solutions must be a superposition of traveling waves,
 
