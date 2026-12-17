@@ -1049,8 +1049,8 @@ $\hat{a}^\dagger|\psi\rangle$:
 
 $$\hat{H}\big(\hat{a}^\dagger|\psi\rangle\big) = \hbar\omega_0\left(\hat{a}^\dagger\hat{a}+\frac{1}{2}\right) \hat{a}^\dagger|\psi\rangle.$$
 
-After bringing the $\hat{a}^\dagger$ into the parentheses, we can use
-@eq-ladder-comm to write $\hat{a}^\dagger\hat{a}\hat{a}^\dagger =
+We can bring the rightmost $\hat{a}^\dagger$ into the parentheses, and
+use @eq-ladder-comm to write $\hat{a}^\dagger\hat{a}\hat{a}^\dagger =
 \hat{a}^\dagger \left(\hat{a}^\dagger\hat{a} + 1\right)$.  Thus, the
 above equation becomes
 
@@ -1091,15 +1091,16 @@ $$\hat{a}|0\rangle \;\;\; \Rightarrow \;\;\;\hat{H}|0\rangle
 = \hbar\omega_0 \left(\hat{a}^\dagger\hat{a}+\frac{1}{2}\right)|0\rangle
 = \frac{\hbar\omega}{2} |0\rangle.$$
 
-Hence, the energy spectrum of the quantum harmonic oscillator is
+Hence, the ground state has energy $\hbar\omega_0/2$.  It follows that
+the full energy spectrum of the harmonic oscillator is
 
-$$E_n = \hbar\omega_0 \left(n+\frac{1}{2}\right), \;\;n = 0,1,2,\dots,$$
+$$E_n = \hbar\omega_0 \left(n+\frac{1}{2}\right), \;\;n = 0,1,2,\dots$$
 
-with all the other energy eigenstates being generated from the ground
-state by repeated application of the raising operator: $|n\rangle
-\propto (\hat{a}^\dagger)^n|0\rangle$.  Finding the normalization
-factor is a little gnarly, but it can be worked out by induction, and
-the resulting normalized energy eigenstates are
+All the other energy eigenstates are generated from the ground state
+by repeatedly applying the raising operator: $|n\rangle \propto
+(\hat{a}^\dagger)^n|0\rangle$.  The proportionality constant can be
+obtained from the normalization condition; the derivation is a little
+gnarly but can be done by induction, and in the end we get
 
 $$|n\rangle = \frac{\left(\hat{a}^\dagger\right)^n}{\sqrt{n!}} |0\rangle.$$
 
