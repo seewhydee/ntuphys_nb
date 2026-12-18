@@ -1210,6 +1210,8 @@ if a system is represented by a wavefunction $\psi(\mathbf{r})$, then
 
 $$\psi_{\textrm{rotated}}(\mathbf{r}) = \hat{U}_{\mathcal{R}} \psi = \psi(\mathcal{R}^{-1}\mathbf{r}).$$ {#eq-wavefunction-rotation}
 
+![](fig/rotated.png){fig-align="center" width="600" fig-alt="Schematic of a rotation on a quantum system, which applies a unitary operator to its wavefunction."}
+
 Note that the input to $\psi$ on the right involves
 $\mathcal{R}^{-1}$, not $\mathcal{R}$, because the rotated
 wavefunction at each $\mathbf{r}$ is found by *reversing* the rotation
