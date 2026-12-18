@@ -1081,11 +1081,14 @@ impossible (see @exr-1-no-ladder-top), which implies that there is no
 largest energy eigenvalue—the ladder keeps climbing upward to
 $+\infty$.  On the other hand, the former condition is not only
 possible but *must happen*, because the energy spectrum is bounded
-below by $\min[V] = 0$, which implies that there must be a lowest
-energy eigenvalue (see @eq-floor-1d).  This state is moreover unique
-(see @exr-1-no-ladder-top).  We denote it by $|0\rangle$ and call it
-the **ground state** of the harmonic oscillator. Plugging in
-@eq-qho-ham3,
+below by $\min[V] = 0$ (see @eq-floor-1d).
+
+![](fig/ladder.png){fig-align="center" width="600" fig-alt="Schematic of the action of raising and lowering operators on a ladder of energy states."}
+
+We denote this lowest-energy state by $|0\rangle$ and call it the
+**ground state** of the harmonic oscillator.  It can also be shown to
+be unique (see @exr-1-no-ladder-top).  Plugging this into
+@eq-qho-ham3, we find
 
 $$\hat{a}|0\rangle \;\;\; \Rightarrow \;\;\;\hat{H}|0\rangle
 = \hbar\omega_0 \left(\hat{a}^\dagger\hat{a}+\frac{1}{2}\right)|0\rangle
